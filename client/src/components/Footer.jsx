@@ -1,103 +1,15 @@
-import { Github, Linkedin, Mail, ArrowUp, Code2 } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import { PROFILE } from '../lib/profile';
-import FooterEasterEgg from './FooterEasterEgg';
-
-const QUICK_LINKS = [
-  { href: '#about', label: 'About' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#open-source', label: 'Open Source' },
-  { href: '#achievements', label: 'Achievements' },
-  { href: '#contact', label: 'Contact' }
-];
 
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <footer className="border-t border-black/15 dark:border-white/15 bg-white dark:bg-black py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col md:flex-row items-start justify-between gap-8 pb-10 border-b border-slate-200/80 dark:border-slate-800/60">
-          {/* Identity & Bio */}
-          <div className="max-w-sm">
-            <a href="#hero" className="inline-flex items-center gap-2 font-display font-extrabold text-xl text-slate-900 dark:text-white">
-              <span className="w-7 h-7 rounded-lg flex items-center justify-center text-white text-xs font-bold bg-emerald-700">
-                PY
-              </span>
-              <span>Pramod <span className="text-emerald-700 dark:text-emerald-400">Yadav</span></span>
-            </a>
-            <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Full Stack &amp; AI Developer · B.Tech Mathematics &amp; Computing at RGIPT (2027). Open Source Contributor (Learning Unlimited &amp; Neutralinojs). Building high-throughput systems and agentic AI.
-            </p>
-          </div>
-
-          {/* Quick Section Links */}
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
-              Navigation
-            </h4>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm">
-              {QUICK_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-slate-600 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Social Profiles & Back to Top */}
-          <div className="flex flex-col sm:items-end gap-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Profiles
-            </h4>
-            <div className="flex items-center gap-2.5">
-              {[
-                { href: PROFILE.githubUrl, icon: Github, label: 'GitHub' },
-                { href: PROFILE.linkedinUrl, icon: Linkedin, label: 'LinkedIn' },
-                { href: PROFILE.codeforcesUrl, icon: Code2, label: 'Codeforces' },
-                { href: `mailto:${PROFILE.email}`, icon: Mail, label: 'Email' }
-              ].map(({ href, icon: Icon, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith('mailto') ? undefined : '_blank'}
-                  rel={href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
-                  aria-label={label}
-                  className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-black/40 hover:text-emerald-700 transition-colors"
-                >
-                  <Icon size={18} aria-hidden="true" />
-                </a>
-              ))}
-            </div>
-
-            <button
-              onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors pt-2"
-              aria-label="Back to top of page"
-            >
-              <span>Back to Top</span>
-              <ArrowUp size={14} aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-
-        {/* 3D Footer Easter Egg */}
-        <FooterEasterEgg />
-
-        {/* Bottom copyright */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-          <p>© {new Date().getFullYear()} Pramod Yadav. All rights reserved.</p>
-          <p>
-            RGIPT &apos;27 · Open Source Contributor
-          </p>
+    <footer className="border-t border-slate-200 dark:border-neutral-800 py-10 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+        <p>© {new Date().getFullYear()} Pramod Yadav. Built with React and Tailwind.</p>
+        <div className="flex items-center gap-1">
+          <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="icon-btn"><Github size={18} /></a>
+          <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="icon-btn"><Linkedin size={18} /></a>
+          <a href={`mailto:${PROFILE.email}`} aria-label="Email" className="icon-btn"><Mail size={18} /></a>
         </div>
       </div>
     </footer>

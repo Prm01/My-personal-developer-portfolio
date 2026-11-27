@@ -78,23 +78,19 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" ref={ref} className="section-pad relative overflow-hidden">
-      <div className="relative z-10 max-w-5xl mx-auto">
+    <section id="contact" ref={ref} className="py-16 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="mb-12 text-center"
+          className="mb-8 max-w-2xl"
         >
-          <span className="section-label">07 — Contact</span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white">
-            Let&apos;s Build Something{' '}
-            <span>
-              Impactful Together
-            </span>
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
+            Get in touch
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+          <p className="mt-2 text-slate-600 dark:text-slate-400">
             Open to full-time software and AI engineering roles starting 2027, and to open-source collaborations.
           </p>
         </motion.div>
@@ -108,9 +104,9 @@ export default function Contact() {
             className="space-y-6"
           >
             {/* Primary Email Card */}
-            <div className="p-6 rounded-2xl card-glass border border-black/15 dark:border-white/15">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-2">
-                Primary Contact
+            <div className="p-6 rounded-2xl card-glass ">
+              <span className="text-sm text-slate-500 dark:text-slate-400 block mb-2">
+                Email
               </span>
               <div className="flex items-center gap-3">
                 <div className="w-11 h-11 rounded-xl bg-emerald-500/10 dark:bg-emerald-950/40 border border-black/15 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shrink-0">
@@ -139,9 +135,9 @@ export default function Contact() {
             </div>
 
             {/* Social Channels (GitHub, LinkedIn) */}
-            <div className="p-6 rounded-2xl card-glass border border-black/15 dark:border-white/15">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-4">
-                Connect &amp; Profiles
+            <div className="p-6 rounded-2xl card-glass ">
+              <span className="text-sm text-slate-500 dark:text-slate-400 block mb-4">
+                Profiles
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
@@ -190,12 +186,6 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Closing statement */}
-            <div className="p-5 rounded-2xl border border-black/15 bg-emerald-600/10">
-              <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 text-center sm:text-left">
-                &ldquo;Let&apos;s build something impactful together.&rdquo;
-              </p>
-            </div>
           </motion.div>
 
           {/* Working Contact Form */}
@@ -203,7 +193,7 @@ export default function Contact() {
             initial={{ opacity: 0, x: 20 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="p-6 sm:p-8 rounded-2xl card-glass border border-black/15 dark:border-white/15"
+            className="p-6 sm:p-8 rounded-2xl card-glass "
           >
             <AnimatePresence mode="wait">
               {status === 'success' ? (
@@ -233,7 +223,7 @@ export default function Contact() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white font-display mb-2">
-                    Send a Direct Message
+                    Send a message
                   </h3>
 
                   {errMsg && (
@@ -265,9 +255,9 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5"
+                      className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
                     >
-                      Your Name *
+                      Your name *
                     </label>
                     <input
                       id="contact-name"
@@ -283,9 +273,9 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5"
+                      className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
                     >
-                      Email Address *
+                      Email address *
                     </label>
                     <input
                       id="contact-email"
@@ -301,7 +291,7 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="contact-subject"
-                      className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5"
+                      className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
                     >
                       Subject
                     </label>
@@ -318,7 +308,7 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5"
+                      className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
                     >
                       Message *
                     </label>
@@ -343,7 +333,7 @@ export default function Contact() {
                     ) : (
                       <>
                         <Send size={16} aria-hidden="true" />
-                        <span>Send Message</span>
+                        <span>Send message</span>
                       </>
                     )}
                   </button>

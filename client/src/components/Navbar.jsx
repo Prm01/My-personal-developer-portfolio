@@ -3,11 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 
 const navLinks = [
-  { href: '#about', label: 'About' },
   { href: '#projects', label: 'Projects' },
   { href: '#experience', label: 'Experience' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#open-source', label: 'Open Source' },
+  { href: '#open-source', label: 'Open source' },
   { href: '#achievements', label: 'Achievements' },
   { href: '#contact', label: 'Contact' }
 ];
@@ -48,7 +46,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main Navigation">
+      <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-0" aria-label="Main Navigation">
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo */}
           <a

@@ -5,21 +5,19 @@
 @layer base {
   html {
     scroll-behavior: auto; /* Managed by Lenis */
-    color-scheme: dark light;
+    color-scheme: light dark;
   }
   body {
-    @apply antialiased font-sans text-slate-900 dark:text-slate-100 bg-white dark:bg-black transition-colors duration-300 selection:bg-emerald-500/30 selection:text-emerald-800 dark:selection:text-emerald-400 overflow-x-hidden;
+    @apply antialiased font-sans text-slate-900 dark:text-slate-100 bg-[#fafafa] dark:bg-[#0a0a0a] transition-colors duration-300 selection:bg-emerald-200 selection:text-emerald-950 dark:selection:bg-emerald-800 dark:selection:text-white overflow-x-hidden;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-tight;
-  }
-  
-  /* Accessible focus indicators for keyboard navigation (WCAG 2.1 AA) */
-  :focus-visible {
-    @apply outline-none ring-2 ring-emerald-600 ring-offset-2 ring-offset-white dark:ring-offset-slate-950;
+    @apply font-display;
   }
 
-  /* Reduced motion */
+  :focus-visible {
+    @apply outline-none ring-2 ring-emerald-600 ring-offset-2 ring-offset-white dark:ring-offset-black;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -32,136 +30,129 @@
 
 @layer components {
   .section-pad {
-    @apply py-20 sm:py-24 md:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto;
+    @apply py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto;
   }
 
   .section-label {
-    @apply text-sm font-semibold text-emerald-700 dark:text-emerald-400 mb-3 block;
+    @apply text-sm font-medium text-emerald-700 dark:text-emerald-400 mb-2 block;
   }
 
   .neon-gradient-text {
     @apply text-emerald-700 dark:text-emerald-400;
   }
 
-  .neon-border {
-    @apply border border-emerald-500/30 dark:border-emerald-500/30 hover:border-emerald-400/60 dark:hover:border-emerald-400/60;
+  /* ---------- Bento tile ---------- */
+  .tile {
+    @apply relative isolate rounded-3xl border border-slate-200/90 bg-white transition-[border-color,transform,box-shadow] duration-300 dark:border-neutral-800 dark:bg-neutral-950;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  }
+  /* Spotlight that follows the pointer */
+  .tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(4, 120, 87, 0.08), transparent 45%);
+    pointer-events: none;
+  }
+  .tile:hover::before { opacity: 1; }
+  .tile:hover {
+    @apply border-emerald-700/25 dark:border-emerald-400/25;
+  }
+  a.tile:hover { transform: translateY(-2px); }
+
+  .tile-dark {
+    @apply border-neutral-800 bg-[#0c1210] text-white;
+    background-image:
+      radial-gradient(600px circle at 100% 0%, rgba(16, 185, 129, 0.18), transparent 55%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: auto, 28px 28px, 28px 28px;
+  }
+  .tile-dark::before {
+    background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(52, 211, 153, 0.14), transparent 45%);
   }
 
-  /* Sheet card: crisp edge plus an offset second sheet underneath for depth */
+  .tile-icon {
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm text-slate-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-slate-300;
+  }
+  .chip-sm { @apply px-2.5 py-0.5 text-xs; }
+
+  .flow-chip {
+    @apply rounded-md border border-white/15 bg-white/5 px-2 py-1;
+  }
+  .flow-chip-hit {
+    @apply border-emerald-400/50 bg-emerald-400/10 text-emerald-300;
+  }
+  .flow-line {
+    @apply h-px flex-1 min-w-[10px] max-w-[48px] bg-gradient-to-r from-white/10 via-emerald-400/70 to-white/10;
+    background-size: 200% 100%;
+    animation: flow 2s linear infinite;
+  }
+  @keyframes flow {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
+  }
+
+  /* Legacy card class still used by the contact form and chat */
   .card-glass {
-    @apply bg-white/90 dark:bg-neutral-950/90 backdrop-blur-sm border border-black/15 dark:border-white/15 transition-all duration-300;
-    box-shadow: 6px 6px 0 -1px #fff, 6px 6px 0 0 rgba(15, 23, 42, 0.2), 0 18px 40px -24px rgba(0, 0, 0, 0.35) !important;
+    @apply rounded-3xl border border-slate-200/90 bg-white dark:border-neutral-800 dark:bg-neutral-950;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
   }
-  .dark .card-glass {
-    box-shadow: 6px 6px 0 -1px #000, 6px 6px 0 0 rgba(255, 255, 255, 0.2), 0 18px 40px -24px rgba(0, 0, 0, 0.9) !important;
-  }
+  .card-glass-hover { @apply hover:border-emerald-700/25; }
 
-  .card-glass-hover {
-    @apply hover:border-black/40 dark:hover:border-white/40 hover:-translate-x-0.5 hover:-translate-y-1;
-  }
-  .card-glass-hover:hover {
-    box-shadow: 10px 10px 0 -1px #fff, 10px 10px 0 0 rgba(15, 23, 42, 0.32), 0 28px 50px -26px rgba(0, 0, 0, 0.45) !important;
-  }
-  .dark .card-glass-hover:hover {
-    box-shadow: 10px 10px 0 -1px #000, 10px 10px 0 0 rgba(255, 255, 255, 0.35), 0 28px 50px -26px rgba(0, 0, 0, 0.9) !important;
-  }
-
-  /* Primary button: brand gradient with a hard ink shadow */
+  /* ---------- Buttons ---------- */
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 border border-slate-900 dark:border-emerald-300 transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0;
-    box-shadow: 4px 4px 0 0 #0f172a;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-emerald-800 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400;
   }
-  .btn-accent:hover { box-shadow: 6px 6px 0 0 #0f172a; }
-  .btn-accent:active { box-shadow: 1px 1px 0 0 #0f172a; }
-  .dark .btn-accent { box-shadow: 4px 4px 0 0 rgba(255, 255, 255, 0.85); }
-  .dark .btn-accent:hover { box-shadow: 6px 6px 0 0 rgba(255, 255, 255, 0.85); }
-
-  /* Secondary button: ink outline */
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm border border-black dark:border-white/70 bg-white dark:bg-black text-black dark:text-white transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5;
-    box-shadow: 4px 4px 0 0 rgba(15, 23, 42, 0.9);
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50 dark:border-neutral-700 dark:bg-transparent dark:text-slate-200 dark:hover:bg-neutral-900;
   }
-  .btn-secondary:hover { box-shadow: 6px 6px 0 0 rgba(15, 23, 42, 0.9); }
-  .dark .btn-secondary { box-shadow: 4px 4px 0 0 rgba(255, 255, 255, 0.6); }
-  .dark .btn-secondary:hover { box-shadow: 6px 6px 0 0 rgba(255, 255, 255, 0.6); }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-emerald-700 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/40;
+  }
+  .btn-sm { @apply px-4 py-2 text-sm; }
 
-  /* 3D Tilt Card Container */
-  .tilt-container {
-    transform-style: preserve-3d;
-    perspective: 1000px;
+  .icon-btn {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-neutral-900 dark:hover:text-white;
   }
 
-  /* Background grid patterns (monochrome graph paper) */
-  .grid-pattern {
-    background-size: 32px 32px;
-    background-image:
-      linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
-  }
-  .dark .grid-pattern {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  }
-
-  .grid-dots {
-    background-image: radial-gradient(rgba(15, 23, 42, 0.2) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-  .dark .grid-dots {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
-  }
-
-  /* Site-wide graph paper: minor 24px cells, major 120px lines, fading at the edges */
+  /* ---------- Background ---------- */
   .paper-grid {
     background-image:
-      linear-gradient(to right, rgba(15, 23, 42, 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(15, 23, 42, 0.08) 1px, transparent 1px),
-      linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
-    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 55%, transparent 100%);
-    mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 55%, transparent 100%);
+      linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
   }
   .dark .paper-grid {
     background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   }
+  .grid-pattern { @apply paper-grid; }
 
-  /* Hero: 3D grid floor receding to a horizon */
-  .grid-floor-wrap {
-    perspective: 520px;
-    perspective-origin: 50% 0%;
+  /* One orchestrated entrance for the hero grid */
+  .reveal > * {
+    animation: reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .grid-floor {
-    position: absolute;
-    left: -50%;
-    right: -50%;
-    top: 0;
-    height: 220%;
-    transform-origin: 50% 0%;
-    transform: rotateX(72deg);
-    background-image:
-      linear-gradient(to right, rgba(15, 23, 42, 0.32) 1.5px, transparent 1.5px),
-      linear-gradient(to bottom, rgba(15, 23, 42, 0.32) 1.5px, transparent 1.5px);
-    background-size: 64px 64px;
-    animation: grid-floor-move 2.4s linear infinite;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
-  }
-  .dark .grid-floor {
-    background-image:
-      linear-gradient(to right, rgba(52, 211, 153, 0.35) 1.5px, transparent 1.5px),
-      linear-gradient(to bottom, rgba(52, 211, 153, 0.35) 1.5px, transparent 1.5px);
-  }
-  @keyframes grid-floor-move {
-    from { background-position: 0 0; }
-    to { background-position: 0 64px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .grid-floor { animation: none; }
+  .reveal > *:nth-child(2) { animation-delay: 0.06s; }
+  .reveal > *:nth-child(3) { animation-delay: 0.12s; }
+  .reveal > *:nth-child(4) { animation-delay: 0.16s; }
+  .reveal > *:nth-child(5) { animation-delay: 0.2s; }
+  .reveal > *:nth-child(6) { animation-delay: 0.24s; }
+  .reveal > *:nth-child(7) { animation-delay: 0.28s; }
+  .reveal > *:nth-child(8) { animation-delay: 0.32s; }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(12px) scale(0.985); }
+    to { opacity: 1; transform: none; }
   }
 }
