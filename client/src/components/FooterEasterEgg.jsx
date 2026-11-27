@@ -56,8 +56,8 @@ function DraggableGem() {
       >
         <icosahedronGeometry args={[1, 1]} />
         <meshStandardMaterial
-          color="#c084fc"
-          emissive="#7c3aed"
+          color="#34d399"
+          emissive="#047857"
           emissiveIntensity={0.6}
           wireframe
           roughness={0.2}
@@ -74,7 +74,7 @@ export default function FooterEasterEgg() {
       <div className="w-full h-36 rounded-2xl card-glass border border-black/15 dark:border-white/15 overflow-hidden relative flex items-center justify-center">
         <Canvas camera={{ position: [0, 0, 3], fov: 45 }} gl={{ alpha: true }}>
           <ambientLight intensity={0.8} />
-          <pointLight position={[5, 5, 5]} intensity={1.5} color="#a855f7" />
+          <pointLight position={[5, 5, 5]} intensity={1.5} color="#047857" />
           <pointLight position={[-5, -5, -5]} intensity={1} color="#10b981" />
           <DraggableGem />
         </Canvas>

@@ -4,30 +4,30 @@ import { Text, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 
 const SKILLS_LIST = [
-  { name: 'React.js', category: 'Frontend', color: '#e879f9' },
+  { name: 'React.js', category: 'Frontend', color: '#34d399' },
   { name: 'FastAPI', category: 'Backend', color: '#34d399' },
-  { name: 'AWS Bedrock', category: 'Cloud & DevOps', color: '#f59e0b' },
-  { name: 'Python', category: 'Languages', color: '#fbbf24' },
-  { name: 'TrOCR', category: 'AI-ML', color: '#a855f7' },
-  { name: 'LangChain', category: 'AI-ML', color: '#c084fc' },
+  { name: 'AWS Bedrock', category: 'Cloud & DevOps', color: '#64748b' },
+  { name: 'Python', category: 'Languages', color: '#64748b' },
+  { name: 'TrOCR', category: 'AI-ML', color: '#047857' },
+  { name: 'LangChain', category: 'AI-ML', color: '#34d399' },
   { name: 'PostgreSQL', category: 'Backend', color: '#10b981' },
   { name: 'Node.js', category: 'Backend', color: '#22c55e' },
-  { name: 'Docker', category: 'Cloud & DevOps', color: '#9333ea' },
-  { name: 'C++', category: 'Languages', color: '#ec4899' },
+  { name: 'Docker', category: 'Cloud & DevOps', color: '#047857' },
+  { name: 'C++', category: 'Languages', color: '#64748b' },
   { name: 'Tailwind CSS', category: 'Frontend', color: '#34d399' },
-  { name: 'AWS S3', category: 'Cloud & DevOps', color: '#f59e0b' },
+  { name: 'AWS S3', category: 'Cloud & DevOps', color: '#64748b' },
   { name: 'MongoDB', category: 'Backend', color: '#10b981' },
-  { name: 'MCP', category: 'AI-ML', color: '#c084fc' },
-  { name: 'Vite', category: 'Frontend', color: '#8b5cf6' },
+  { name: 'MCP', category: 'AI-ML', color: '#34d399' },
+  { name: 'Vite', category: 'Frontend', color: '#047857' },
   { name: 'Express.js', category: 'Backend', color: '#e2e8f0' },
-  { name: 'JavaScript', category: 'Languages', color: '#fbbf24' },
-  { name: 'SQL', category: 'Languages', color: '#f59e0b' },
-  { name: 'CloudFront', category: 'Cloud & DevOps', color: '#f59e0b' },
-  { name: 'GitHub Actions', category: 'Cloud & DevOps', color: '#c084fc' },
+  { name: 'JavaScript', category: 'Languages', color: '#64748b' },
+  { name: 'SQL', category: 'Languages', color: '#64748b' },
+  { name: 'CloudFront', category: 'Cloud & DevOps', color: '#64748b' },
+  { name: 'GitHub Actions', category: 'Cloud & DevOps', color: '#34d399' },
   { name: 'Web Push', category: 'Backend', color: '#f43f5e' },
-  { name: 'scikit-learn', category: 'AI-ML', color: '#f97316' },
+  { name: 'scikit-learn', category: 'AI-ML', color: '#64748b' },
   { name: 'REST APIs', category: 'Backend', color: '#34d399' },
-  { name: 'Gemini API', category: 'AI-ML', color: '#d946ef' }
+  { name: 'Gemini API', category: 'AI-ML', color: '#047857' }
 ];
 
 function SkillWord({ position, skill, hoveredSkill, setHoveredSkill, selectedCategory }) {
@@ -49,7 +49,7 @@ function SkillWord({ position, skill, hoveredSkill, setHoveredSkill, selectedCat
         anchorX="center"
         anchorY="middle"
         outlineWidth={isHovered ? 0.03 : 0.01}
-        outlineColor={isHovered ? '#8b5cf6' : '#090d16'}
+        outlineColor={isHovered ? '#047857' : '#090d16'}
         fillOpacity={isMatchCategory ? 1 : 0.35}
         onPointerOver={(e) => {
           e.stopPropagation();
@@ -93,7 +93,7 @@ function SphereCloud({ hoveredSkill, setHoveredSkill, selectedCategory }) {
       <mesh scale={[1.8, 1.8, 1.8]}>
         <sphereGeometry args={[1, 16, 16]} />
         <meshBasicMaterial
-          color="#a855f7"
+          color="#047857"
           wireframe
           transparent
           opacity={0.08}
@@ -153,7 +153,7 @@ export default function SkillSphere3D() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
                 selectedCategory === cat
-                  ? 'bg-purple-600 text-white shadow-sm'
+                  ? 'bg-emerald-600 text-white shadow-sm'
                   : 'bg-slate-200/70 dark:bg-slate-800/70 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -175,7 +175,7 @@ export default function SkillSphere3D() {
           className="w-full h-full cursor-grab active:cursor-grabbing"
         >
           <ambientLight intensity={0.7} />
-          <pointLight position={[10, 10, 10]} intensity={1} color="#a855f7" />
+          <pointLight position={[10, 10, 10]} intensity={1} color="#047857" />
           <pointLight position={[-10, -10, -10]} intensity={0.8} color="#10b981" />
           <SphereCloud
             hoveredSkill={hoveredSkill}
@@ -192,7 +192,7 @@ export default function SkillSphere3D() {
 
         {/* Floating Status & Instruction */}
         <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between pointer-events-none text-xs text-slate-400">
-          <span className="font-semibold text-purple-400 bg-slate-900/85 px-3 py-1.5 rounded-lg backdrop-blur-md border border-black/15">
+          <span className="font-semibold text-emerald-700 bg-slate-900/85 px-3 py-1.5 rounded-lg backdrop-blur-md border border-black/15">
             {hoveredSkill ? `Inspecting: ${hoveredSkill}` : 'Click & Drag to Rotate in 3D'}
           </span>
           <span className="hidden sm:inline bg-slate-900/85 px-3 py-1.5 rounded-lg backdrop-blur-md border border-slate-800">

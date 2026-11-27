@@ -88,7 +88,7 @@ export default function CustomCursor() {
       {trails.map((t, idx) => (
         <span
           key={t.id}
-          className="fixed z-[9996] pointer-events-none rounded-full bg-gradient-to-r from-purple-400 to-emerald-400 opacity-40 blur-[0.5px] transition-opacity duration-300"
+          className="fixed z-[9996] pointer-events-none rounded-full opacity-40 blur-[0.5px] transition-opacity duration-300 bg-emerald-700"
           style={{
             left: t.x,
             top: t.y,
@@ -101,7 +101,7 @@ export default function CustomCursor() {
 
       {/* Outer Glow Ring (Purple) */}
       <motion.div
-        className="fixed z-[9997] pointer-events-none rounded-full border border-black/15 shadow-[0_0_15px_rgba(168,85,247,0.4)]"
+        className="fixed z-[9997] pointer-events-none rounded-full border border-black/15 shadow-[0_0_15px_rgba(4, 120, 87,0.4)]"
         style={{
           left: smoothPos.x,
           top: smoothPos.y,
@@ -114,7 +114,7 @@ export default function CustomCursor() {
 
       {/* Inner Neon Core (Fuchsia to Emerald) */}
       <div
-        className="fixed z-[9998] pointer-events-none rounded-full bg-gradient-to-r from-purple-400 via-fuchsia-400 to-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.9)]"
+        className="fixed z-[9998] pointer-events-none rounded-full shadow-[0_0_10px_rgba(16,185,129,0.9)] bg-emerald-700"
         style={{
           left: mousePos.x,
           top: mousePos.y,

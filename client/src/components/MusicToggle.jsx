@@ -44,12 +44,12 @@ export default function MusicToggle() {
       transition={{ delay: 2, type: 'spring' }}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.95 }}
-      className="fixed bottom-8 left-8 z-50 w-14 h-14 rounded-2xl bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center shadow-lg hover:border-violet-400 dark:hover:border-violet-500 transition-colors"
+      className="fixed bottom-8 left-8 z-50 w-14 h-14 rounded-2xl bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center shadow-lg hover:border-emerald-400 dark:hover:border-emerald-500 transition-colors"
       aria-label={isPlaying ? 'Pause music' : 'Play music'}
       title={isLoaded ? (isPlaying ? 'Pause music' : 'Play music') : 'Add /public/audio/ambient.mp3 for background music'}
     >
       {isPlaying ? (
-        <Volume2 size={24} className="text-violet-600 dark:text-violet-400" />
+        <Volume2 size={24} className="text-emerald-700 dark:text-emerald-400" />
       ) : (
         <Music size={24} className="text-slate-500 dark:text-slate-400" />
       )}

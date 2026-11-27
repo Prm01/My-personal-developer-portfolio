@@ -64,7 +64,7 @@ export default function Hero() {
               className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white"
             >
               Hi, I&apos;m{' '}
-              <span className="bg-gradient-to-r from-purple-500 via-amber-400 to-emerald-400 bg-clip-text text-transparent">
+              <span className="underline decoration-emerald-600 dark:decoration-emerald-400 decoration-[6px] underline-offset-[10px] [text-decoration-skip-ink:none]">
                 Pramod Yadav
               </span>
             </motion.h1>
@@ -88,7 +88,7 @@ export default function Hero() {
                 wrapper="span"
                 speed={50}
                 repeat={Infinity}
-                className="bg-gradient-to-r from-purple-500 via-amber-400 to-emerald-400 bg-clip-text text-transparent font-bold"
+                className="font-bold text-emerald-700 dark:text-emerald-400"
               />
             </motion.div>
 

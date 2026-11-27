@@ -36,7 +36,7 @@ export default function AIChat() {
         setMessages(prev => prev.filter(m => m.role !== 'user' || m.text !== userMsg));
       }
     } catch (err) {
-      setError('AI assistant offline. You can reach Pramod directly at 23mc3037@rgipt.ac.in');
+      setError('AI assistant offline. You can reach Pramod directly at pramodyadav2948@gmail.com');
       setMessages(prev => prev.filter(m => m.role !== 'user' || m.text !== userMsg));
     } finally {
       setLoading(false);
@@ -47,7 +47,7 @@ export default function AIChat() {
     <>
       <button
         onClick={() => setOpen(!open)}
-        className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-emerald-600 hover:from-purple-500 hover:to-emerald-500 text-white shadow-lg shadow-purple-500/25 flex items-center justify-center transition-all duration-200 active:scale-95 focus-visible:ring-2 focus-visible:ring-purple-400"
+        className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-2xl text-white shadow-lg shadow-emerald-500/25 flex items-center justify-center transition-all duration-200 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-400 bg-emerald-700"
         aria-label="Toggle AI Assistant"
       >
         <Sparkles size={24} aria-hidden="true" />
@@ -65,7 +65,7 @@ export default function AIChat() {
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/85">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-r from-purple-600 to-emerald-600 flex items-center justify-center text-white">
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white bg-emerald-700">
                   <MessageCircle size={17} aria-hidden="true" />
                 </div>
                 <div>
@@ -100,7 +100,7 @@ export default function AIChat() {
               )}
 
               {error && (
-                <p className="text-amber-700 dark:text-amber-300 text-xs bg-amber-50 dark:bg-amber-950/40 p-3 rounded-xl border border-amber-200 dark:border-amber-800/60">
+                <p className="text-emerald-700 dark:text-emerald-400 text-xs bg-emerald-50 dark:bg-emerald-950/40 p-3 rounded-xl border border-emerald-200 dark:border-emerald-800/60">
                   {error}
                 </p>
               )}
@@ -113,7 +113,7 @@ export default function AIChat() {
                   <div
                     className={`max-w-[85%] px-3.5 py-2.5 rounded-xl ${
                       m.role === 'user'
-                        ? 'bg-gradient-to-r from-purple-600 via-fuchsia-600 to-emerald-600 text-white rounded-br-none shadow-sm'
+                        ? 'text-white rounded-br-none shadow-sm bg-emerald-700'
                         : 'bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 rounded-bl-none border border-slate-200 dark:border-slate-700'
                     }`}
                   >
@@ -126,8 +126,8 @@ export default function AIChat() {
                 <div className="flex justify-start">
                   <div className="bg-slate-100 dark:bg-slate-800/80 px-4 py-3 rounded-xl rounded-bl-none border border-slate-200 dark:border-slate-700 flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse delay-100" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-fuchsia-500 animate-pulse delay-200" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse delay-100" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse delay-200" />
                   </div>
                 </div>
               )}
@@ -148,12 +148,12 @@ export default function AIChat() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about Pramod's background..."
                 disabled={loading}
-                className="flex-1 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white placeholder:text-slate-400 text-xs focus-visible:ring-2 focus-visible:ring-purple-500"
+                className="flex-1 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white placeholder:text-slate-400 text-xs focus-visible:ring-2 focus-visible:ring-emerald-500"
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="p-2 rounded-lg bg-gradient-to-r from-purple-600 to-emerald-600 hover:from-purple-500 hover:to-emerald-500 text-white disabled:opacity-50 transition-colors"
+                className="p-2 rounded-lg text-white disabled:opacity-50 transition-colors bg-emerald-700"
                 aria-label="Send message"
               >
                 <Send size={15} />

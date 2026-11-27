@@ -48,14 +48,14 @@ export default function OpenSource() {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.55, delay: 0.1 }}
-          className="p-6 sm:p-7 rounded-2xl border border-black/15 bg-purple-500/5 dark:bg-purple-950/20 backdrop-blur-xl mb-10 relative overflow-hidden shadow-lg"
+          className="p-6 sm:p-7 rounded-2xl border border-black/15 bg-emerald-500/5 dark:bg-emerald-950/20 backdrop-blur-xl mb-10 relative overflow-hidden shadow-lg"
         >
           <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-emerald-600 text-white flex items-center justify-center shrink-0 shadow-md">
+            <div className="w-10 h-10 rounded-xl text-white flex items-center justify-center shrink-0 shadow-md bg-emerald-700">
               <Sparkles size={20} aria-hidden="true" />
             </div>
             <div>
-              <div className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-600/20 text-purple-700 dark:text-purple-300 border border-black/15 mb-1">
+              <div className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600/20 text-emerald-700 dark:text-emerald-400 border border-black/15 mb-1">
                 {OPEN_SOURCE_DATA.highlightNote.badge}
               </div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white font-display">
@@ -81,7 +81,7 @@ export default function OpenSource() {
               <div>
                 <div className="flex items-start justify-between gap-4 mb-3">
                   <div>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-purple-600 dark:text-purple-400">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                       {item.type}
                     </span>
                     <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display mt-0.5">
@@ -89,11 +89,11 @@ export default function OpenSource() {
                         href={item.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:text-purple-600 dark:hover:text-purple-400 inline-flex items-center gap-1.5 transition-colors group/title"
+                        className="hover:text-emerald-700 dark:hover:text-emerald-400 inline-flex items-center gap-1.5 transition-colors group/title"
                         aria-label={`Open ${item.name} repository on GitHub`}
                       >
                         <span>{item.name}</span>
-                        <ExternalLink size={16} className="text-slate-400 dark:text-slate-500 group-hover/title:text-purple-600 dark:group-hover/title:text-purple-400 transition-colors" />
+                        <ExternalLink size={16} className="text-slate-400 dark:text-slate-500 group-hover/title:text-emerald-700 dark:group-hover/title:text-emerald-700 transition-colors" />
                       </a>
                     </h3>
                   </div>
@@ -101,7 +101,7 @@ export default function OpenSource() {
                     href={item.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-xl bg-purple-500/10 dark:bg-purple-950/40 border border-black/15 flex items-center justify-center text-purple-600 dark:text-purple-400 hover:scale-105 transition-transform shrink-0"
+                    className="w-10 h-10 rounded-xl bg-emerald-500/10 dark:bg-emerald-950/40 border border-black/15 flex items-center justify-center text-emerald-700 dark:text-emerald-400 hover:scale-105 transition-transform shrink-0"
                     aria-label={`GitHub repository for ${item.name}`}
                   >
                     <Github size={20} aria-hidden="true" />
@@ -132,9 +132,9 @@ export default function OpenSource() {
                             href={pr.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-medium text-slate-800 dark:text-slate-200 hover:text-purple-600 dark:hover:text-purple-400 transition-colors inline"
+                            className="font-medium text-slate-800 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors inline"
                           >
-                            <span className="font-bold text-purple-600 dark:text-purple-400">PR #{pr.number}</span>
+                            <span className="font-bold text-emerald-700 dark:text-emerald-400">PR #{pr.number}</span>
                             <span className="text-slate-400 dark:text-slate-500"> — </span>
                             <span className="group-hover:underline">{pr.title}</span>
                             {pr.note && <span className="text-[11px] text-slate-500 dark:text-slate-400 font-normal ml-1">({pr.note})</span>}
@@ -144,8 +144,8 @@ export default function OpenSource() {
                         <span
                           className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${
                             isMerged
-                              ? 'bg-purple-500/10 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 border-black/15'
-                              : 'bg-amber-400/15 dark:bg-yellow-400/15 text-amber-800 dark:text-yellow-300 border-amber-400/40 dark:border-yellow-400/30'
+                              ? 'bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border-black/15'
+                              : 'bg-emerald-400/15 dark:bg-yellow-400/15 text-emerald-800 dark:text-yellow-300 border-emerald-400/40 dark:border-yellow-400/30'
                           }`}
                         >
                           {pr.status}
@@ -202,7 +202,7 @@ export default function OpenSource() {
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-purple-600 dark:text-purple-400 hover:underline flex items-center gap-1"
+                  className="text-xs text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1"
                 >
                   <span>github.com/{PROFILE.githubUsername}</span>
                   <ExternalLink size={11} aria-hidden="true" />

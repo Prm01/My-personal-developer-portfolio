@@ -5,9 +5,9 @@ import { AWARDS } from '../data/premiumSections';
 
 const ICONS = [Trophy, Code2, Star];
 const COLORS = [
-  { from: 'from-violet-500', to: 'to-fuchsia-500', glow: 'rgba(139,92,246,0.5)', light: 'bg-violet-50 dark:bg-violet-900/20', border: 'border-violet-200/60 dark:border-white/15' },
-  { from: 'from-fuchsia-500', to: 'to-rose-500', glow: 'rgba(217,70,239,0.5)', light: 'bg-fuchsia-50 dark:bg-fuchsia-900/20', border: 'border-fuchsia-200/60 dark:border-white/15' },
-  { from: 'from-rose-500', to: 'to-orange-500', glow: 'rgba(244,63,94,0.5)', light: 'bg-rose-50 dark:bg-rose-900/20', border: 'border-rose-200/60 dark:border-rose-500/20' },
+  { from: 'from-emerald-500', to: 'to-emerald-500', glow: 'rgba(4, 120, 87,0.5)', light: 'bg-emerald-50 dark:bg-emerald-900/20', border: 'border-emerald-200/60 dark:border-white/15' },
+  { from: 'from-emerald-500', to: 'to-emerald-500', glow: 'rgba(4, 120, 87,0.5)', light: 'bg-emerald-50 dark:bg-emerald-900/20', border: 'border-emerald-200/60 dark:border-white/15' },
+  { from: 'from-emerald-500', to: 'to-orange-500', glow: 'rgba(244,63,94,0.5)', light: 'bg-emerald-50 dark:bg-emerald-900/20', border: 'border-emerald-200/60 dark:border-emerald-500/20' },
 ];
 
 function Particle({ color }) {
@@ -142,7 +142,7 @@ export default function Awards() {
       <motion.div
         animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
         transition={{ duration: 6, repeat: Infinity }}
-        className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-violet-500/10 blur-3xl pointer-events-none"
+        className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"
       />
 
       <div className="relative">
@@ -169,7 +169,7 @@ export default function Awards() {
             transition={{ delay: 0.3 }}
             className="mt-3 flex items-center gap-2 text-slate-500 dark:text-slate-400"
           >
-            <Sparkles size={16} className="text-violet-400" />
+            <Sparkles size={16} className="text-emerald-700" />
             <span className="text-sm">Milestones that define the journey</span>
           </motion.div>
         </motion.div>

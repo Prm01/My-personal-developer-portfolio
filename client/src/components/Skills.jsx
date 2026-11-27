@@ -38,7 +38,7 @@ export default function Skills() {
 
         {/* 3D Rotating Skill Sphere */}
         <Suspense fallback={
-          <div className="h-64 sm:h-80 rounded-2xl bg-slate-900/40 animate-pulse border border-slate-800 mb-10 flex items-center justify-center text-xs text-slate-500">
+          <div className="h-64 sm:h-80 rounded-2xl card-glass mb-10 flex items-center justify-center text-xs text-slate-500">
             Loading 3D Skill Sphere...
           </div>
         }>
@@ -63,7 +63,7 @@ export default function Skills() {
                 <div>
                   {/* Category Header */}
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-10 h-10 rounded-xl bg-purple-500/10 dark:bg-purple-950/40 border border-black/15 flex items-center justify-center text-purple-600 dark:text-purple-400 shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 dark:bg-emerald-950/40 border border-black/15 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shrink-0">
                       <IconComponent size={20} aria-hidden="true" />
                     </div>
                     <div>
@@ -81,7 +81,7 @@ export default function Skills() {
                     {group.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60 hover:border-black/40 hover:text-purple-600 dark:hover:text-emerald-300 transition-colors"
+                        className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60 hover:border-black/40 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
                       >
                         {skill}
                       </span>

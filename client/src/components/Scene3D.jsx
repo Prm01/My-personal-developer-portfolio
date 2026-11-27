@@ -36,7 +36,7 @@ function Particles() {
       </bufferGeometry>
       <pointsMaterial
         size={0.04}
-        color="#8b5cf6"
+        color="#047857"
         transparent
         opacity={0.4}
         sizeAttenuation
@@ -62,8 +62,8 @@ export default function Scene3D() {
     <group ref={groupRef}>
       <ambientLight intensity={0.5} />
       <pointLight position={[10, 10, 10]} intensity={0.9} />
-      <pointLight position={[-10, -10, 5]} intensity={0.25} color="#8b5cf6" />
-      <pointLight position={[0, 10, -5]} intensity={0.3} color="#c084fc" />
+      <pointLight position={[-10, -10, 5]} intensity={0.25} color="#047857" />
+      <pointLight position={[0, 10, -5]} intensity={0.3} color="#34d399" />
 
       {/* Floating particles */}
       <Particles />
@@ -73,7 +73,7 @@ export default function Scene3D() {
         <mesh position={[0, 0, -3]} scale={[3.5, 3.5, 3.5]}>
           <icosahedronGeometry args={[1, 1]} />
           <MeshDistortMaterial
-            color="#8b5cf6"
+            color="#047857"
             distort={0.25}
             speed={1.2}
             roughness={0.8}
@@ -88,7 +88,7 @@ export default function Scene3D() {
       <Float speed={1.8} rotationIntensity={0.15} floatIntensity={0.4}>
         <mesh position={[3, 1, -4]} scale={[1.8, 1.8, 1.8]}>
           <torusGeometry args={[0.7, 0.18, 16, 32]} />
-          <meshBasicMaterial color="#c084fc" transparent opacity={0.06} />
+          <meshBasicMaterial color="#34d399" transparent opacity={0.06} />
         </mesh>
       </Float>
 

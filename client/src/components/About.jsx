@@ -64,10 +64,10 @@ function StatCard3D({ stat, index, inView }) {
       className="p-6 rounded-2xl card-glass card-glass-hover relative group overflow-hidden border border-black/15 dark:border-white/15 shadow-lg"
     >
       {/* Top border accent line (Purple to Emerald with Amber warmth) */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 via-amber-400 to-emerald-400 opacity-80" />
+      <div className="absolute top-0 left-0 right-0 h-1 opacity-80 bg-emerald-700" />
 
       <div className="flex items-center gap-3.5 mb-3" style={{ transform: 'translateZ(20px)' }}>
-        <div className={`w-11 h-11 rounded-xl ${isEven ? 'bg-purple-500/10 dark:bg-purple-950/40 border-black/15 text-purple-600 dark:text-purple-400' : 'bg-emerald-500/10 dark:bg-emerald-950/40 border-black/15 text-emerald-600 dark:text-emerald-400'} border flex items-center justify-center group-hover:scale-110 transition-transform`}>
+        <div className={`w-11 h-11 rounded-xl ${isEven ? 'bg-emerald-500/10 dark:bg-emerald-950/40 border-black/15 text-emerald-700 dark:text-emerald-400' : 'bg-emerald-500/10 dark:bg-emerald-950/40 border-black/15 text-emerald-600 dark:text-emerald-400'} border flex items-center justify-center group-hover:scale-110 transition-transform`}>
           <Icon size={22} aria-hidden="true" />
         </div>
         <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-display">

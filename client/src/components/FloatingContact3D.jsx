@@ -24,14 +24,14 @@ export default function FloatingContact3D() {
         onMouseLeave={() => setHovered(false)}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.94 }}
-        className="relative group p-2 rounded-2xl bg-slate-900/90 text-white border border-black/15 shadow-xl shadow-purple-500/15 backdrop-blur-xl flex items-center gap-2.5 overflow-hidden"
+        className="relative group p-2 rounded-2xl bg-slate-900/90 text-white border border-black/15 shadow-xl shadow-emerald-500/15 backdrop-blur-xl flex items-center gap-2.5 overflow-hidden"
         aria-label="Open contact form"
         title="Quick Contact"
       >
         {/* Glowing holographic background sweep (Purple to Emerald) */}
-        <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-purple-500 via-fuchsia-500 to-emerald-400 opacity-25 group-hover:opacity-75 blur-md transition-opacity duration-300" />
+        <div className="absolute -inset-1 rounded-2xl opacity-25 group-hover:opacity-75 blur-md transition-opacity duration-300 bg-emerald-700" />
 
-        <div className="relative z-10 w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 to-emerald-600 flex items-center justify-center text-white shadow-md">
+        <div className="relative z-10 w-9 h-9 rounded-xl flex items-center justify-center text-white shadow-md bg-emerald-700">
           <Mail size={17} aria-hidden="true" />
         </div>
 

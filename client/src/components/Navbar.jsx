@@ -53,14 +53,14 @@ export default function Navbar({ darkMode, setDarkMode }) {
           {/* Logo */}
           <a
             href="#hero"
-            className="flex items-center gap-2.5 font-display font-bold text-lg text-slate-900 dark:text-white group focus-visible:ring-2 focus-visible:ring-purple-500 rounded-lg p-1"
+            className="flex items-center gap-2.5 font-display font-bold text-lg text-slate-900 dark:text-white group focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg p-1"
             aria-label="Pramod Yadav Home"
           >
-            <span className="w-8 h-8 rounded-lg bg-gradient-to-r from-purple-600 to-emerald-600 flex items-center justify-center text-white text-sm font-bold shadow-sm group-hover:scale-105 transition-transform">
+            <span className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold shadow-sm group-hover:scale-105 transition-transform bg-emerald-700">
               PY
             </span>
             <span className="tracking-tight">
-              Pramod <span className="bg-gradient-to-r from-purple-500 via-amber-400 to-emerald-400 bg-clip-text text-transparent">Yadav</span>
+              Pramod Yadav
             </span>
           </a>
 
@@ -74,7 +74,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
                   href={link.href}
                   className={`relative px-3.5 py-2 text-sm font-medium rounded-lg transition-colors ${
                     isActive
-                      ? 'text-purple-600 dark:text-purple-400 font-semibold'
+                      ? 'text-emerald-700 dark:text-emerald-400 font-semibold'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -82,7 +82,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
                   {isActive && (
                     <motion.span
                       layoutId="navIndicator"
-                      className="absolute bottom-0 left-2 right-2 h-0.5 bg-gradient-to-r from-purple-500 via-amber-400 to-emerald-400 rounded-full"
+                      className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-emerald-700"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -97,12 +97,12 @@ export default function Navbar({ darkMode, setDarkMode }) {
             {/* Dark / Light toggle */}
             <button
               onClick={() => setDarkMode(!darkMode)}
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 hover:border-black/40 hover:text-purple-600 dark:hover:text-purple-400 transition-colors focus-visible:ring-2 focus-visible:ring-purple-500"
+              className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 hover:border-black/40 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors focus-visible:ring-2 focus-visible:ring-emerald-500"
               aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
               title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
             >
               {darkMode ? (
-                <Sun size={18} className="text-amber-400" />
+                <Sun size={18} className="text-emerald-700" />
               ) : (
                 <Moon size={18} className="text-slate-700" />
               )}
@@ -111,7 +111,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
             {/* Mobile menu trigger */}
             <button
               onClick={() => setOpen(!open)}
-              className="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 focus-visible:ring-2 focus-visible:ring-purple-500"
+              className="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 focus-visible:ring-2 focus-visible:ring-emerald-500"
               aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={open}
             >
@@ -141,7 +141,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
                     onClick={() => setOpen(false)}
                     className={`block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 font-semibold'
+                        ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold'
                         : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60'
                     }`}
                   >

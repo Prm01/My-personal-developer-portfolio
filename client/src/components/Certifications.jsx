@@ -30,7 +30,7 @@ export default function Certifications() {
       <div className="grid md:grid-cols-2 gap-10 max-w-4xl mx-auto">
         <div>
           <h3 className="font-display font-semibold text-lg mb-6 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center text-white">
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white bg-emerald-700">
               <Award size={20} />
             </div>
             Certifications
@@ -44,19 +44,19 @@ export default function Certifications() {
                 transition={{ delay: i * 0.1 }}
                 className={`p-5 rounded-2xl border transition-all card-hover ${
                   cert.highlight
-                    ? 'border-violet-300 dark:border-violet-700 bg-gradient-to-br from-violet-50 to-fuchsia-50/50 dark:from-violet-900/20 dark:to-fuchsia-900/10 shadow-sm'
+                    ? 'border-emerald-300 dark:border-emerald-700 shadow-sm bg-emerald-700'
                     : 'border-slate-200 dark:border-slate-700 card-glass'
                 }`}
               >
                 <p className="font-semibold text-slate-900 dark:text-white">{cert.name}</p>
-                <p className="text-violet-600 dark:text-violet-400 text-sm font-medium mt-1">{cert.org} • {cert.year}</p>
+                <p className="text-emerald-700 dark:text-emerald-400 text-sm font-medium mt-1">{cert.org} • {cert.year}</p>
               </motion.div>
             ))}
           </div>
         </div>
         <div>
           <h3 className="font-display font-semibold text-lg mb-6 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center text-white">
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white bg-emerald-700">
               <BookOpen size={20} />
             </div>
             Relevant Subjects

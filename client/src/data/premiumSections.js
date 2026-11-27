@@ -273,7 +273,7 @@ export const CODING_PROFILES = [
     handle: 'pramod_yadav',
     url: 'https://www.codechef.com/users/pramod_yadav',
     description: 'Active competitive programmer solving algorithmic challenges in division contests.',
-    accent: '#b45309'
+    accent: '#64748b'
   },
   {
     id: 'codeforces',
@@ -281,7 +281,7 @@ export const CODING_PROFILES = [
     handle: 'Prm01',
     url: 'https://codeforces.com/profile/Prm01',
     description: 'Regular participant in rated rounds focusing on graph theory, trees, and dynamic programming.',
-    accent: '#9333ea'
+    accent: '#047857'
   },
   {
     id: 'geeksforgeeks',

@@ -22,8 +22,8 @@ function HackathonCard({ item, index }) {
       transition={{ duration: 0.55, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
       className="relative"
     >
-      <div className="hidden lg:block absolute -left-6 top-8 bottom-8 w-px bg-gradient-to-b from-violet-500/0 via-violet-500/40 to-rose-500/0" />
-      <div className="hidden lg:block absolute -left-[34px] top-9 h-4 w-4 rounded-full bg-gradient-to-r from-violet-500 via-fuchsia-500 to-rose-500 shadow-[0_0_0_6px_rgba(139,92,246,0.12)]" />
+      <div className="hidden lg:block absolute -left-6 top-8 bottom-8 w-px bg-emerald-600/10" />
+      <div className="hidden lg:block absolute -left-[34px] top-9 h-4 w-4 rounded-full shadow-[0_0_0_6px_rgba(4, 120, 87,0.12)] bg-emerald-700" />
 
       <TiltCard className="p-6 md:p-7">
         <div className="flex items-start justify-between gap-4">
@@ -36,12 +36,12 @@ function HackathonCard({ item, index }) {
             </h3>
           </div>
           <div className="shrink-0 flex flex-col items-end gap-2">
-            <div className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold bg-gradient-to-r from-amber-500/15 via-rose-500/10 to-violet-500/15 border border-white/10 text-slate-700 dark:text-slate-200">
-              <Icon size={14} className="text-amber-500" />
+            <div className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold border border-white/10 text-slate-700 dark:text-slate-200 bg-emerald-600/10">
+              <Icon size={14} className="text-emerald-700" />
               {item.result}
             </div>
             {item.badge ? (
-              <span className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold bg-gradient-to-r from-violet-500/20 via-fuchsia-500/15 to-rose-500/15 border border-white/10 text-slate-700 dark:text-slate-200">
+              <span className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold border border-white/10 text-slate-700 dark:text-slate-200 bg-emerald-600/10">
                 {item.badge}
               </span>
             ) : null}

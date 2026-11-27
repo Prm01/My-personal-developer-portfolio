@@ -41,7 +41,7 @@ export default function LoadingScreen({ onLoaded }) {
         >
           {/* Subtle neon ambient circles */}
           <div className="absolute w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
-          <div className="absolute w-72 h-72 rounded-full bg-purple-500/10 blur-3xl translate-x-20 translate-y-20 pointer-events-none" />
+          <div className="absolute w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl translate-x-20 translate-y-20 pointer-events-none" />
 
           {/* 3D Spinning Geometric Wireframe Emblem */}
           <div className="relative w-28 h-28 mb-8 flex items-center justify-center">
@@ -58,7 +58,7 @@ export default function LoadingScreen({ onLoaded }) {
               className="absolute inset-2 rounded-2xl border-2 border-black/15"
             />
             {/* Central Monogram */}
-            <div className="w-16 h-16 rounded-xl bg-gradient-to-tr from-purple-600 via-amber-500 to-emerald-600 flex items-center justify-center text-white font-black text-xl tracking-tight shadow-xl shadow-purple-500/25">
+            <div className="w-16 h-16 rounded-xl flex items-center justify-center text-white font-black text-xl tracking-tight shadow-xl shadow-emerald-500/25 bg-emerald-700">
               PY
             </div>
           </div>
@@ -76,7 +76,7 @@ export default function LoadingScreen({ onLoaded }) {
           {/* Cyber Progress Bar */}
           <div className="w-56 h-1.5 bg-slate-200 dark:bg-slate-900 rounded-full mt-6 overflow-hidden border border-slate-300 dark:border-slate-800">
             <motion.div
-              className="h-full bg-gradient-to-r from-purple-500 via-amber-400 to-emerald-400"
+              className="h-full bg-emerald-700"
               style={{ width: `${progress}%` }}
               transition={{ duration: 0.1 }}
             />

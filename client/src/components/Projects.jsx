@@ -51,7 +51,7 @@ function TiltCard3D({ children, className = '' }) {
       <motion.div
         className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm"
         style={{
-          background: `radial-gradient(420px circle at ${glowX} ${glowY}, rgba(168, 85, 247, 0.28), rgba(16, 185, 129, 0.18), transparent 70%)`
+          background: `radial-gradient(420px circle at ${glowX} ${glowY}, rgba(4, 120, 87, 0.28), rgba(16, 185, 129, 0.18), transparent 70%)`
         }}
       />
       {children}
@@ -87,7 +87,7 @@ function ProjectCard({ project, index }) {
             {project.categories.map((cat) => (
               <span
                 key={cat}
-                className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-950/85 backdrop-blur-md text-purple-300 border border-black/15"
+                className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-950/85 backdrop-blur-md text-emerald-700 border border-black/15"
               >
                 {cat}
               </span>
@@ -98,7 +98,7 @@ function ProjectCard({ project, index }) {
         {/* Card Content with depth layers */}
         <div className="p-6 flex flex-col flex-1" style={{ transform: 'translateZ(18px)' }}>
           {/* Title */}
-          <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display group-hover:text-purple-400 transition-colors">
+          <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display group-hover:text-emerald-700 transition-colors">
             {project.title}
           </h3>
 
@@ -107,7 +107,7 @@ function ProjectCard({ project, index }) {
             className="mt-3 p-3 rounded-xl bg-slate-100/90 dark:bg-slate-950/50 border border-slate-200/60 dark:border-slate-800/60 text-xs sm:text-sm text-slate-700 dark:text-slate-300"
             style={{ transform: 'translateZ(22px)' }}
           >
-            <span className="font-semibold text-purple-600 dark:text-purple-400 block mb-0.5">
+            <span className="font-semibold text-emerald-700 dark:text-emerald-400 block mb-0.5">
               Problem:
             </span>
             {project.problem}
@@ -229,7 +229,7 @@ export default function Projects() {
                   {active && (
                     <motion.div
                       layoutId="activeFilterPill"
-                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-600 to-emerald-600 shadow-md"
+                      className="absolute inset-0 rounded-xl shadow-md bg-emerald-700"
                       transition={{ type: 'spring', stiffness: 350, damping: 28 }}
                     />
                   )}

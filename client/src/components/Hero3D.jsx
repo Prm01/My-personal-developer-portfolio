@@ -11,7 +11,7 @@ function StarField({ count = 140 }) {
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
     const palette = [
-      new THREE.Color('#c084fc'), // purple
+      new THREE.Color('#34d399'), // purple
       new THREE.Color('#f472b6'), // fuchsia
       new THREE.Color('#34d399'), // emerald
       new THREE.Color('#ffffff')  // white
@@ -102,8 +102,8 @@ function NeuralNetworkGlobe() {
       <mesh scale={[1.7, 1.7, 1.7]}>
         <icosahedronGeometry args={[1, 2]} />
         <meshStandardMaterial
-          color="#a855f7"
-          emissive="#7c3aed"
+          color="#047857"
+          emissive="#047857"
           emissiveIntensity={0.65}
           wireframe
           transparent
@@ -128,7 +128,7 @@ function NeuralNetworkGlobe() {
       {nodes.map((pos, idx) => (
         <mesh key={idx} position={pos.toArray()}>
           <sphereGeometry args={[0.045, 8, 8]} />
-          <meshBasicMaterial color={idx % 2 === 0 ? '#c084fc' : '#34d399'} />
+          <meshBasicMaterial color={idx % 2 === 0 ? '#34d399' : '#34d399'} />
         </mesh>
       ))}
     </group>
@@ -191,7 +191,7 @@ function StylizedLaptop({ mouse }) {
         {/* Display Panel */}
         <mesh position={[0, 0.65, 0.032]}>
           <planeGeometry args={[1.86, 1.16]} />
-          <meshStandardMaterial color="#0b0615" emissive="#7c3aed" emissiveIntensity={0.18} />
+          <meshStandardMaterial color="#0b0615" emissive="#047857" emissiveIntensity={0.18} />
         </mesh>
 
         {/* Top window dots */}
@@ -201,7 +201,7 @@ function StylizedLaptop({ mouse }) {
         </mesh>
         <mesh position={[-0.67, 1.15, 0.035]}>
           <circleGeometry args={[0.025, 8]} />
-          <meshBasicMaterial color="#f59e0b" />
+          <meshBasicMaterial color="#64748b" />
         </mesh>
         <mesh position={[-0.59, 1.15, 0.035]}>
           <circleGeometry args={[0.025, 8]} />
@@ -247,7 +247,7 @@ function InteractiveScene({ mouse }) {
       {/* Lighting (Purple & Emerald) */}
       <ambientLight intensity={0.65} />
       <directionalLight position={[5, 8, 5]} intensity={1.2} />
-      <pointLight position={[-5, 3, 2]} intensity={0.9} color="#c084fc" />
+      <pointLight position={[-5, 3, 2]} intensity={0.9} color="#34d399" />
       <pointLight position={[5, -3, 2]} intensity={0.9} color="#34d399" />
 
       {/* Background Starfield */}

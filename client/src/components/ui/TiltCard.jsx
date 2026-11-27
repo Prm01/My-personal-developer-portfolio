@@ -57,7 +57,7 @@ export default function TiltCard({
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(600px circle at var(--glow-x) var(--glow-y), rgba(139,92,246,0.22), transparent 40%)',
+              'radial-gradient(600px circle at var(--glow-x) var(--glow-y), rgba(4, 120, 87,0.22), transparent 40%)',
             opacity: 'var(--glow-a)'
           }}
         />

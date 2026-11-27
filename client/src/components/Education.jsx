@@ -4,8 +4,8 @@ import { GraduationCap, MapPin, Calendar, BookOpen } from 'lucide-react';
 import { EDUCATION } from '../data/premiumSections';
 
 const ORBS = [
-  { w: 320, h: 320, top: '-10%', left: '-8%', from: 'from-violet-500/20', to: 'to-fuchsia-500/5', dur: 8 },
-  { w: 240, h: 240, top: '60%', right: '-5%', from: 'from-rose-500/15', to: 'to-violet-500/5', dur: 10 },
+  { w: 320, h: 320, top: '-10%', left: '-8%', from: 'from-emerald-500/20', to: 'to-emerald-500/5', dur: 8 },
+  { w: 240, h: 240, top: '60%', right: '-5%', from: 'from-emerald-500/15', to: 'to-emerald-500/5', dur: 10 },
 ];
 
 function TiltCard({ children, className }) {
@@ -48,7 +48,7 @@ function EduCard({ edu, index, inView }) {
         <motion.div
           animate={{ opacity: hovered ? 1 : 0 }}
           transition={{ duration: 0.3 }}
-          className="absolute -inset-px rounded-2xl bg-gradient-to-r from-violet-500/40 via-fuchsia-500/30 to-rose-500/40 blur-sm pointer-events-none"
+          className="absolute -inset-px rounded-2xl blur-sm pointer-events-none bg-emerald-600/10"
         />
 
         <div
@@ -58,7 +58,7 @@ function EduCard({ edu, index, inView }) {
         >
           {/* Top accent bar */}
           <motion.div
-            className="h-1 w-full bg-gradient-to-r from-violet-500 via-fuchsia-500 to-rose-500"
+            className="h-1 w-full bg-emerald-700"
             initial={{ scaleX: 0, originX: 0 }}
             animate={inView ? { scaleX: 1 } : {}}
             transition={{ delay: index * 0.18 + 0.3, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -71,9 +71,9 @@ function EduCard({ edu, index, inView }) {
                 <motion.div
                   animate={{ rotate: hovered ? 360 : 0 }}
                   transition={{ duration: 0.8, ease: 'easeInOut' }}
-                  className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-500 opacity-30 blur-sm"
+                  className="absolute -inset-1 rounded-2xl opacity-30 blur-sm bg-emerald-700"
                 />
-                <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center text-white shadow-lg">
+                <div className="relative w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg bg-emerald-700">
                   <GraduationCap size={26} />
                 </div>
               </div>
@@ -82,16 +82,16 @@ function EduCard({ edu, index, inView }) {
                 <h3 className="font-display font-bold text-lg md:text-xl text-slate-900 dark:text-white leading-tight mb-1">
                   {edu.degree}
                 </h3>
-                <p className="text-violet-600 dark:text-violet-400 font-semibold text-sm md:text-base">
+                <p className="text-emerald-700 dark:text-emerald-400 font-semibold text-sm md:text-base">
                   {edu.institute}
                 </p>
 
                 <div className="flex flex-wrap gap-4 mt-3">
                   <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                    <MapPin size={12} className="text-violet-400" /> {edu.location}
+                    <MapPin size={12} className="text-emerald-700" /> {edu.location}
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                    <Calendar size={12} className="text-violet-400" /> {edu.period}
+                    <Calendar size={12} className="text-emerald-700" /> {edu.period}
                   </span>
                 </div>
 
@@ -105,7 +105,7 @@ function EduCard({ edu, index, inView }) {
                         animate={inView ? { opacity: 1, scale: 1 } : {}}
                         transition={{ delay: index * 0.18 + 0.4 + i * 0.05 }}
                         whileHover={{ scale: 1.1, y: -2 }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 border border-violet-200/60 dark:border-white/15 cursor-default"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-white/15 cursor-default"
                       >
                         <BookOpen size={10} /> {tag}
                       </motion.span>
@@ -180,7 +180,7 @@ export default function Education() {
           {/* Vertical connector */}
           <div className="absolute left-7 top-16 bottom-16 w-px hidden md:block">
             <motion.div
-              className="w-full h-full bg-gradient-to-b from-violet-500/60 via-fuchsia-500/40 to-transparent"
+              className="w-full h-full to-transparent bg-emerald-600/10"
               initial={{ scaleY: 0, originY: 0 }}
               animate={inView ? { scaleY: 1 } : {}}
               transition={{ delay: 0.4, duration: 1, ease: [0.22, 1, 0.36, 1] }}

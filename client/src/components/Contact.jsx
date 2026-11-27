@@ -113,23 +113,23 @@ export default function Contact() {
                 Primary Contact
               </span>
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-purple-500/10 dark:bg-purple-950/40 border border-black/15 flex items-center justify-center text-purple-600 dark:text-purple-400 shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-emerald-500/10 dark:bg-emerald-950/40 border border-black/15 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shrink-0">
                   <Mail size={22} aria-hidden="true" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="text-base sm:text-lg font-bold text-slate-900 dark:text-white hover:text-purple-400 truncate block transition-colors"
+                    className="text-base sm:text-lg font-bold text-slate-900 dark:text-white hover:text-emerald-700 truncate block transition-colors"
                   >
                     {PROFILE.email}
                   </a>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Academic email (RGIPT)
+                    Personal email
                   </p>
                 </div>
                 <button
                   onClick={handleCopyEmail}
-                  className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-black/40 text-slate-600 dark:text-slate-400 hover:text-purple-400 transition-colors"
+                  className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-black/40 text-slate-600 dark:text-slate-400 hover:text-emerald-700 transition-colors"
                   aria-label="Copy email address"
                   title="Copy email to clipboard"
                 >
@@ -158,8 +158,8 @@ export default function Contact() {
                     icon: Linkedin
                   },
                   {
-                    name: 'Secondary Mail',
-                    handle: 'pramodyadav2948',
+                    name: 'College Mail',
+                    handle: '23mc3037@rgipt.ac.in',
                     url: `mailto:${PROFILE.secondaryEmail}`,
                     icon: Mail
                   }
@@ -171,13 +171,13 @@ export default function Contact() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-black/40 hover:bg-purple-500/5 transition-all flex items-center gap-3 group"
+                      className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-black/40 hover:bg-emerald-500/5 transition-all flex items-center gap-3 group"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 group-hover:text-purple-400 transition-colors">
+                      <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 group-hover:text-emerald-700 transition-colors">
                         <Icon size={16} aria-hidden="true" />
                       </div>
                       <div className="min-w-0">
-                        <span className="text-xs font-bold text-slate-900 dark:text-white block group-hover:text-purple-400 transition-colors">
+                        <span className="text-xs font-bold text-slate-900 dark:text-white block group-hover:text-emerald-700 transition-colors">
                           {social.name}
                         </span>
                         <span className="text-[11px] text-slate-500 dark:text-slate-400 truncate block">
@@ -191,7 +191,7 @@ export default function Contact() {
             </div>
 
             {/* Closing statement */}
-            <div className="p-5 rounded-2xl bg-gradient-to-r from-purple-500/10 via-fuchsia-500/10 to-emerald-500/10 border border-black/15">
+            <div className="p-5 rounded-2xl border border-black/15 bg-emerald-600/10">
               <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 text-center sm:text-left">
                 &ldquo;Let&apos;s build something impactful together.&rdquo;
               </p>
@@ -239,13 +239,13 @@ export default function Contact() {
                   {errMsg && (
                     <div
                       role="alert"
-                      className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs space-y-2"
+                      className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs space-y-2"
                     >
                       <p className="font-semibold leading-relaxed">{errMsg}</p>
                       <div className="flex flex-wrap gap-2 pt-1">
                         <a
                           href={mailtoHref}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold text-xs hover:bg-rose-500 transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-500 transition-colors"
                         >
                           <Mail size={13} aria-hidden="true" />
                           <span>Open in Email Client</span>
@@ -253,7 +253,7 @@ export default function Contact() {
                         <button
                           type="button"
                           onClick={handleCopyEmail}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-800 dark:text-rose-200 font-semibold text-xs hover:bg-rose-500/30 transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-800 dark:text-emerald-400 font-semibold text-xs hover:bg-emerald-500/30 transition-colors"
                         >
                           <Copy size={13} aria-hidden="true" />
                           <span>Copy Email ({PROFILE.email})</span>
@@ -276,7 +276,7 @@ export default function Contact() {
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder="Jane Doe"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/60 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus-visible:ring-2 focus-visible:ring-purple-500"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/60 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus-visible:ring-2 focus-visible:ring-emerald-500"
                     />
                   </div>
 
@@ -294,7 +294,7 @@ export default function Contact() {
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       placeholder="jane@example.com"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/60 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus-visible:ring-2 focus-visible:ring-purple-500"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/60 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus-visible:ring-2 focus-visible:ring-emerald-500"
                     />
                   </div>
 
@@ -311,7 +311,7 @@ export default function Contact() {
                       value={form.subject}
                       onChange={(e) => setForm({ ...form, subject: e.target.value })}
                       placeholder="Internship / Open Source Collaboration"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/60 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus-visible:ring-2 focus-visible:ring-purple-500"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/60 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus-visible:ring-2 focus-visible:ring-emerald-500"
                     />
                   </div>
 
@@ -329,7 +329,7 @@ export default function Contact() {
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
                       placeholder="Write your message here..."
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/60 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus-visible:ring-2 focus-visible:ring-purple-500 resize-none"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/60 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus-visible:ring-2 focus-visible:ring-emerald-500 resize-none"
                     />
                   </div>
 

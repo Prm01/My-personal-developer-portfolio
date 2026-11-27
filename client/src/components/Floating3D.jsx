@@ -21,11 +21,11 @@ function Cube({ mouse }) {
       <mesh ref={meshRef}>
         <boxGeometry args={[1.2, 1.2, 1.2]} />
         <meshStandardMaterial
-          color="#8b5cf6"
+          color="#047857"
           wireframe
           transparent
           opacity={0.6}
-          emissive="#8b5cf6"
+          emissive="#047857"
           emissiveIntensity={0.2}
         />
       </mesh>
@@ -62,7 +62,7 @@ export default function Floating3D() {
       >
         <ambientLight intensity={0.6} />
         <pointLight position={[5, 5, 5]} intensity={1} />
-        <pointLight position={[-3, -3, 2]} intensity={0.3} color="#c084fc" />
+        <pointLight position={[-3, -3, 2]} intensity={0.3} color="#34d399" />
         <Cube mouse={mouse} />
       </Canvas>
     </div>

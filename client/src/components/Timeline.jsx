@@ -30,10 +30,10 @@ function TimelineCard({ entry, index }) {
               key={r}
               animate={{ scale: [1, 1.8 + r * 0.4], opacity: [0.4, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, delay: r * 0.4, ease: 'easeOut' }}
-              className="absolute inset-0 rounded-full bg-violet-500/40"
+              className="absolute inset-0 rounded-full bg-emerald-500/40"
             />
           ))}
-          <div className="relative w-6 h-6 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 border-4 border-white dark:border-slate-950 shadow-[0_0_16px_rgba(139,92,246,0.6)]" />
+          <div className="relative w-6 h-6 rounded-full border-4 border-white dark:border-slate-950 shadow-[0_0_16px_rgba(4, 120, 87,0.6)] bg-emerald-700" />
         </motion.div>
       </div>
 
@@ -45,7 +45,7 @@ function TimelineCard({ entry, index }) {
       >
         {/* Left accent bar */}
         <motion.div
-          className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-violet-500 via-fuchsia-500 to-rose-500"
+          className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-700"
           initial={{ scaleY: 0, originY: 0 }}
           animate={inView ? { scaleY: 1 } : {}}
           transition={{ delay: index * 0.15 + 0.3, duration: 0.6 }}
@@ -58,7 +58,7 @@ function TimelineCard({ entry, index }) {
               <motion.div
                 whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
                 transition={{ duration: 0.4 }}
-                className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center text-white shadow-md shrink-0"
+                className="w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-md shrink-0 bg-emerald-700"
               >
                 <Briefcase size={18} />
               </motion.div>
@@ -66,10 +66,10 @@ function TimelineCard({ entry, index }) {
                 <h3 className="font-display font-bold text-slate-900 dark:text-white leading-tight">
                   {entry.role}
                 </h3>
-                <p className="text-violet-600 dark:text-violet-400 text-sm font-semibold">{entry.org}</p>
+                <p className="text-emerald-700 dark:text-emerald-400 text-sm font-semibold">{entry.org}</p>
               </div>
             </div>
-            <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-gradient-to-r from-violet-500/10 to-fuchsia-500/10 dark:from-violet-500/20 dark:to-fuchsia-500/20 text-violet-700 dark:text-violet-300 border border-violet-200/60 dark:border-white/15 shrink-0">
+            <span className="text-xs font-semibold px-3 py-1.5 rounded-full text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-white/15 shrink-0 bg-emerald-600/10">
               {entry.period}
             </span>
           </div>
@@ -94,7 +94,7 @@ function TimelineCard({ entry, index }) {
           {/* Expand toggle */}
           <button
             onClick={() => setExpanded(!expanded)}
-            className="mt-2 flex items-center gap-1 text-xs font-semibold text-violet-600 dark:text-violet-400 hover:text-violet-700 dark:hover:text-violet-300 transition-colors"
+            className="mt-2 flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
           >
             {expanded ? 'Show less' : 'Read more'}
             <motion.span animate={{ rotate: expanded ? 180 : 0 }} transition={{ duration: 0.25 }}>
@@ -111,9 +111,9 @@ function TimelineCard({ entry, index }) {
                 animate={inView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ delay: index * 0.15 + 0.35 + i * 0.04 }}
                 whileHover={{ scale: 1.1, y: -2 }}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-violet-100 dark:hover:bg-violet-900/30 hover:text-violet-700 dark:hover:text-violet-300 transition-colors cursor-default"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/30 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors cursor-default"
               >
-                <Zap size={9} className="text-violet-400" /> {tag}
+                <Zap size={9} className="text-emerald-700" /> {tag}
               </motion.span>
             ))}
           </div>
@@ -144,7 +144,7 @@ export default function Timeline() {
       <motion.div
         animate={{ opacity: [0.1, 0.2, 0.1], scale: [1, 1.1, 1] }}
         transition={{ duration: 7, repeat: Infinity }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full bg-violet-500/10 blur-3xl pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"
       />
 
       <div className="relative">
@@ -182,7 +182,7 @@ export default function Timeline() {
           {/* Scroll-driven line */}
           <div className="absolute left-3 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 overflow-hidden">
             <motion.div
-              className="w-full bg-gradient-to-b from-violet-500 via-fuchsia-500 to-rose-500 origin-top"
+              className="w-full origin-top bg-emerald-700"
               style={{ height: lineHeight }}
             />
           </div>

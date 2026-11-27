@@ -15,7 +15,7 @@ export default function ScrollProgress() {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-[3px] z-[100] origin-left bg-gradient-to-r from-purple-500 via-fuchsia-500 to-emerald-400 shadow-[0_0_12px_rgba(168,85,247,0.6)]"
+      className="fixed top-0 left-0 right-0 h-[3px] z-[100] origin-left shadow-[0_0_12px_rgba(4, 120, 87,0.6)] bg-emerald-700"
       style={{ scaleX }}
     />
   );

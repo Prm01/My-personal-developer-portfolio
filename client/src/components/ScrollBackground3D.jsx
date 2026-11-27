@@ -44,7 +44,7 @@ function AmbientScrollParticles({ scrollYProgress }) {
         </bufferGeometry>
         <pointsMaterial
           size={0.05}
-          color="#a855f7"
+          color="#047857"
           transparent
           opacity={0.35}
           depthWrite={false}
