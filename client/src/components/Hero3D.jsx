@@ -1,6 +1,6 @@
 import { useRef, useMemo, useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, Text } from '@react-three/drei';
+import { Text } from '@react-three/drei';
 import * as THREE from 'three';
 
 // Particle starfield background (Purple, Fuchsia, Emerald, White)
@@ -229,77 +229,6 @@ const wardAlert = await rahat.dispatch({
   );
 }
 
-// Floating Tech Cube (React=Fuchsia, Python=Amber, Node=Emerald, AWS=Orange, Docker=Purple)
-function TechCube({ position, color, emissiveColor, label, labelSub, speed = 2, rotSpeed = 0.5 }) {
-  const cubeRef = useRef();
-
-  useFrame((state) => {
-    if (!cubeRef.current) return;
-    cubeRef.current.rotation.x = state.clock.elapsedTime * rotSpeed * 0.3;
-    cubeRef.current.rotation.y = state.clock.elapsedTime * rotSpeed * 0.5;
-  });
-
-  return (
-    <Float speed={speed} rotationIntensity={0.35} floatIntensity={0.55} position={position}>
-      <group ref={cubeRef}>
-        <mesh scale={[0.85, 0.85, 0.85]}>
-          <boxGeometry args={[1, 1, 1]} />
-          <meshStandardMaterial
-            color={color}
-            emissive={emissiveColor}
-            emissiveIntensity={0.55}
-            roughness={0.25}
-            metalness={0.75}
-            wireframe
-            transparent
-            opacity={0.75}
-          />
-        </mesh>
-
-        <Text
-          position={[0, 0, 0.46]}
-          fontSize={0.22}
-          color="#ffffff"
-          anchorX="center"
-          anchorY="middle"
-          fontWeight="bold"
-        >
-          {label}
-        </Text>
-        {labelSub && (
-          <Text
-            position={[0, -0.22, 0.46]}
-            fontSize={0.12}
-            color={color}
-            anchorX="center"
-            anchorY="middle"
-          >
-            {labelSub}
-          </Text>
-        )}
-      </group>
-    </Float>
-  );
-}
-
-// Glowing 3D Code Bracket Object (Purple / Emerald)
-function CodeBracket({ text, position, color = '#c084fc', outlineColor = '#7c3aed', scale = 1, speed = 1.8 }) {
-  return (
-    <Float speed={speed} rotationIntensity={0.3} floatIntensity={0.5} position={position}>
-      <Text
-        fontSize={0.7 * scale}
-        color={color}
-        anchorX="center"
-        anchorY="middle"
-        outlineWidth={0.02}
-        outlineColor={outlineColor}
-      >
-        {text}
-      </Text>
-    </Float>
-  );
-}
-
 // Interactive Parallax Scene Root
 function InteractiveScene({ mouse }) {
   const groupRef = useRef();
@@ -330,56 +259,6 @@ function InteractiveScene({ mouse }) {
       {/* Stylized 3D Cyber Laptop */}
       <StylizedLaptop mouse={mouse} />
 
-      {/* Floating Code Brackets */}
-      <CodeBracket text="{ }" position={[-2.8, 1.6, -1.5]} color="#c084fc" outlineColor="#7c3aed" scale={1.2} speed={2} />
-      <CodeBracket text="</>" position={[3.2, 1.8, -2]} color="#34d399" outlineColor="#059669" scale={1.1} speed={1.7} />
-
-      {/* Floating Tech Cubes: React (Fuchsia), Python (Amber), Node (Emerald), AWS (Orange), Docker (Purple) */}
-      <TechCube
-        position={[-2.4, -0.9, -1]}
-        color="#e879f9"
-        emissiveColor="#c026d3"
-        label="React"
-        labelSub="Full Stack"
-        speed={1.9}
-        rotSpeed={0.4}
-      />
-      <TechCube
-        position={[1.2, 2.3, -1.8]}
-        color="#fbbf24"
-        emissiveColor="#d97706"
-        label="Python"
-        labelSub="FastAPI"
-        speed={2.2}
-        rotSpeed={0.5}
-      />
-      <TechCube
-        position={[-1.2, 2.3, -2.2]}
-        color="#f97316"
-        emissiveColor="#c2410c"
-        label="AWS"
-        labelSub="Bedrock"
-        speed={1.7}
-        rotSpeed={0.35}
-      />
-      <TechCube
-        position={[3.2, -1.8, -1.5]}
-        color="#a855f7"
-        emissiveColor="#7c3aed"
-        label="Docker"
-        labelSub="DevOps"
-        speed={2.4}
-        rotSpeed={0.45}
-      />
-      <TechCube
-        position={[-3.1, 0.4, -1.8]}
-        color="#10b981"
-        emissiveColor="#059669"
-        label="Node"
-        labelSub="Express"
-        speed={1.8}
-        rotSpeed={0.4}
-      />
     </group>
   );
 }
@@ -414,7 +293,7 @@ export default function Hero3D() {
   }
 
   return (
-    <div className="absolute inset-0 z-0 pointer-events-none">
+    <div className="absolute inset-0 z-0 pointer-events-none opacity-60">
       <Canvas
         camera={{ position: [0, 0, 5], fov: 50 }}
         gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}

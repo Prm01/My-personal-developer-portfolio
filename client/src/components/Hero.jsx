@@ -50,7 +50,7 @@ export default function Hero() {
 
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-semibold shadow-sm backdrop-blur-md">
                 <GitBranch size={13} className="text-purple-400" />
-                <span>Open Source: Learning Unlimited &amp; Neutralinojs</span>
+                <span>Creator of Recura · Open Source Contributor</span>
               </span>
             </motion.div>
 
@@ -97,7 +97,7 @@ export default function Hero() {
               transition={{ duration: 0.55, delay: 0.3 }}
               className="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0"
             >
-              Engineering scalable distributed systems, agentic AI pipelines, and high-performance full-stack applications with measurable production impact.
+              Final-year Math &amp; Computing student building AI infrastructure and full-stack apps. Creator of Recura, an open-source LLM gateway in Go, with merged PRs in Learning Unlimited and Neutralinojs.
             </motion.p>
 
             {/* Action Buttons: View Projects, Contact */}

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Award, Trophy, Users, CheckCircle2, Code2, ExternalLink, Terminal } from 'lucide-react';
+import { Award, Trophy, Users, Code2, ExternalLink, Terminal } from 'lucide-react';
 import { ACHIEVEMENTS_DATA, CODING_PROFILES } from '../data/premiumSections';
 
 const ACHIEVEMENT_ICONS = [Trophy, Award, Users];
@@ -119,10 +119,6 @@ export default function Achievements() {
                     <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                       {item.description}
                     </p>
-                  </div>
-
-                  <div className="mt-6 pt-3 border-t border-slate-200/50 dark:border-slate-800/50 flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
-                    <CheckCircle2 size={13} aria-hidden="true" /> Verified Academic Milestone
                   </div>
                 </motion.div>
               );

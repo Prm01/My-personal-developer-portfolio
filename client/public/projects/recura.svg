@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f19"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="none" stroke="#8b5cf6" stroke-opacity="0.25" stroke-width="2"/>
+
+  <!-- header -->
+  <circle cx="28" cy="26" r="6" fill="#8b5cf6"/>
+  <text x="44" y="31" fill="#e5e7eb" font-size="14" font-weight="700">RECURA // LLM Gateway</text>
+  <text x="772" y="31" fill="#9ca3af" font-size="12" text-anchor="end">Go · MIT</text>
+  <line x1="0" y1="48" x2="800" y2="48" stroke="#1f2937"/>
+
+  <!-- pipeline -->
+  <g font-size="12" text-anchor="middle">
+    <rect x="24" y="78" width="96" height="44" rx="8" fill="#1f2937" stroke="#374151"/>
+    <text x="72" y="104" fill="#e5e7eb">Client</text>
+    <rect x="146" y="78" width="112" height="44" rx="8" fill="#2e1065" stroke="#8b5cf6"/>
+    <text x="202" y="104" fill="#ddd6fe">Rate limit</text>
+    <rect x="284" y="78" width="124" height="44" rx="8" fill="#2e1065" stroke="#8b5cf6"/>
+    <text x="346" y="104" fill="#ddd6fe">Semantic cache</text>
+    <rect x="434" y="78" width="112" height="44" rx="8" fill="#2e1065" stroke="#8b5cf6"/>
+    <text x="490" y="104" fill="#ddd6fe">Coalesce</text>
+    <rect x="572" y="78" width="96" height="44" rx="8" fill="#2e1065" stroke="#8b5cf6"/>
+    <text x="620" y="104" fill="#ddd6fe">Router</text>
+    <rect x="694" y="66" width="84" height="22" rx="5" fill="#1f2937" stroke="#374151"/>
+    <text x="736" y="81" fill="#d1d5db" font-size="11">OpenAI</text>
+    <rect x="694" y="91" width="84" height="22" rx="5" fill="#1f2937" stroke="#374151"/>
+    <text x="736" y="106" fill="#d1d5db" font-size="11">Claude</text>
+    <rect x="694" y="116" width="84" height="22" rx="5" fill="#1f2937" stroke="#374151"/>
+    <text x="736" y="131" fill="#d1d5db" font-size="11">Gemini</text>
+  </g>
+  <g stroke="#6b7280" stroke-width="1.5">
+    <line x1="120" y1="100" x2="146" y2="100"/>
+    <line x1="258" y1="100" x2="284" y2="100"/>
+    <line x1="408" y1="100" x2="434" y2="100"/>
+    <line x1="546" y1="100" x2="572" y2="100"/>
+    <line x1="668" y1="100" x2="694" y2="77"/>
+    <line x1="668" y1="100" x2="694" y2="102"/>
+    <line x1="668" y1="100" x2="694" y2="127"/>
+  </g>
+  <!-- cache hit return path -->
+  <path d="M346 122 V150 H72 V122" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="209" y="166" fill="#34d399" font-size="12" text-anchor="middle">cache hit · answered without a model call</text>
+
+  <!-- stat tiles -->
+  <g>
+    <rect x="24" y="196" width="236" height="104" rx="10" fill="#111827" stroke="#10b981" stroke-opacity="0.5"/>
+    <text x="40" y="222" fill="#9ca3af" font-size="11">SERVED FROM CACHE</text>
+    <text x="40" y="266" fill="#34d399" font-size="38" font-weight="700">70.5%</text>
+    <text x="40" y="288" fill="#6b7280" font-size="11">2,000-request benchmark</text>
+
+    <rect x="282" y="196" width="236" height="104" rx="10" fill="#111827" stroke="#8b5cf6" stroke-opacity="0.5"/>
+    <text x="298" y="222" fill="#9ca3af" font-size="11">WRONG ANSWERS</text>
+    <text x="298" y="266" fill="#c4b5fd" font-size="38" font-weight="700">0</text>
+    <text x="298" y="288" fill="#6b7280" font-size="11">at threshold 0.85</text>
+
+    <rect x="540" y="196" width="236" height="104" rx="10" fill="#111827" stroke="#f59e0b" stroke-opacity="0.5"/>
+    <text x="556" y="222" fill="#9ca3af" font-size="11">MODEL CALLS IN A SPIKE</text>
+    <text x="556" y="266" fill="#fbbf24" font-size="38" font-weight="700">268→134</text>
+    <text x="556" y="288" fill="#6b7280" font-size="11">with request coalescing</text>
+  </g>
+
+  <!-- terminal -->
+  <rect x="24" y="320" width="752" height="108" rx="10" fill="#030712" stroke="#1f2937"/>
+  <g font-size="12">
+    <text x="40" y="346" fill="#6b7280">$ curl localhost:8080/v1/chat/completions -d '{"messages":[...]}'</text>
+    <text x="40" y="368" fill="#f59e0b">X-Recura-Cache: MISS   model: claude   1,180 ms</text>
+    <text x="40" y="390" fill="#6b7280">$ # same question, different words</text>
+    <text x="40" y="412" fill="#34d399">X-Recura-Cache: HIT    similarity: 0.93   0.4 ms</text>
+  </g>
+</svg>

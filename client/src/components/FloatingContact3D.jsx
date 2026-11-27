@@ -24,7 +24,7 @@ export default function FloatingContact3D() {
         onMouseLeave={() => setHovered(false)}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.94 }}
-        className="relative group p-3.5 rounded-2xl bg-slate-900/90 text-white border border-purple-500/40 shadow-xl shadow-purple-500/15 backdrop-blur-xl flex items-center gap-2.5 overflow-hidden"
+        className="relative group p-2 rounded-2xl bg-slate-900/90 text-white border border-purple-500/40 shadow-xl shadow-purple-500/15 backdrop-blur-xl flex items-center gap-2.5 overflow-hidden"
         aria-label="Open contact form"
         title="Quick Contact"
       >
@@ -35,6 +35,7 @@ export default function FloatingContact3D() {
           <Mail size={17} aria-hidden="true" />
         </div>
 
+        {hovered && (
         <div className="relative z-10 text-left pr-1">
           <span className="text-[11px] font-bold text-slate-400 block uppercase tracking-wider">
             Quick Connect
@@ -44,6 +45,7 @@ export default function FloatingContact3D() {
             <Sparkles size={11} className="text-emerald-400" />
           </span>
         </div>
+        )}
       </motion.button>
     </div>
   );

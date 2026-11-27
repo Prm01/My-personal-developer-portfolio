@@ -9,10 +9,11 @@ const STAT_ICONS = [Code2, Award, Rocket, GitPullRequest];
 function AnimatedCounter({ value, inView }) {
   const spring = useSpring(0, { mass: 0.8, stiffness: 75, damping: 15 });
   const display = useTransform(spring, (current) => Math.round(current));
-  const [val, setVal] = useState(0);
+  const [val, setVal] = useState(value);
 
   useEffect(() => {
     if (inView) {
+      spring.jump(0);
       spring.set(value);
     }
   }, [inView, value, spring]);
@@ -120,10 +121,10 @@ export default function About() {
             I am a final year student in <strong className="text-slate-900 dark:text-white font-semibold">Mathematics &amp; Computing</strong> at <strong className="text-slate-900 dark:text-white font-semibold">Rajiv Gandhi Institute of Petroleum Technology (RGIPT, 2027)</strong>, with experience as a <strong className="text-slate-900 dark:text-white font-semibold">Software Engineer Intern</strong> at <strong className="text-slate-900 dark:text-white font-semibold">Polluxa</strong>.
           </p>
           <p>
-            I architect high-performance full-stack web platforms, agentic AI systems, and automated data workflows with mathematical precision. My engineering philosophy combines algorithmic rigor with clean systems design to ship reliable, production-ready software.
+            I like building the parts of a system that make it fast, cheap and reliable. My main project, <strong className="text-slate-900 dark:text-white font-semibold">Recura</strong>, is an open-source LLM gateway in Go that answers repeated questions from a semantic cache, falls back when a model provider fails, and rate-limits users. I measure what I build: every number on this page comes with how it was measured.
           </p>
           <p>
-            Open Source: contributed to two organizations, Learning Unlimited and Neutralinojs. I thrive in collaborative developer communities and am dedicated to building technology that delivers measurable real-world impact.
+            In open source, I have merged pull requests in Learning Unlimited and Neutralinojs, and I review issues and pull requests on Recura from other developers.
           </p>
         </motion.div>
 

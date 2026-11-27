@@ -6,7 +6,7 @@ const PERSON_SCHEMA = {
   '@type': 'Person',
   name: PROFILE.name,
   jobTitle: 'Full Stack & AI Developer',
-  description: 'B.Tech Mathematics & Computing at RGIPT (2027). Open Source Contributor to Learning Unlimited and Neutralinojs. Building distributed systems, agentic AI pipelines, and high-performance applications.',
+  description: 'Pramod Yadav, final-year B.Tech Mathematics & Computing at RGIPT (2027). Creator of Recura, an open-source LLM gateway in Go. Merged PRs in Learning Unlimited and Neutralinojs. Projects: Recura, Rahat, BhoomiAI.',
   url: 'https://my-personal-developer-portfolio.onrender.com',
   email: PROFILE.email,
   sameAs: [
@@ -37,7 +37,7 @@ const PERSON_SCHEMA = {
 
 export default function SEO({
   title = 'Pramod Yadav | Full Stack & AI Developer | Open Source Contributor (RGIPT 2027)',
-  description = 'Pramod Yadav — B.Tech Mathematics & Computing at RGIPT. Full Stack & AI Developer. Open Source: contributed to two organizations, Learning Unlimited and Neutralinojs. Projects: Rahat (AWS Bedrock), BhoomiAI (TrOCR + LangChain), and MERN platforms.',
+  description = 'Pramod Yadav, final-year B.Tech Mathematics & Computing at RGIPT (2027). Creator of Recura, an open-source LLM gateway in Go. Merged PRs in Learning Unlimited and Neutralinojs. Projects: Recura, Rahat, BhoomiAI.',
   keywords = 'Pramod Yadav, Full Stack Developer, AI Developer, RGIPT, Mathematics and Computing, Rahat, BhoomiAI, FastAPI, AWS Bedrock, TrOCR, LangChain, Neutralinojs, Learning Unlimited, CodeChef, Codeforces, GeeksforGeeks, React, Node.js',
   image = '/og-image.png'
 }) {

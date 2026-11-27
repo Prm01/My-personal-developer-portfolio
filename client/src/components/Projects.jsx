@@ -154,10 +154,10 @@ function ProjectCard({ project, index }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-accent flex-1 !py-2.5 text-xs font-semibold"
-                aria-label={`Open live application for ${project.title}`}
+                aria-label={`${project.liveLabel || 'Open live application'} for ${project.title}`}
               >
                 <ExternalLink size={14} aria-hidden="true" />
-                <span>Live Demo</span>
+                <span>{project.liveLabel || 'Live Demo'}</span>
               </a>
             )}
             {project.github && (
@@ -207,7 +207,7 @@ export default function Projects() {
               </span>
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl">
-              Architecting mission-critical AI pipelines, distributed warning systems, and accessible full-stack applications.
+              An open-source LLM gateway, a flood and heat warning system, an OCR pipeline for land records, and a full-stack booking app.
             </p>
           </div>
 

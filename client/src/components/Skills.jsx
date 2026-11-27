@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Layout, Server, Cloud, Cpu, Code2, CheckCircle2 } from 'lucide-react';
+import { Layout, Server, Cloud, Cpu, Code2 } from 'lucide-react';
 import { SKILL_GROUPS } from '../data/premiumSections';
 
 const SkillSphere3D = lazy(() => import('./SkillSphere3D'));
@@ -90,12 +90,6 @@ export default function Skills() {
                       </span>
                     ))}
                   </div>
-                </div>
-
-                <div className="mt-5 pt-3 border-t border-slate-200/50 dark:border-slate-800/50 flex items-center justify-between text-xs text-slate-400">
-                  <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
-                    <CheckCircle2 size={13} aria-hidden="true" /> Verified in projects
-                  </span>
                 </div>
               </motion.div>
             );

@@ -8,29 +8,57 @@ export const STATS = [
   },
   {
     id: 's2',
-    numericValue: 2,
-    prefix: 'Top ',
-    suffix: '%',
-    label: 'JEE Advanced Qualified',
-    sub: 'National rank among 1.2M+ candidates'
+    numericValue: 3,
+    suffix: ' PRs',
+    label: 'Merged in Open Source',
+    sub: 'Learning Unlimited & Neutralinojs'
   },
   {
     id: 's3',
-    numericValue: 3,
-    suffix: ' Major',
-    label: 'Production & AI Projects',
-    sub: 'Deployed full-stack & agentic systems'
+    numericValue: 4,
+    suffix: '',
+    label: 'Shipped Projects',
+    sub: 'Recura, Rahat, BhoomiAI & more'
   },
   {
     id: 's4',
-    numericValue: 2,
-    suffix: ' Orgs',
-    label: 'Open Source Contributions',
-    sub: 'Learning Unlimited & Neutralinojs'
+    numericValue: 70,
+    suffix: '%',
+    label: 'Calls Served From Cache',
+    sub: 'Recura benchmark, 0 wrong answers'
   }
 ];
 
 export const PROJECTS = [
+  {
+    id: 'recura',
+    title: 'Recura: Open-Source LLM Gateway',
+    tagline: 'Semantic caching, request coalescing and provider fallback in one Go binary',
+    problem: 'Apps that call LLMs pay again and again for questions that mean the same thing, wait seconds per reply, and go down when one provider has an outage.',
+    categories: ['AI', 'Backend'],
+    outcomes: [
+      'Built an OpenAI-compatible gateway in Go with a semantic cache: on a 2,000-request labelled benchmark, 70.5% of requests were served from cache with 0 wrong answers.',
+      'Picked the 0.85 similarity threshold with a threshold sweep: at 0.50 the cache hit more often but gave 1 in 8 users a wrong answer.',
+      'Added request coalescing (200 concurrent requests on an empty cache: model calls cut from 268 to 134), circuit-breaker fallback across OpenAI, Claude and Gemini, and Redis token-bucket rate limits.',
+      'Released under MIT with CI (race-detector tests on real Redis), Docker images and docs; partitioned the cache per tenant and skip it for OTPs, card numbers and UPI IDs.'
+    ],
+    techStack: [
+      'Go',
+      'Redis',
+      'Embeddings',
+      'OpenAI-compatible API',
+      'Prometheus',
+      'Grafana',
+      'Docker',
+      'GitHub Actions',
+      'MIT License'
+    ],
+    image: '/projects/recura.svg',
+    liveLabel: 'Releases',
+    live: 'https://github.com/Prm01/recura/releases/latest',
+    github: 'https://github.com/Prm01/recura',
+    featured: true
+  },
   {
     id: 'rahat',
     title: 'Rahat: Urban Flood & Heat Early Warning',
@@ -40,7 +68,7 @@ export const PROJECTS = [
     outcomes: [
       'Built real-time heat and flood early warning pipeline covering Delhi\'s 290 wards using FastAPI and PostgreSQL.',
       'Orchestrated cloud architecture with AWS Bedrock, Rekognition, S3, RDS, CloudFront, MCP server protocols, and Web Push notifications.',
-      'Ensured mission-critical stability and sub-second dispatch with 35 comprehensive end-to-end integration tests.'
+      'Covered the alert pipeline with 35 end-to-end integration tests.'
     ],
     techStack: [
       'FastAPI',
@@ -91,8 +119,8 @@ export const PROJECTS = [
     problem: 'Healthcare scheduling bottlenecks and inaccessible interfaces limit timely patient care and doctor availability management.',
     categories: ['Full Stack', 'Backend'],
     outcomes: [
-      'Architected full-stack MERN booking platform featuring 3 role-based dashboards (Patient, Doctor, Admin) with JWT security.',
-      'Elevated Lighthouse accessibility audit score from 79 to a perfect 100 with WCAG compliant UI patterns.',
+      'Built a full-stack MERN booking platform featuring 3 role-based dashboards (Patient, Doctor, Admin) with JWT security.',
+      'Raised the Lighthouse accessibility score from 79 to 100 with WCAG compliant UI patterns.',
       'Implemented secure REST APIs, payment workflows, and automated cloud deployment on Render with CI/CD.'
     ],
     techStack: [
@@ -106,30 +134,6 @@ export const PROJECTS = [
     ],
     image: '/projects/doctor.png',
     live: 'https://full-stack-project-1-vau7.onrender.com/',
-    github: 'https://github.com/Prm01',
-    featured: true
-  },
-  {
-    id: 'finance',
-    title: 'Finance Dashboard UI',
-    tagline: 'High-performance portfolio and analytics dashboard',
-    problem: 'Financial users need dense, real-time portfolio analytics and cash flow visualizations without layout shifts or render lag.',
-    categories: ['Full Stack'],
-    outcomes: [
-      'Engineered interactive financial analytics interface with responsive charting, KPI summaries, and transaction logging.',
-      'Optimized component rendering and memoized state for zero-lag interactions and glassmorphism UI styling.',
-      'Deployed to production on Render with responsive cross-device layouts and 95+ mobile and desktop performance benchmarks.'
-    ],
-    techStack: [
-      'React.js',
-      'Tailwind CSS',
-      'Vite',
-      'Lucide Icons',
-      'Responsive Design',
-      'Render'
-    ],
-    image: '/projects/finance.svg',
-    live: 'https://finance-dashboard-ui-1.onrender.com/',
     github: 'https://github.com/Prm01',
     featured: true
   }
@@ -160,7 +164,7 @@ export const TIMELINE_DATA = [
     org: 'Rajiv Gandhi Institute of Petroleum Technology (RGIPT)',
     period: '2023 – 2027',
     location: 'Jais, Amethi, UP',
-    summary: 'Rigorous engineering program uniting computational mathematics, distributed computing, algorithms, and AI systems.',
+    summary: 'Coursework across mathematics, algorithms, systems programming and machine learning.',
     bullets: [
       'Awarded RGIPT Merit-cum-Means Scholarship for outstanding academic achievement in Mathematics & Computing.',
       'Deep academic grounding in discrete algorithms, linear algebra, numerical methods, systems programming, and modern machine learning.',
@@ -207,7 +211,7 @@ export const SKILL_GROUPS = [
 
 export const OPEN_SOURCE_DATA = {
   headline: 'contributed to two organizations, Learning Unlimited and Neutralinojs',
-  statement: 'Open Source: contributed to two organizations, Learning Unlimited and Neutralinojs',
+  statement: 'Merged pull requests in Learning Unlimited (Django) and Neutralinojs, plus my own open-source project, Recura.',
   contributions: [
     {
       id: 'esp-website',
@@ -257,8 +261,8 @@ export const OPEN_SOURCE_DATA = {
   ],
   highlightNote: {
     badge: 'Open Source Contributor',
-    title: 'Open Source: contributed to two organizations, Learning Unlimited and Neutralinojs',
-    text: 'Active open-source contributor with code merged in Neutralinojs (CLI developer tooling) and Learning Unlimited (educational logistics). Dedicated to transparent PR reviews, robust CLI stability, and community-driven collaboration.'
+    title: 'Contributor and maintainer',
+    text: 'In Learning Unlimited I fixed PostgreSQL lock hangs and removed redundant queries; in Neutralinojs I improved the CLI install docs. I also maintain Recura, where I review issues and pull requests from other developers.'
   }
 };
 
@@ -292,8 +296,8 @@ export const CODING_PROFILES = [
 export const ACHIEVEMENTS_DATA = [
   {
     id: 'jee',
-    title: 'JEE Main & Advanced Qualified (Top 2%)',
-    description: 'Ranked in the top 2% nationally among over 1.2 million aspirants in India\'s premier engineering entrance examinations.',
+    title: 'JEE Main & Advanced Qualified',
+    description: 'Qualified JEE Main and JEE Advanced, India\'s national engineering entrance exams.',
     badge: 'National Rank'
   },
   {
@@ -305,7 +309,7 @@ export const ACHIEVEMENTS_DATA = [
   {
     id: 'gdsc',
     title: 'Design Executive at GDSC RGIPT',
-    description: 'Led visual design initiatives and technical student activities; facilitated peer learning programs with 500+ cloud badges earned.',
+    description: 'Led design for GDSC RGIPT events and helped run peer learning sessions for students.',
     badge: 'Leadership'
   }
 ];

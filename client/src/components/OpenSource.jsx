@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Github, GitPullRequest, ExternalLink, Sparkles, GitFork, Users } from 'lucide-react';
+import { Github, GitPullRequest, ExternalLink, Sparkles, GitFork } from 'lucide-react';
 import { OPEN_SOURCE_DATA } from '../data/premiumSections';
 import { PROFILE } from '../lib/profile';
 
@@ -39,7 +39,7 @@ export default function OpenSource() {
             </span>
           </h2>
           <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl">
-            Open Source: contributed to two organizations, Learning Unlimited and Neutralinojs, with clean commits, structured PR reviews, and proactive community collaboration.
+            Merged pull requests in two organizations, plus Recura, an open-source project I maintain.
           </p>
         </motion.div>
 
@@ -216,10 +216,6 @@ export default function OpenSource() {
                 <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
                   <GitFork size={13} className="text-emerald-500" aria-hidden="true" />
                   <span>{formatNumber(profile.public_repos)} Public Repos</span>
-                </div>
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
-                  <Users size={13} className="text-purple-400" aria-hidden="true" />
-                  <span>{formatNumber(profile.followers)} Followers</span>
                 </div>
               </div>
             )}

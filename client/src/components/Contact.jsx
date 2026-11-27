@@ -95,7 +95,7 @@ export default function Contact() {
             </span>
           </h2>
           <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
-            Available for Summer 2026 engineering internships, open-source initiatives, and technical collaborations.
+            Open to full-time software and AI engineering roles starting 2027, and to open-source collaborations.
           </p>
         </motion.div>
 
