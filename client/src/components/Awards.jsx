@@ -5,8 +5,8 @@ import { AWARDS } from '../data/premiumSections';
 
 const ICONS = [Trophy, Code2, Star];
 const COLORS = [
-  { from: 'from-violet-500', to: 'to-fuchsia-500', glow: 'rgba(139,92,246,0.5)', light: 'bg-violet-50 dark:bg-violet-900/20', border: 'border-violet-200/60 dark:border-violet-500/20' },
-  { from: 'from-fuchsia-500', to: 'to-rose-500', glow: 'rgba(217,70,239,0.5)', light: 'bg-fuchsia-50 dark:bg-fuchsia-900/20', border: 'border-fuchsia-200/60 dark:border-fuchsia-500/20' },
+  { from: 'from-violet-500', to: 'to-fuchsia-500', glow: 'rgba(139,92,246,0.5)', light: 'bg-violet-50 dark:bg-violet-900/20', border: 'border-violet-200/60 dark:border-white/15' },
+  { from: 'from-fuchsia-500', to: 'to-rose-500', glow: 'rgba(217,70,239,0.5)', light: 'bg-fuchsia-50 dark:bg-fuchsia-900/20', border: 'border-fuchsia-200/60 dark:border-white/15' },
   { from: 'from-rose-500', to: 'to-orange-500', glow: 'rgba(244,63,94,0.5)', light: 'bg-rose-50 dark:bg-rose-900/20', border: 'border-rose-200/60 dark:border-rose-500/20' },
 ];
 
@@ -86,12 +86,12 @@ function AwardCard({ award, index, inView }) {
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-              className="absolute inset-0 rounded-full border border-dashed border-violet-300/40 dark:border-violet-500/20"
+              className="absolute inset-0 rounded-full border border-dashed border-black/15 dark:border-white/15"
             />
             <motion.div
               animate={{ rotate: -360 }}
               transition={{ duration: 5, repeat: Infinity, ease: 'linear' }}
-              className="absolute -inset-2 rounded-full border border-dashed border-fuchsia-300/20 dark:border-fuchsia-500/10"
+              className="absolute -inset-2 rounded-full border border-dashed border-black/15 dark:border-white/15"
             />
 
             {/* Particle burst */}
@@ -134,7 +134,7 @@ export default function Awards() {
   const inView = useInView(ref, { once: true, amount: 0.15 });
 
   return (
-    <section id="awards" ref={ref} className="section-pad relative overflow-hidden bg-white dark:bg-slate-900/30">
+    <section id="awards" ref={ref} className="section-pad relative overflow-hidden">
       {/* Floating dots bg */}
       <div className="grid-dots absolute inset-0 opacity-30 pointer-events-none" aria-hidden />
 

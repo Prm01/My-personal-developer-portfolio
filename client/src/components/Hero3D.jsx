@@ -287,9 +287,7 @@ export default function Hero3D() {
   }, []);
 
   if (!webglSupported) {
-    return (
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-950/40 via-slate-950 to-emerald-950/30 pointer-events-none" />
-    );
+    return null;
   }
 
   return (

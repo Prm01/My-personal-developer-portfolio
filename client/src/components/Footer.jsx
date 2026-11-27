@@ -18,7 +18,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800/80 bg-slate-100/70 dark:bg-[#090714] py-12 px-4 sm:px-6 lg:px-8">
+    <footer className="border-t border-black/15 dark:border-white/15 bg-white dark:bg-black py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row items-start justify-between gap-8 pb-10 border-b border-slate-200/80 dark:border-slate-800/60">
           {/* Identity & Bio */}
@@ -71,7 +71,7 @@ export default function Footer() {
                   target={href.startsWith('mailto') ? undefined : '_blank'}
                   rel={href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
                   aria-label={label}
-                  className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-purple-500/40 hover:text-purple-400 transition-colors"
+                  className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-black/40 hover:text-purple-400 transition-colors"
                 >
                   <Icon size={18} aria-hidden="true" />
                 </a>

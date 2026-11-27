@@ -71,7 +71,7 @@ function DraggableGem() {
 export default function FooterEasterEgg() {
   return (
     <div className="relative w-full max-w-xs mx-auto text-center my-6">
-      <div className="w-full h-36 rounded-2xl card-glass border border-purple-500/20 dark:border-emerald-500/20 overflow-hidden relative flex items-center justify-center">
+      <div className="w-full h-36 rounded-2xl card-glass border border-black/15 dark:border-white/15 overflow-hidden relative flex items-center justify-center">
         <Canvas camera={{ position: [0, 0, 3], fov: 45 }} gl={{ alpha: true }}>
           <ambientLight intensity={0.8} />
           <pointLight position={[5, 5, 5]} intensity={1.5} color="#a855f7" />

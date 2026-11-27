@@ -8,7 +8,7 @@
     color-scheme: dark light;
   }
   body {
-    @apply antialiased font-sans text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-[#090714] transition-colors duration-300 selection:bg-purple-500/30 selection:text-purple-900 dark:selection:text-purple-200 overflow-x-hidden;
+    @apply antialiased font-sans text-slate-800 dark:text-slate-100 bg-white dark:bg-black transition-colors duration-300 selection:bg-purple-500/30 selection:text-purple-900 dark:selection:text-purple-200 overflow-x-hidden;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight;
@@ -36,7 +36,7 @@
   }
 
   .section-label {
-    @apply uppercase tracking-[0.2em] text-xs font-bold bg-gradient-to-r from-purple-500 via-amber-400 to-emerald-400 bg-clip-text text-transparent mb-3 block;
+    @apply text-sm font-semibold text-slate-500 dark:text-slate-400 mb-3 block;
   }
 
   .neon-gradient-text {
@@ -47,24 +47,43 @@
     @apply border border-purple-500/30 dark:border-purple-500/30 hover:border-emerald-400/60 dark:hover:border-emerald-400/60;
   }
 
-  /* Glass card styling */
+  /* Sheet card: crisp edge plus an offset second sheet underneath for depth */
   .card-glass {
-    @apply bg-white/80 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800/80 shadow-md dark:shadow-2xl transition-all duration-300;
+    @apply bg-white/90 dark:bg-neutral-950/90 backdrop-blur-sm border border-black/15 dark:border-white/15 transition-all duration-300;
+    box-shadow: 6px 6px 0 -1px #fff, 6px 6px 0 0 rgba(0, 0, 0, 0.18), 0 18px 40px -24px rgba(0, 0, 0, 0.35) !important;
+  }
+  .dark .card-glass {
+    box-shadow: 6px 6px 0 -1px #000, 6px 6px 0 0 rgba(255, 255, 255, 0.2), 0 18px 40px -24px rgba(0, 0, 0, 0.9) !important;
   }
 
   .card-glass-hover {
-    @apply hover:border-purple-500/50 dark:hover:border-purple-500/50 hover:shadow-lg hover:shadow-purple-500/10 dark:hover:shadow-emerald-500/10 hover:-translate-y-1;
+    @apply hover:border-black/40 dark:hover:border-white/40 hover:-translate-x-0.5 hover:-translate-y-1;
+  }
+  .card-glass-hover:hover {
+    box-shadow: 10px 10px 0 -1px #fff, 10px 10px 0 0 rgba(0, 0, 0, 0.3), 0 28px 50px -26px rgba(0, 0, 0, 0.45) !important;
+  }
+  .dark .card-glass-hover:hover {
+    box-shadow: 10px 10px 0 -1px #000, 10px 10px 0 0 rgba(255, 255, 255, 0.35), 0 28px 50px -26px rgba(0, 0, 0, 0.9) !important;
   }
 
-  /* Primary Accent Button (Purple to Emerald gradient) */
+  /* Primary button: brand gradient with a hard ink shadow */
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-purple-600 via-fuchsia-600 to-emerald-600 hover:from-purple-500 hover:to-emerald-500 text-white shadow-md shadow-purple-600/25 hover:shadow-lg hover:shadow-emerald-600/35 transition-all duration-200 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-purple-600 via-fuchsia-600 to-emerald-600 text-white border border-black dark:border-white/80 transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0;
+    box-shadow: 4px 4px 0 0 #000;
   }
+  .btn-accent:hover { box-shadow: 6px 6px 0 0 #000; }
+  .btn-accent:active { box-shadow: 1px 1px 0 0 #000; }
+  .dark .btn-accent { box-shadow: 4px 4px 0 0 rgba(255, 255, 255, 0.85); }
+  .dark .btn-accent:hover { box-shadow: 6px 6px 0 0 rgba(255, 255, 255, 0.85); }
 
-  /* Secondary Glass Button */
+  /* Secondary button: ink outline */
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/50 backdrop-blur-md text-slate-700 dark:text-slate-200 hover:border-purple-500/50 dark:hover:border-emerald-500/50 hover:text-purple-600 dark:hover:text-emerald-300 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all duration-200 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm border border-black dark:border-white/70 bg-white dark:bg-black text-black dark:text-white transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5;
+    box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.85);
   }
+  .btn-secondary:hover { box-shadow: 6px 6px 0 0 rgba(0, 0, 0, 0.85); }
+  .dark .btn-secondary { box-shadow: 4px 4px 0 0 rgba(255, 255, 255, 0.6); }
+  .dark .btn-secondary:hover { box-shadow: 6px 6px 0 0 rgba(255, 255, 255, 0.6); }
 
   /* 3D Tilt Card Container */
   .tilt-container {
@@ -72,16 +91,77 @@
     perspective: 1000px;
   }
 
-  /* Background grid patterns */
+  /* Background grid patterns (monochrome graph paper) */
   .grid-pattern {
-    background-size: 36px 36px;
-    background-image: 
-      linear-gradient(to right, rgba(168, 85, 247, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  }
+  .dark .grid-pattern {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
   }
 
   .grid-dots {
-    background-image: radial-gradient(rgba(168, 85, 247, 0.15) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(0, 0, 0, 0.18) 1px, transparent 1px);
     background-size: 24px 24px;
+  }
+  .dark .grid-dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  }
+
+  /* Site-wide graph paper: minor 24px cells, major 120px lines, fading at the edges */
+  .paper-grid {
+    background-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.09) 1px, transparent 1px),
+      linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 55%, transparent 100%);
+  }
+  .dark .paper-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  }
+
+  /* Hero: 3D grid floor receding to a horizon */
+  .grid-floor-wrap {
+    perspective: 520px;
+    perspective-origin: 50% 0%;
+  }
+  .grid-floor {
+    position: absolute;
+    left: -50%;
+    right: -50%;
+    top: 0;
+    height: 220%;
+    transform-origin: 50% 0%;
+    transform: rotateX(72deg);
+    background-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0.55) 1.5px, transparent 1.5px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 1.5px, transparent 1.5px);
+    background-size: 64px 64px;
+    animation: grid-floor-move 2.4s linear infinite;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
+  }
+  .dark .grid-floor {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.5) 1.5px, transparent 1.5px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.5) 1.5px, transparent 1.5px);
+  }
+  @keyframes grid-floor-move {
+    from { background-position: 0 0; }
+    to { background-position: 0 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .grid-floor { animation: none; }
   }
 }

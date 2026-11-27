@@ -140,7 +140,7 @@ export default function SkillSphere3D() {
   }
 
   return (
-    <div className="relative w-full rounded-2xl overflow-hidden card-glass border border-purple-500/20 dark:border-emerald-500/20 shadow-2xl mb-12">
+    <div className="relative w-full rounded-2xl overflow-hidden card-glass border border-black/15 dark:border-white/15 shadow-2xl mb-12">
       {/* Category Pills directly above canvas */}
       <div className="p-4 border-b border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 bg-slate-100/50 dark:bg-slate-900/50">
         <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -192,7 +192,7 @@ export default function SkillSphere3D() {
 
         {/* Floating Status & Instruction */}
         <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between pointer-events-none text-xs text-slate-400">
-          <span className="font-semibold text-purple-400 bg-slate-900/85 px-3 py-1.5 rounded-lg backdrop-blur-md border border-purple-500/20">
+          <span className="font-semibold text-purple-400 bg-slate-900/85 px-3 py-1.5 rounded-lg backdrop-blur-md border border-black/15">
             {hoveredSkill ? `Inspecting: ${hoveredSkill}` : 'Click & Drag to Rotate in 3D'}
           </span>
           <span className="hidden sm:inline bg-slate-900/85 px-3 py-1.5 rounded-lg backdrop-blur-md border border-slate-800">

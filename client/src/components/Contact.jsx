@@ -90,7 +90,7 @@ export default function Contact() {
           <span className="section-label">07 — Contact</span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white">
             Let&apos;s Build Something{' '}
-            <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-emerald-400 bg-clip-text text-transparent">
+            <span>
               Impactful Together
             </span>
           </h2>
@@ -108,12 +108,12 @@ export default function Contact() {
             className="space-y-6"
           >
             {/* Primary Email Card */}
-            <div className="p-6 rounded-2xl card-glass border border-purple-500/20 dark:border-emerald-500/20">
+            <div className="p-6 rounded-2xl card-glass border border-black/15 dark:border-white/15">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-2">
                 Primary Contact
               </span>
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-purple-500/10 dark:bg-purple-950/40 border border-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400 shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-purple-500/10 dark:bg-purple-950/40 border border-black/15 flex items-center justify-center text-purple-600 dark:text-purple-400 shrink-0">
                   <Mail size={22} aria-hidden="true" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -129,7 +129,7 @@ export default function Contact() {
                 </div>
                 <button
                   onClick={handleCopyEmail}
-                  className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-purple-500/40 text-slate-600 dark:text-slate-400 hover:text-purple-400 transition-colors"
+                  className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-black/40 text-slate-600 dark:text-slate-400 hover:text-purple-400 transition-colors"
                   aria-label="Copy email address"
                   title="Copy email to clipboard"
                 >
@@ -139,7 +139,7 @@ export default function Contact() {
             </div>
 
             {/* Social Channels (GitHub, LinkedIn) */}
-            <div className="p-6 rounded-2xl card-glass border border-purple-500/20 dark:border-emerald-500/20">
+            <div className="p-6 rounded-2xl card-glass border border-black/15 dark:border-white/15">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-4">
                 Connect &amp; Profiles
               </span>
@@ -171,7 +171,7 @@ export default function Contact() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-purple-500/40 hover:bg-purple-500/5 transition-all flex items-center gap-3 group"
+                      className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-black/40 hover:bg-purple-500/5 transition-all flex items-center gap-3 group"
                     >
                       <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 group-hover:text-purple-400 transition-colors">
                         <Icon size={16} aria-hidden="true" />
@@ -191,7 +191,7 @@ export default function Contact() {
             </div>
 
             {/* Closing statement */}
-            <div className="p-5 rounded-2xl bg-gradient-to-r from-purple-500/10 via-fuchsia-500/10 to-emerald-500/10 border border-purple-500/20">
+            <div className="p-5 rounded-2xl bg-gradient-to-r from-purple-500/10 via-fuchsia-500/10 to-emerald-500/10 border border-black/15">
               <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 text-center sm:text-left">
                 &ldquo;Let&apos;s build something impactful together.&rdquo;
               </p>
@@ -203,7 +203,7 @@ export default function Contact() {
             initial={{ opacity: 0, x: 20 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="p-6 sm:p-8 rounded-2xl card-glass border border-purple-500/20 dark:border-emerald-500/20"
+            className="p-6 sm:p-8 rounded-2xl card-glass border border-black/15 dark:border-white/15"
           >
             <AnimatePresence mode="wait">
               {status === 'success' ? (
@@ -214,7 +214,7 @@ export default function Contact() {
                   exit={{ opacity: 0 }}
                   className="py-12 text-center"
                 >
-                  <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 flex items-center justify-center mx-auto mb-4">
+                  <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-black/15 text-emerald-500 flex items-center justify-center mx-auto mb-4">
                     <CheckCircle2 size={30} aria-hidden="true" />
                   </div>
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white font-display">

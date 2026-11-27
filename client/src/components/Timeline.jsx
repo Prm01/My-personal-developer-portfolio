@@ -69,7 +69,7 @@ function TimelineCard({ entry, index }) {
                 <p className="text-violet-600 dark:text-violet-400 text-sm font-semibold">{entry.org}</p>
               </div>
             </div>
-            <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-gradient-to-r from-violet-500/10 to-fuchsia-500/10 dark:from-violet-500/20 dark:to-fuchsia-500/20 text-violet-700 dark:text-violet-300 border border-violet-200/60 dark:border-violet-500/20 shrink-0">
+            <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-gradient-to-r from-violet-500/10 to-fuchsia-500/10 dark:from-violet-500/20 dark:to-fuchsia-500/20 text-violet-700 dark:text-violet-300 border border-violet-200/60 dark:border-white/15 shrink-0">
               {entry.period}
             </span>
           </div>
@@ -80,7 +80,7 @@ function TimelineCard({ entry, index }) {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={inView ? { opacity: 1, scale: 1 } : {}}
               transition={{ delay: index * 0.15 + 0.4 }}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200/60 dark:border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-semibold mb-3"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200/60 dark:border-white/15 text-emerald-700 dark:text-emerald-400 text-xs font-semibold mb-3"
             >
               <TrendingUp size={11} /> {entry.highlight}
             </motion.div>
@@ -137,7 +137,7 @@ export default function Timeline() {
   return (
     <section id="experience" ref={sectionRef} className="section-pad relative overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 bg-white dark:bg-slate-900/30" />
+      <div className="absolute inset-0" />
       <div className="grid-pattern absolute inset-0 opacity-20 pointer-events-none" aria-hidden />
 
       {/* Ambient glow */}

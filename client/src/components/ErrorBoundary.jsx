@@ -17,8 +17,8 @@ export default class ErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center p-6 bg-slate-50 dark:bg-[#090714] text-slate-900 dark:text-white">
-          <div className="max-w-md w-full p-8 rounded-3xl bg-white/80 dark:bg-slate-900/80 border border-purple-500/30 text-center shadow-2xl backdrop-blur-xl">
+        <div className="min-h-screen flex items-center justify-center p-6 bg-white dark:bg-black text-slate-900 dark:text-white">
+          <div className="max-w-md w-full p-8 rounded-3xl bg-white/80 dark:bg-slate-900/80 border border-black/15 text-center shadow-2xl backdrop-blur-xl">
             <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 border border-amber-500/20 mx-auto flex items-center justify-center text-xl font-bold mb-4">
               !
             </div>

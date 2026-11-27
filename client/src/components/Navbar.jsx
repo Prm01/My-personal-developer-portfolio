@@ -44,7 +44,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-slate-50/85 dark:bg-[#090714]/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 shadow-sm dark:shadow-slate-950/40'
+          ? 'bg-white/85 dark:bg-black/80 backdrop-blur-xl border-b border-black/15 dark:border-white/15'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
@@ -97,7 +97,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
             {/* Dark / Light toggle */}
             <button
               onClick={() => setDarkMode(!darkMode)}
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 hover:border-purple-500/50 hover:text-purple-600 dark:hover:text-purple-400 transition-colors focus-visible:ring-2 focus-visible:ring-purple-500"
+              className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 hover:border-black/40 hover:text-purple-600 dark:hover:text-purple-400 transition-colors focus-visible:ring-2 focus-visible:ring-purple-500"
               aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
               title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
             >
@@ -129,7 +129,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="lg:hidden bg-white/95 dark:bg-[#090714]/95 backdrop-blur-2xl border-b border-slate-200 dark:border-slate-800 overflow-hidden"
+            className="lg:hidden bg-white/95 dark:bg-black/95 backdrop-blur-2xl border-b border-slate-200 dark:border-slate-800 overflow-hidden"
           >
             <div className="px-4 py-4 space-y-1">
               {navLinks.map((link) => {

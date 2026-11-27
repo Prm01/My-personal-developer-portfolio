@@ -37,7 +37,7 @@ export default function LoadingScreen({ onLoaded }) {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.5, ease: 'easeInOut' } }}
-          className="fixed inset-0 z-[10000] bg-slate-50 dark:bg-[#090714] flex flex-col items-center justify-center p-4 selection:bg-transparent transition-colors duration-300"
+          className="fixed inset-0 z-[10000] bg-white dark:bg-black flex flex-col items-center justify-center p-4 selection:bg-transparent transition-colors duration-300"
         >
           {/* Subtle neon ambient circles */}
           <div className="absolute w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
@@ -49,13 +49,13 @@ export default function LoadingScreen({ onLoaded }) {
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ repeat: Infinity, duration: 8, ease: 'linear' }}
-              className="absolute inset-0 rounded-3xl border-2 border-dashed border-emerald-400/40"
+              className="absolute inset-0 rounded-3xl border-2 border-dashed border-black/15"
             />
             {/* Inner counter-rotating ring */}
             <motion.div
               animate={{ rotate: -360 }}
               transition={{ repeat: Infinity, duration: 6, ease: 'linear' }}
-              className="absolute inset-2 rounded-2xl border-2 border-purple-400/50"
+              className="absolute inset-2 rounded-2xl border-2 border-black/15"
             />
             {/* Central Monogram */}
             <div className="w-16 h-16 rounded-xl bg-gradient-to-tr from-purple-600 via-amber-500 to-emerald-600 flex items-center justify-center text-white font-black text-xl tracking-tight shadow-xl shadow-purple-500/25">

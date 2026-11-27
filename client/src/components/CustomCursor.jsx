@@ -101,7 +101,7 @@ export default function CustomCursor() {
 
       {/* Outer Glow Ring (Purple) */}
       <motion.div
-        className="fixed z-[9997] pointer-events-none rounded-full border border-purple-400/60 shadow-[0_0_15px_rgba(168,85,247,0.4)]"
+        className="fixed z-[9997] pointer-events-none rounded-full border border-black/15 shadow-[0_0_15px_rgba(168,85,247,0.4)]"
         style={{
           left: smoothPos.x,
           top: smoothPos.y,

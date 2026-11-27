@@ -11,8 +11,8 @@ export default function NotFound({ onHome }) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-slate-50 dark:bg-[#090714] text-slate-900 dark:text-white">
-      <div className="max-w-md w-full p-8 rounded-3xl card-glass border border-purple-500/30 dark:border-emerald-500/30 text-center shadow-2xl">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-white dark:bg-black text-slate-900 dark:text-white">
+      <div className="max-w-md w-full p-8 rounded-3xl card-glass border border-black/15 dark:border-white/15 text-center shadow-2xl">
         <span className="text-6xl font-extrabold bg-gradient-to-r from-purple-400 via-fuchsia-400 to-emerald-400 bg-clip-text text-transparent font-display block mb-2">
           404
         </span>

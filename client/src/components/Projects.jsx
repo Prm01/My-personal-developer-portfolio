@@ -69,7 +69,7 @@ function ProjectCard({ project, index }) {
       transition={{ duration: 0.45, delay: index * 0.08 }}
       className="h-full"
     >
-      <TiltCard3D className="h-full rounded-2xl card-glass border border-purple-500/20 dark:border-emerald-500/20 group-hover:border-purple-400/50 dark:group-hover:border-emerald-400/50 overflow-hidden flex flex-col shadow-xl">
+      <TiltCard3D className="h-full rounded-2xl card-glass border border-black/15 dark:border-white/15 group-hover:border-black/40 dark:group-hover:border-white/40 overflow-hidden flex flex-col shadow-xl">
         {/* Screenshot / Preview with floating 3D popout */}
         <div
           className="relative aspect-video w-full overflow-hidden bg-slate-900 border-b border-slate-200/80 dark:border-slate-800/80"
@@ -87,7 +87,7 @@ function ProjectCard({ project, index }) {
             {project.categories.map((cat) => (
               <span
                 key={cat}
-                className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-950/85 backdrop-blur-md text-purple-300 border border-purple-500/30"
+                className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-950/85 backdrop-blur-md text-purple-300 border border-black/15"
               >
                 {cat}
               </span>
@@ -202,7 +202,7 @@ export default function Projects() {
             <span className="section-label">02 — Featured Work</span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white">
               Featured{' '}
-              <span className="bg-gradient-to-r from-purple-500 via-amber-400 to-emerald-400 bg-clip-text text-transparent">
+              <span>
                 Projects
               </span>
             </h2>

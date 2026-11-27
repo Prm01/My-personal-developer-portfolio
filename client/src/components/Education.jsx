@@ -105,7 +105,7 @@ function EduCard({ edu, index, inView }) {
                         animate={inView ? { opacity: 1, scale: 1 } : {}}
                         transition={{ delay: index * 0.18 + 0.4 + i * 0.05 }}
                         whileHover={{ scale: 1.1, y: -2 }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 border border-violet-200/60 dark:border-violet-500/20 cursor-default"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 border border-violet-200/60 dark:border-white/15 cursor-default"
                       >
                         <BookOpen size={10} /> {tag}
                       </motion.span>

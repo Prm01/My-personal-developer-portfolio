@@ -24,7 +24,7 @@ export default function FloatingContact3D() {
         onMouseLeave={() => setHovered(false)}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.94 }}
-        className="relative group p-2 rounded-2xl bg-slate-900/90 text-white border border-purple-500/40 shadow-xl shadow-purple-500/15 backdrop-blur-xl flex items-center gap-2.5 overflow-hidden"
+        className="relative group p-2 rounded-2xl bg-slate-900/90 text-white border border-black/15 shadow-xl shadow-purple-500/15 backdrop-blur-xl flex items-center gap-2.5 overflow-hidden"
         aria-label="Open contact form"
         title="Quick Contact"
       >

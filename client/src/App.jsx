@@ -115,7 +115,10 @@ function App() {
       {/* Ambient 3D background layer with scroll color shifts */}
       <ScrollBackground3D />
 
-      <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-[#090714] text-slate-900 dark:text-slate-100 transition-colors duration-300 relative z-10">
+      <div className="min-h-screen flex flex-col bg-white dark:bg-black text-slate-900 dark:text-slate-100 transition-colors duration-300 relative z-10 isolate">
+        {/* Site-wide black and white graph paper */}
+        <div className="paper-grid fixed inset-0 -z-10 pointer-events-none" aria-hidden="true" />
+
         <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
 
         <main id="main-content" className="flex-1">

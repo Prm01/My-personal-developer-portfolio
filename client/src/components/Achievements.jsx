@@ -21,7 +21,7 @@ export default function Achievements() {
           <span className="section-label">06 — Profiles &amp; Honors</span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white">
             Coding Profiles &amp;{' '}
-            <span className="bg-gradient-to-r from-purple-500 via-amber-400 to-emerald-400 bg-clip-text text-transparent">
+            <span>
               Achievements
             </span>
           </h2>
@@ -37,7 +37,7 @@ export default function Achievements() {
               <Terminal size={18} className="text-purple-400" />
               <span>Competitive Programming Profiles</span>
             </h3>
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-300 border border-purple-500/20">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-300 border border-black/15">
               500+ DSA Problems Solved
             </span>
           </div>
@@ -52,7 +52,7 @@ export default function Achievements() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="p-5 rounded-2xl card-glass card-glass-hover border border-purple-500/20 dark:border-emerald-500/20 group flex flex-col justify-between"
+                className="p-5 rounded-2xl card-glass card-glass-hover border border-black/15 dark:border-white/15 group flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-3">
@@ -101,7 +101,7 @@ export default function Achievements() {
                   initial={{ opacity: 0, y: 24 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
-                  className="p-6 sm:p-7 rounded-2xl card-glass card-glass-hover border border-purple-500/20 dark:border-emerald-500/20 flex flex-col justify-between"
+                  className="p-6 sm:p-7 rounded-2xl card-glass card-glass-hover border border-black/15 dark:border-white/15 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-4">

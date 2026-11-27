@@ -52,17 +52,17 @@ function TimelineCard3D({ item, index, inView }) {
           rotateY,
           transformStyle: 'preserve-3d'
         }}
-        className="p-6 sm:p-8 rounded-2xl card-glass card-glass-hover border border-purple-500/20 dark:border-emerald-500/20 relative shadow-xl overflow-hidden group"
+        className="p-6 sm:p-8 rounded-2xl card-glass card-glass-hover border border-black/15 dark:border-white/15 relative shadow-xl overflow-hidden group"
       >
         {/* Header Row */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/60 dark:border-slate-800/60" style={{ transform: 'translateZ(18px)' }}>
           <div className="flex items-start sm:items-center gap-3.5">
-            <div className={`w-12 h-12 rounded-xl ${isWork ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'} border flex items-center justify-center shrink-0`}>
+            <div className={`w-12 h-12 rounded-xl ${isWork ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-black/15' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-black/15'} border flex items-center justify-center shrink-0`}>
               <Icon size={22} aria-hidden="true" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${isWork ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'}`}>
+                <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${isWork ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-black/15' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-black/15'}`}>
                   {item.type}
                 </span>
                 <span className="text-xs text-slate-400 flex items-center gap-1">
@@ -82,7 +82,7 @@ function TimelineCard3D({ item, index, inView }) {
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/10 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/20 dark:border-purple-500/30 shrink-0">
+          <div className="inline-flex items-center gap-1.5 self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/10 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-black/15 dark:border-white/15 shrink-0">
             <Calendar size={13} aria-hidden="true" />
             <span>{item.period}</span>
           </div>
@@ -140,13 +140,10 @@ export default function Experience() {
         >
           <span className="section-label">03 — Experience &amp; Education</span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white">
-            Interactive{' '}
-            <span className="bg-gradient-to-r from-purple-500 via-amber-400 to-emerald-400 bg-clip-text text-transparent">
-              Timeline
-            </span>
+            Where I have worked and studied
           </h2>
           <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Operational impact through automation workflows, API architecture, and rigorous mathematical computing at RGIPT.
+            An internship building automation at Polluxa, and a B.Tech in Mathematics &amp; Computing at RGIPT.
           </p>
         </motion.div>
 
