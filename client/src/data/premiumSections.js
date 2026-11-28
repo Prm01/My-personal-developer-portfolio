@@ -116,22 +116,25 @@ export const PROJECTS = [
   {
     id: 'doctor',
     title: 'QuicMed: Doctor Appointment System',
-    tagline: 'Full-stack healthcare booking platform with role dashboards',
-    problem: 'Healthcare scheduling bottlenecks and inaccessible interfaces limit timely patient care and doctor availability management.',
+    tagline: 'Booking platform with patient, doctor and admin apps',
+    problem: 'Patients need to find the right doctor and book a time that is really free, even when many people book at once.',
     categories: ['Full Stack', 'Backend'],
     outcomes: [
-      'Built a full-stack MERN booking platform featuring 3 role-based dashboards (Patient, Doctor, Admin) with JWT security.',
-      'Raised the Lighthouse accessibility score from 79 to 100 with WCAG compliant UI patterns.',
-      'REST APIs with Razorpay payments and Cloudinary uploads; backend, patient app and admin app deployed separately on Render.'
+      'Race-free booking: one atomic MongoDB update plus a unique index, so two patients can never get the same slot. A test fires 50 simultaneous bookings at one slot and checks that exactly one succeeds.',
+      'Live slot availability over Server-Sent Events, and a symptom checker that flags emergencies before suggesting a specialist (Gemini, with a rule-based fallback).',
+      'Found and fixed a cancel endpoint that let any user cancel anyone\'s appointment and a broken admin auth header; added token expiry, login rate limits and security headers.',
+      'Patient reviews with real ratings, Razorpay payments, JWT roles across three apps, tests and CI on GitHub Actions; Lighthouse accessibility 79 → 100.'
     ],
     techStack: [
-      'React.js',
+      'React',
       'Node.js',
-      'Express.js',
+      'Express',
       'MongoDB',
+      'Server-Sent Events',
       'JWT',
-      'Tailwind CSS',
-      'Render'
+      'Razorpay',
+      'Vitest',
+      'GitHub Actions'
     ],
     image: '/projects/doctor.png',
     live: 'https://full-stack-project-1-vau7.onrender.com/',

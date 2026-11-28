@@ -41,11 +41,14 @@ Featured Projects:
    - Stack: TrOCR, LangChain agentic verification pipelines, Python, FastAPI, React.
    - Outcome: 92% field extraction accuracy across complex vernacular deeds; reduced turnaround from 15 minutes to under 1 minute per record (>93% latency reduction).
    - Live: https://smart-land-digitization.vercel.app/ | GitHub: https://github.com/Prm01
-3. Doctor Appointment System:
-   - Full-stack MERN booking platform with 3 discrete role-based dashboards (Patient, Doctor, Admin).
-   - Stack: React.js, Node.js, Express.js, MongoDB, JWT, Tailwind CSS.
-   - Accessibility: raised Lighthouse accessibility score from 79 to 100.
-   - Live: https://full-stack-project-1-vau7.onrender.com/ | GitHub: https://github.com/Prm01
+3. QuicMed (Doctor Appointment System):
+   - Patient, doctor and admin apps (React) on an Express + MongoDB API with JWT roles, Razorpay payments and Cloudinary uploads.
+   - Race-free booking: a single atomic MongoDB conditional update plus a partial unique index; an integration test fires 50 simultaneous bookings at one slot and checks exactly one succeeds.
+   - Live slot availability over Server-Sent Events; patient reviews with ratings kept via $inc.
+   - Symptom checker: rule-based emergency detection first (advises calling 112), then Gemini or keyword rules suggest one of six specialities. It never diagnoses.
+   - Security fixes he made: cancel endpoint trusted a userId from the request body (any user could cancel any appointment), broken admin auth header, no token expiry, no login rate limit.
+   - Tests with Vitest, CI on GitHub Actions with a MongoDB service, Docker setup. Lighthouse accessibility raised from 79 to 100.
+   - Live: https://full-stack-project-1-vau7.onrender.com/ | GitHub: https://github.com/Prm01/Full-Stack-Project-
 
 Other projects (GitHub: github.com/Prm01):
 - AIR_Q: urban air-quality platform; XGBoost 7-day AQI forecasts, SHAP source attribution, Isolation Forest spike detection, what-if simulator, 10 Indian cities (Streamlit).
