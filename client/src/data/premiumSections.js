@@ -123,7 +123,7 @@ export const PROJECTS = [
       'Race-free booking: one atomic MongoDB update plus a unique index, so two patients can never get the same slot. A test fires 50 simultaneous bookings at one slot and checks that exactly one succeeds.',
       'Live slot availability over Server-Sent Events, and a symptom checker that flags emergencies before suggesting a specialist (Gemini, with a rule-based fallback).',
       'Found and fixed a cancel endpoint that let any user cancel anyone\'s appointment and a broken admin auth header; added token expiry, login rate limits and security headers.',
-      'Patient reviews with real ratings, Razorpay payments, JWT roles across three apps, tests and CI on GitHub Actions; Lighthouse accessibility 79 → 100.'
+      'Redesigned the patient app around one question, who can I see soonest, with a live "next available" board; plus patient reviews, Razorpay payments, JWT roles across three apps, and tests and CI on GitHub Actions.'
     ],
     techStack: [
       'React',
@@ -136,7 +136,7 @@ export const PROJECTS = [
       'Vitest',
       'GitHub Actions'
     ],
-    image: '/projects/doctor.png',
+    image: '/projects/quicmed.png',
     live: 'https://full-stack-project-1-vau7.onrender.com/',
     github: 'https://github.com/Prm01/Full-Stack-Project-',
     featured: true
