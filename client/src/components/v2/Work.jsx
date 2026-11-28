@@ -3,9 +3,9 @@ import Tile, { SectionHeading } from './Tile';
 import { PROJECTS, MORE_PROJECTS } from '../../data/premiumSections';
 import RahatDemo from './demos/RahatDemo';
 import BhoomiDemo from './demos/BhoomiDemo';
-import QuicMedDemo from './demos/QuicMedDemo';
+import QuicMedShowcase from './demos/QuicMedShowcase';
 
-const DEMOS = { rahat: RahatDemo, bhoomi: BhoomiDemo, doctor: QuicMedDemo };
+const DEMOS = { rahat: RahatDemo, bhoomi: BhoomiDemo, doctor: QuicMedShowcase };
 
 function RecuraVisual() {
   return (

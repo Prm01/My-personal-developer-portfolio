@@ -123,7 +123,8 @@ export const PROJECTS = [
       'Race-free booking: one atomic MongoDB update plus a unique index, so two patients can never get the same slot. A test fires 50 simultaneous bookings at one slot and checks that exactly one succeeds.',
       'Live slot availability over Server-Sent Events, and a symptom checker that flags emergencies before suggesting a specialist (Gemini, with a rule-based fallback).',
       'Found and fixed a cancel endpoint that let any user cancel anyone\'s appointment and a broken admin auth header; added token expiry, login rate limits and security headers.',
-      'Redesigned the patient app around one question, who can I see soonest, with a live "next available" board; plus patient reviews, Razorpay payments, JWT roles across three apps, and tests and CI on GitHub Actions.'
+      'Doctors-near-you map: a MongoDB $geoNear + $facet query returns the nearest doctors and how many of each specialist are inside the chosen radius, plus a heatmap of when each doctor is usually busy.',
+      'Redesigned the patient app around one question, who can I see soonest, and rebuilt the doctor and admin panel (7,400 lines of template code down to about 1,900): today\'s schedule, earnings, bookings per day and a needs-attention list. Plus reviews, Razorpay payments, JWT roles, and tests and CI on GitHub Actions.'
     ],
     techStack: [
       'React',
@@ -131,6 +132,7 @@ export const PROJECTS = [
       'Express',
       'MongoDB',
       'Server-Sent Events',
+      'Leaflet',
       'JWT',
       'Razorpay',
       'Vitest',

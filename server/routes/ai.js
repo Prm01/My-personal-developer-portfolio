@@ -45,6 +45,8 @@ Featured Projects:
    - Patient, doctor and admin apps (React) on an Express + MongoDB API with JWT roles, Razorpay payments and Cloudinary uploads.
    - Race-free booking: a single atomic MongoDB conditional update plus a partial unique index; an integration test fires 50 simultaneous bookings at one slot and checks exactly one succeeds.
    - Live slot availability over Server-Sent Events; patient reviews with ratings kept via $inc.
+   - Staff panel rebuilt from template code (about 7,400 lines down to about 1,900): doctors get today's schedule, week load, busy-hours heatmap and reviews; admins get earnings, bookings per day, doctors per speciality and a needs-attention list.
+   - Doctors-near-you map (Leaflet + OpenStreetMap): GeoJSON clinic locations with a 2dsphere index; one $geoNear + $facet aggregation returns nearby doctors and counts per speciality in the radius. Busy-time heatmaps show when each doctor is usually booked.
    - Symptom checker: rule-based emergency detection first (advises calling 112), then Gemini or keyword rules suggest one of six specialities. It never diagnoses.
    - Security fixes he made: cancel endpoint trusted a userId from the request body (any user could cancel any appointment), broken admin auth header, no token expiry, no login rate limit.
    - Tests with Vitest, CI on GitHub Actions with a MongoDB service, Docker setup. Lighthouse accessibility raised from 79 to 100.
