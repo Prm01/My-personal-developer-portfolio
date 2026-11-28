@@ -7,7 +7,8 @@ export default {
       fontFamily: {
         display: ['Geist', 'system-ui', 'sans-serif'],
         sans: ['Geist', 'system-ui', 'sans-serif'],
-        mono: ['Geist Mono', 'ui-monospace', 'monospace']
+        mono: ['Geist Mono', 'ui-monospace', 'monospace'],
+        serif: ['Newsreader', 'Georgia', 'serif']
       },
       colors: {
         neon: {

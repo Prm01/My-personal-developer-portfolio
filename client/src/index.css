@@ -108,6 +108,17 @@
   }
   .card-glass-hover { @apply hover:border-emerald-700/25; }
 
+  /* ---------- Live cache playground ---------- */
+  .playground {
+    @apply relative overflow-hidden rounded-3xl border border-neutral-800 bg-[#0c1210] text-white;
+    background-image:
+      radial-gradient(700px circle at 85% -10%, rgba(16, 185, 129, 0.22), transparent 55%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: auto, 32px 32px, 32px 32px;
+    box-shadow: 0 30px 80px -40px rgba(4, 120, 87, 0.55), 0 2px 6px rgba(15, 23, 42, 0.08);
+  }
+
   /* ---------- Buttons ---------- */
   .btn-accent {
     @apply inline-flex items-center justify-center gap-2 rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-emerald-800 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400;
