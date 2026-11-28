@@ -62,13 +62,14 @@ export const PROJECTS = [
   {
     id: 'rahat',
     title: 'Rahat: Urban Flood & Heat Early Warning',
-    tagline: 'Heat and flood early warning system for Delhi\'s 290 municipal wards',
+    tagline: 'Heat and flood early warning for Delhi\'s 290 wards, built for Hackathon 2026',
     problem: 'Urban flood and extreme heat events endanger vulnerable populations across Delhi\'s 290 municipal wards without timely localized warnings.',
     categories: ['Full Stack', 'AI', 'Backend'],
     outcomes: [
-      'Built real-time heat and flood early warning pipeline covering Delhi\'s 290 wards using FastAPI and PostgreSQL.',
-      'Orchestrated cloud architecture with AWS Bedrock, Rekognition, S3, RDS, CloudFront, MCP server protocols, and Web Push notifications.',
-      'Covered the alert pipeline with 35 end-to-end integration tests.'
+      'Turns live weather, satellite land cover, terrain and citizen reports into warnings for each of Delhi\'s 290 wards, refreshed every 15 minutes.',
+      'Checks forecasts against IMD thresholds and NDMA\'s official feed; 3+ waterlogging reports within 400 m in 2 hours raise an alert.',
+      'Officer console with AI-drafted alerts in English and Hindi (Amazon Bedrock), photo checks with Rekognition, an MCP server and Web Push alerts that reach a closed app.',
+      'Deployed on AWS (Elastic Beanstalk, RDS, S3, CloudFront) with 35 end-to-end tests.'
     ],
     techStack: [
       'FastAPI',
@@ -94,9 +95,9 @@ export const PROJECTS = [
     problem: 'Manual land record digitization is slow, error-prone, and susceptible to title fraud and archival misinterpretation.',
     categories: ['AI', 'Full Stack'],
     outcomes: [
-      'Automated archival document digitization utilizing TrOCR models paired with LangChain agentic verification pipelines.',
-      'Achieved 92% field extraction accuracy across complex, degraded vernacular land record documents.',
-      'Slashed document processing turnaround time from 15 minutes to under 1 minute per record (>93% latency reduction).'
+      'Reads scanned land records with TrOCR, then a LangChain verifier agent cross-checks the extracted fields before saving.',
+      '92% field extraction accuracy on degraded vernacular records.',
+      'Cut processing time from about 15 minutes to under 1 minute per record.'
     ],
     techStack: [
       'TrOCR',
@@ -109,19 +110,19 @@ export const PROJECTS = [
     ],
     image: '/projects/bhoomi.svg',
     live: 'https://smart-land-digitization.vercel.app/',
-    github: 'https://github.com/Prm01',
+    github: null,
     featured: true
   },
   {
     id: 'doctor',
-    title: 'Doctor Appointment System',
+    title: 'QuicMed: Doctor Appointment System',
     tagline: 'Full-stack healthcare booking platform with role dashboards',
     problem: 'Healthcare scheduling bottlenecks and inaccessible interfaces limit timely patient care and doctor availability management.',
     categories: ['Full Stack', 'Backend'],
     outcomes: [
       'Built a full-stack MERN booking platform featuring 3 role-based dashboards (Patient, Doctor, Admin) with JWT security.',
       'Raised the Lighthouse accessibility score from 79 to 100 with WCAG compliant UI patterns.',
-      'Implemented secure REST APIs, payment workflows, and automated cloud deployment on Render with CI/CD.'
+      'REST APIs with Razorpay payments and Cloudinary uploads; backend, patient app and admin app deployed separately on Render.'
     ],
     techStack: [
       'React.js',
@@ -134,8 +135,47 @@ export const PROJECTS = [
     ],
     image: '/projects/doctor.png',
     live: 'https://full-stack-project-1-vau7.onrender.com/',
-    github: 'https://github.com/Prm01',
+    github: 'https://github.com/Prm01/Full-Stack-Project-',
     featured: true
+  }
+];
+
+export const MORE_PROJECTS = [
+  {
+    name: 'AIR_Q',
+    blurb: 'Urban air-quality platform: 7-day AQI forecasts with XGBoost, SHAP source attribution, spike detection and a what-if simulator across 10 Indian cities.',
+    tech: ['Python', 'XGBoost', 'SHAP', 'Streamlit'],
+    url: 'https://github.com/Prm01/AIR_Q'
+  },
+  {
+    name: 'AgenticCommerce Pro',
+    blurb: 'Multi-agent shopping assistant for Razorpay merchants. Every money action goes through a bounded, human-gated and audited pipeline.',
+    tech: ['Node.js', 'Agents', 'Razorpay'],
+    url: 'https://github.com/Prm01/-AgenticCommerce-Pro'
+  },
+  {
+    name: 'Support Intelligence',
+    blurb: 'Support-ticket pipeline on 200 real Apple Support threads: intent classifier, retrieval-grounded reply drafts, escalation rules and an evaluation harness.',
+    tech: ['Python', 'scikit-learn', 'LLM'],
+    url: 'https://github.com/Prm01/--Apple-Support-Intelligenc'
+  },
+  {
+    name: 'AQI Prediction',
+    blurb: 'Random-forest model that predicts AQI from pollutant readings, with a Colab notebook and an Android app.',
+    tech: ['Python', 'Random Forest', 'Android'],
+    url: 'https://github.com/Prm01/aqi-prediction-python'
+  },
+  {
+    name: 'Neutralino API Explorer',
+    blurb: 'Small desktop toolkit showing Neutralinojs native APIs: dialogs, notifications, system info and file access.',
+    tech: ['Neutralinojs', 'JavaScript'],
+    url: 'https://github.com/Prm01/neutralino-native-api-explorer'
+  },
+  {
+    name: 'Finance Dashboard',
+    blurb: 'Responsive finance analytics UI with charts, KPI summaries and a transaction log.',
+    tech: ['React', 'Tailwind', 'Vite'],
+    url: 'https://github.com/Prm01/Finance-Dashboard-UI'
   }
 ];
 

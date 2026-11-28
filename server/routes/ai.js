@@ -47,6 +47,14 @@ Featured Projects:
    - Accessibility: raised Lighthouse accessibility score from 79 to 100.
    - Live: https://full-stack-project-1-vau7.onrender.com/ | GitHub: https://github.com/Prm01
 
+Other projects (GitHub: github.com/Prm01):
+- AIR_Q: urban air-quality platform; XGBoost 7-day AQI forecasts, SHAP source attribution, Isolation Forest spike detection, what-if simulator, 10 Indian cities (Streamlit).
+- AgenticCommerce Pro: multi-agent shopping assistant for Razorpay merchants (test mode); every money action goes through a bounded, human-gated, audited pipeline.
+- Support Intelligence: support-ticket pipeline on 200 Apple Support threads; TF-IDF + logistic regression intent classifier, retrieval-grounded drafts, escalation policy, evaluation harness (Hiver SDE take-home).
+- AQI Prediction: random-forest AQI model with a Colab notebook and an Android app.
+- Neutralino Native API Explorer: desktop toolkit showing Neutralinojs native APIs.
+- QuicMed (Doctor Appointment System) code: github.com/Prm01/Full-Stack-Project-
+
 Skills:
 - Frontend: React.js, Vite, Tailwind CSS, JavaScript (ES6+), HTML5, CSS3, Responsive Design
 - Backend: Node.js, Express.js, FastAPI, REST APIs, PostgreSQL, MongoDB, JWT Auth
