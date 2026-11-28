@@ -19,7 +19,7 @@ export default function HeroBento() {
   }, []);
 
   const copyEmail = () => {
-    navigator.clipboard?.writeText(PROFILE.email);
+    navigator.clipboard?.writeText(PROFILE.email).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };

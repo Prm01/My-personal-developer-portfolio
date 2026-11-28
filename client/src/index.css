@@ -4,7 +4,8 @@
 
 @layer base {
   html {
-    scroll-behavior: auto; /* Managed by Lenis */
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     color-scheme: light dark;
   }
   body {
@@ -167,7 +168,7 @@
   .reveal > *:nth-child(7) { animation-delay: 0.28s; }
   .reveal > *:nth-child(8) { animation-delay: 0.32s; }
   @keyframes reveal {
-    from { opacity: 0; transform: translateY(12px) scale(0.985); }
+    from { transform: translateY(12px); }
     to { opacity: 1; transform: none; }
   }
 }

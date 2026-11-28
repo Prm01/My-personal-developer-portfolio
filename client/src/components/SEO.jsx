@@ -5,7 +5,7 @@ const PERSON_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: PROFILE.name,
-  jobTitle: 'Full Stack & AI Developer',
+  jobTitle: 'Software Engineer, Backend & AI',
   description: 'Pramod Yadav, final-year B.Tech Mathematics & Computing at RGIPT (2027). Creator of Recura, an open-source LLM gateway in Go. Merged PRs in Learning Unlimited and Neutralinojs. Projects: Recura, Rahat, BhoomiAI.',
   url: 'https://my-personal-developer-portfolio.onrender.com',
   email: PROFILE.email,
@@ -36,10 +36,10 @@ const PERSON_SCHEMA = {
 };
 
 export default function SEO({
-  title = 'Pramod Yadav | Full Stack & AI Developer | Open Source Contributor (RGIPT 2027)',
+  title = 'Pramod Yadav · Backend & AI infrastructure · RGIPT 2027',
   description = 'Pramod Yadav, final-year B.Tech Mathematics & Computing at RGIPT (2027). Creator of Recura, an open-source LLM gateway in Go. Merged PRs in Learning Unlimited and Neutralinojs. Projects: Recura, Rahat, BhoomiAI.',
   keywords = 'Pramod Yadav, Full Stack Developer, AI Developer, RGIPT, Mathematics and Computing, Rahat, BhoomiAI, FastAPI, AWS Bedrock, TrOCR, LangChain, Neutralinojs, Learning Unlimited, CodeChef, Codeforces, GeeksforGeeks, React, Node.js',
-  image = '/og-image.png'
+  image = 'https://my-personal-developer-portfolio.onrender.com/og-image.png'
 }) {
   const url = typeof window !== 'undefined' ? window.location.href : 'https://my-personal-developer-portfolio.onrender.com';
 

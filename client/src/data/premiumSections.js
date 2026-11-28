@@ -206,11 +206,11 @@ export const TIMELINE_DATA = [
     location: 'Jais, Amethi, UP',
     summary: 'Coursework across mathematics, algorithms, systems programming and machine learning.',
     bullets: [
-      'Awarded RGIPT Merit-cum-Means Scholarship for outstanding academic achievement in Mathematics & Computing.',
-      'Deep academic grounding in discrete algorithms, linear algebra, numerical methods, systems programming, and modern machine learning.',
-      'Served as Design Executive at Google Developer Student Clubs (GDSC RGIPT); organized student technical events and peer labs.'
+      'RGIPT Merit-cum-Means Scholarship.',
+      'Coursework in discrete mathematics, linear algebra, numerical methods, algorithms, systems programming and machine learning.',
+      'Design Executive at Google Developer Student Clubs (GDSC RGIPT): designed for and helped run student tech events.'
     ],
-    tags: ['Mathematics', 'Computing', 'Algorithms', 'Distributed Systems', 'Data Structures', 'RGIPT']
+    tags: ['Mathematics', 'Algorithms', 'Data Structures', 'Linear Algebra', 'Machine Learning']
   }
 ];
 

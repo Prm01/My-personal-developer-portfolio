@@ -1,22 +1,21 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
-import Lenis from 'lenis';
 import Navbar from './components/Navbar';
 import HeroBento from './components/v2/HeroBento';
 import Work from './components/v2/Work';
 import { Experience, OpenSource, Achievements } from './components/v2/Journey';
-import Contact from './components/Contact';
+const Contact = lazy(() => import('./components/Contact'));
 import Footer from './components/Footer';
 import SEO from './components/SEO';
-import AIChat from './components/AIChat';
-import NotFound from './components/NotFound';
+const AIChat = lazy(() => import('./components/AIChat'));
+const NotFound = lazy(() => import('./components/NotFound'));
 
 function App() {
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('portfolio_theme');
       if (saved) return saved === 'dark';
-      return false; // default light theme
+      return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
     }
     return false;
   });
@@ -28,31 +27,6 @@ function App() {
     }
     return false;
   });
-
-  // Lenis smooth scrolling initialization
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.5
-    });
-
-    let animationFrameId;
-    function raf(time) {
-      lenis.raf(time);
-      animationFrameId = requestAnimationFrame(raf);
-    }
-    animationFrameId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-      lenis.destroy();
-    };
-  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);
@@ -74,10 +48,12 @@ function App() {
     return (
       <HelmetProvider>
         <SEO title="404 - Page Not Found | Pramod Yadav" />
-        <NotFound onHome={() => {
-          window.history.pushState({}, '', '/');
-          setIsNotFound(false);
-        }} />
+        <Suspense fallback={null}>
+          <NotFound onHome={() => {
+            window.history.pushState({}, '', '/');
+            setIsNotFound(false);
+          }} />
+        </Suspense>
       </HelmetProvider>
     );
   }
@@ -95,7 +71,7 @@ function App() {
       </a>
 
       <div className="min-h-screen flex flex-col bg-[#fafafa] dark:bg-[#0a0a0a] text-slate-900 dark:text-slate-100 transition-colors duration-300 relative z-10 isolate">
-        {/* Site-wide black and white graph paper */}
+        {/* Faint graph-paper background */}
         <div className="paper-grid fixed inset-0 -z-10 pointer-events-none" aria-hidden="true" />
 
         <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
@@ -106,14 +82,17 @@ function App() {
           <Experience />
           <OpenSource />
           <Achievements />
-          <Contact />
+          <Suspense fallback={<div id="contact" className="min-h-[600px]" />}>
+            <Contact />
+          </Suspense>
         </main>
 
-        {/* Footer with 3D Easter Egg, quick links, back to top */}
         <Footer />
 
         {/* AI Portfolio Assistant */}
-        <AIChat />
+        <Suspense fallback={null}>
+          <AIChat />
+        </Suspense>
       </div>
     </HelmetProvider>
   );

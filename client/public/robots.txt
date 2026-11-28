@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://my-personal-developer-portfolio.onrender.com/sitemap.xml

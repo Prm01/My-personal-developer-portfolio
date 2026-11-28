@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CornerDownLeft, Database, Zap, Cpu } from 'lucide-react';
 import { SEED_CACHE, THRESHOLD, lookup } from './cacheEngine';
 
@@ -13,6 +13,19 @@ export default function CachePlayground() {
   const [busy, setBusy] = useState(false);
   const [stats, setStats] = useState({ requests: 0, hits: 0 });
   const inputRef = useRef(null);
+
+  // Press "/" anywhere to jump into the demo
+  useEffect(() => {
+    const onKey = (e) => {
+      const tag = document.activeElement?.tagName;
+      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+        e.preventDefault();
+        inputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   const ask = (text) => {
     const q = (text ?? query).trim();
@@ -73,8 +86,10 @@ export default function CachePlayground() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Ask a support question in your own words"
               autoComplete="off"
-              className="flex-1 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 font-mono text-sm sm:text-base text-white placeholder:text-neutral-500 outline-none"
+              aria-keyshortcuts="/"
+              className="flex-1 min-w-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 font-mono text-sm sm:text-base text-white placeholder:text-neutral-500 outline-none"
             />
+            <kbd className="hidden md:inline rounded border border-white/15 px-1.5 font-mono text-[10px] text-neutral-500" aria-hidden="true">/</kbd>
             <button
               type="submit"
               disabled={busy || !query.trim()}

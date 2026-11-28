@@ -94,7 +94,7 @@ export default function AIChat() {
                     Welcome!
                   </p>
                   <p className="text-xs">
-                    Ask about Rahat, BhoomiAI, open-source contributions, Polluxa internship, or technical stack competencies.
+                    Ask about Recura, Rahat, BhoomiAI, open-source work, the Polluxa internship or the tech I use.
                   </p>
                 </div>
               )}

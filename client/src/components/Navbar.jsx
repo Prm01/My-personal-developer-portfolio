@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 
 const navLinks = [
@@ -36,13 +35,10 @@ export default function Navbar({ darkMode, setDarkMode }) {
   }, []);
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+    <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/85 dark:bg-black/80 backdrop-blur-xl border-b border-black/15 dark:border-white/15'
+          ? 'bg-white/85 dark:bg-black/80 backdrop-blur-xl border-b border-slate-200 dark:border-neutral-800'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
@@ -52,7 +48,6 @@ export default function Navbar({ darkMode, setDarkMode }) {
           <a
             href="#hero"
             className="flex items-center gap-2.5 font-display font-bold text-lg text-slate-900 dark:text-white group focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg p-1"
-            aria-label="Pramod Yadav Home"
           >
             <span className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold shadow-sm group-hover:scale-105 transition-transform bg-emerald-700">
               PY
@@ -78,11 +73,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
                 >
                   {link.label}
                   {isActive && (
-                    <motion.span
-                      layoutId="navIndicator"
-                      className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-emerald-700"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
+                    <span className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-emerald-700 dark:bg-emerald-400" />
                   )}
                 </a>
               );
@@ -120,13 +111,8 @@ export default function Navbar({ darkMode, setDarkMode }) {
       </nav>
 
       {/* Mobile Drawer */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
+      {open && (
+          <div
             className="lg:hidden bg-white/95 dark:bg-black/95 backdrop-blur-2xl border-b border-slate-200 dark:border-slate-800 overflow-hidden"
           >
             <div className="px-4 py-4 space-y-1">
@@ -148,9 +134,8 @@ export default function Navbar({ darkMode, setDarkMode }) {
                 );
               })}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+          </div>
+      )}
+    </header>
   );
 }

@@ -15,7 +15,7 @@ export default function Contact() {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(PROFILE.email);
+    navigator.clipboard?.writeText(PROFILE.email).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
