@@ -46,7 +46,7 @@ export default function HeroBento() {
               )}
               <p className="text-sm text-slate-600 dark:text-slate-400">Software engineer: full stack, backend and AI</p>
             </div>
-            <h1 className="display mt-5 text-[clamp(3.2rem,10vw,7.5rem)] font-black leading-[0.86] text-ink dark:text-white">
+            <h1 className="hero-name origin-left display mt-5 text-[clamp(3.2rem,10vw,7.5rem)] font-black leading-[0.86] text-ink dark:text-white">
               Pramod
               <br />
               Yadav<span className="text-marker">.</span>
@@ -88,7 +88,7 @@ export default function HeroBento() {
 
         <div className="sm:col-span-2 lg:col-span-4">
           <Note arrow="down-right" className="mb-1 ml-auto w-fit pr-6">It&rsquo;s live. Type a question, then ask it again in other words</Note>
-          <CropMarks>
+          <CropMarks className="rise-in">
             <CachePlayground />
           </CropMarks>
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-700 dark:text-slate-400">

@@ -32,7 +32,7 @@ export function SectionHeading({ id, title, intro, note }) {
   return (
     <header className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
       <div className="max-w-2xl">
-        <h2 id={id} className="display text-3xl sm:text-5xl font-black leading-none text-ink dark:text-white">
+        <h2 id={id} className="wipe-in display text-3xl sm:text-5xl font-black leading-none text-ink dark:text-white">
           {title}
         </h2>
         <Ruler className="mt-4" />

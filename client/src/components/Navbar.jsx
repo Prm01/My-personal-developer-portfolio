@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Sun, Moon } from 'lucide-react';
+import { Menu, X, Sun, Moon, Command } from 'lucide-react';
+import { switchTheme } from '../lib/theme';
 
 const navLinks = [
   { href: '#stack', label: 'Stack' },
@@ -91,10 +92,19 @@ export default function Navbar({ darkMode, setDarkMode }) {
 
           {/* Right side controls */}
           <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('open-command-menu'))}
+              className="hidden sm:inline-flex items-center gap-2 rounded-md border border-ink/20 bg-white/70 px-2.5 py-1.5 text-sm text-slate-600 hover:border-ink/50 dark:border-emerald-400/25 dark:bg-white/5 dark:text-slate-300"
+              aria-label="Open the command menu"
+            >
+              <Command size={14} aria-hidden="true" />
+              <span className="font-mono text-xs">K</span>
+            </button>
 
             {/* Dark / Light toggle */}
             <button
-              onClick={() => setDarkMode(!darkMode)}
+              onClick={(e) => switchTheme(!darkMode, setDarkMode, e)}
               className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 hover:border-black/40 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors focus-visible:ring-2 focus-visible:ring-emerald-500"
               aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
               title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}

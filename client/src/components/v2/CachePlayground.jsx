@@ -93,7 +93,7 @@ export default function CachePlayground() {
             <button
               type="submit"
               disabled={busy || !query.trim()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-emerald-950 disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-marker px-3 py-1.5 text-xs font-semibold text-emerald-950 disabled:opacity-40"
             >
               Send <CornerDownLeft size={13} aria-hidden="true" />
             </button>

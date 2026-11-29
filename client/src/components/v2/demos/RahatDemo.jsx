@@ -60,12 +60,11 @@ export default function RahatDemo() {
         </label>
       </div>
 
-      <div className="mt-5 grid grid-cols-10 gap-1.5" role="list" aria-label="Sample wards">
+      <div className="mt-5 grid grid-cols-10 gap-1.5" role="group" aria-label="Sample wards">
         {wards.map((w) => (
           <button
             key={w.id}
             type="button"
-            role="listitem"
             onClick={() => setSelected(w.id)}
             aria-label={`Ward ${w.id}: feels ${w.feels.toFixed(1)} °C${w.heat ? ', heat alert' : ''}${w.flood ? ', waterlogging risk' : ''}`}
             className={`aspect-square rounded-md border transition-colors ${

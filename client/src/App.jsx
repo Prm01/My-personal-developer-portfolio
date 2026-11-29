@@ -1,9 +1,12 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/Navbar';
+import CommandMenu from './components/CommandMenu';
+import WhenNear from './components/WhenNear';
 import HeroBento from './components/v2/HeroBento';
 import Work from './components/v2/Work';
 import StackDiagram from './components/v2/StackDiagram';
+import RecuraStory from './components/v2/RecuraStory';
 import { Experience, OpenSource, Achievements } from './components/v2/Journey';
 const Contact = lazy(() => import('./components/Contact'));
 import Footer from './components/Footer';
@@ -28,6 +31,18 @@ function App() {
     }
     return false;
   });
+
+  // The chat button (and its animation library) loads once the page is idle
+  const [chatReady, setChatReady] = useState(false);
+  useEffect(() => {
+    const ready = () => setChatReady(true);
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(ready, { timeout: 4000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const t = setTimeout(ready, 2500);
+    return () => clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);
@@ -76,25 +91,31 @@ function App() {
         <div className="paper-grid fixed inset-0 -z-10 pointer-events-none" aria-hidden="true" />
 
         <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
+        <CommandMenu darkMode={darkMode} setDarkMode={setDarkMode} />
 
         <main id="main-content" className="flex-1">
           <HeroBento />
+          <RecuraStory />
           <StackDiagram />
           <Work />
           <Experience />
           <OpenSource />
           <Achievements />
-          <Suspense fallback={<div id="contact" className="min-h-[600px]" />}>
-            <Contact />
-          </Suspense>
+          <WhenNear id="contact">
+            <Suspense fallback={<div id="contact" className="min-h-[600px]" />}>
+              <Contact />
+            </Suspense>
+          </WhenNear>
         </main>
 
         <Footer />
 
         {/* AI Portfolio Assistant */}
-        <Suspense fallback={null}>
-          <AIChat />
-        </Suspense>
+        {chatReady && (
+          <Suspense fallback={null}>
+            <AIChat />
+          </Suspense>
+        )}
       </div>
     </HelmetProvider>
   );

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useCountUp } from '../../lib/useCountUp';
 import { Github, ArrowUpRight, ArrowUp, ChevronDown } from 'lucide-react';
 import Tile, { SectionHeading } from './Tile';
 import { CropMarks, Note, TechChip } from './Sheet';
@@ -21,13 +22,20 @@ function Metrics({ items }) {
   return (
     <dl className={`mt-5 grid overflow-hidden rounded-md border border-ink/25 bg-white/80 dark:border-emerald-400/20 dark:bg-white/[0.03] ${items.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
       {items.map(([value, label], i) => (
-        <div key={label} className={`px-3 py-3 sm:px-4 ${i ? 'border-l border-ink/20 dark:border-emerald-400/15' : ''}`}>
-          <dt className="sr-only">{label}</dt>
-          <dd className="display text-xl font-black leading-none text-ink sm:text-2xl dark:text-white">{value}</dd>
-          <dd className="mt-1.5 text-xs leading-snug text-slate-500 dark:text-slate-400">{label}</dd>
-        </div>
+        <Metric key={label} value={value} label={label} first={i === 0} />
       ))}
     </dl>
+  );
+}
+
+function Metric({ value, label, first }) {
+  const [ref, shown] = useCountUp(value);
+  return (
+    <div className={`px-3 py-3 sm:px-4 ${first ? '' : 'border-l border-ink/20 dark:border-emerald-400/15'}`}>
+      <dt className="sr-only">{label}</dt>
+      <dd ref={ref} className="display text-xl font-black leading-none tabular-nums text-ink sm:text-2xl dark:text-white" aria-label={value}>{shown}</dd>
+      <dd className="mt-1.5 text-xs leading-snug text-slate-500 dark:text-slate-400">{label}</dd>
+    </div>
   );
 }
 
