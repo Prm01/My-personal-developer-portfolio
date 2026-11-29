@@ -24,12 +24,38 @@ function Connector() {
   );
 }
 
+/** The five layers as 3D slabs; the picked one lifts out, like an exploded drawing */
+function Stack3D({ active }) {
+  const order = [...LAYERS].reverse(); // ops at the bottom, interface on top
+  return (
+    <div className="stack3d relative mx-auto h-64 w-56" aria-hidden="true">
+      <div className="stack3d-scene absolute inset-x-12 bottom-4 top-28">
+        {order.map((l, i) => {
+          const on = l.id === active;
+          // the picked slab slides out like a drawer, so it never collides with the one above
+          const t = on ? `translateZ(${i * 36}px) translateX(-40px) translateY(40px)` : `translateZ(${i * 36}px)`;
+          return (
+            <div
+              key={l.id}
+              className={`slab grid place-items-center rounded-md border-2 ${on ? 'border-marker bg-marker' : 'border-emerald-400/60 bg-[#12291f]/80'}`}
+              style={{ transform: t, boxShadow: on ? '0 0 34px rgba(242,194,48,0.5)' : '0 5px 0 rgba(0,0,0,0.45)' }}
+            >
+              <span className={`display text-[10px] font-extrabold ${on ? 'text-ink' : 'text-emerald-200'}`}>{l.name}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 /** Where the picked tool was used */
 function Evidence({ layer, tool, projects, className }) {
   return (
     <div className={`playground gap-6 p-6 sm:p-8 lg:grid-cols-[260px_1fr] ${className}`} aria-live="polite">
       <div>
-        <p className="text-xs text-emerald-300/80">{layer.name} layer</p>
+        <Stack3D active={layer.id} />
+        <p className="mt-2 text-xs text-emerald-300/80">{layer.name} layer</p>
         <p className="display mt-1 flex items-center gap-3 text-3xl font-black text-white">
           <ToolIcon tool={tool} className="h-7 w-7 text-marker" />
           {tool.name}

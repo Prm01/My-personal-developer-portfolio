@@ -194,12 +194,36 @@
       .hero-name { animation: hero-name linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
       @keyframes hero-name { to { transform: translateY(-24px) scale(0.96); opacity: 0.35; } }
       .rise-in { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
-      @keyframes rise-in { from { transform: translateY(40px) scale(0.95); } to { transform: none; } }
+      @keyframes rise-in { from { transform: perspective(1400px) rotateX(18deg) translateY(40px) scale(0.94); } to { transform: perspective(1400px) rotateX(0deg); } }
 
       /* Section titles wipe in from the left as they enter */
       .wipe-in { animation: wipe-in linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
       @keyframes wipe-in { from { clip-path: inset(-10% 100% -25% -2%); } to { clip-path: inset(-10% -2% -25% -2%); } }
     }
+  }
+
+  /* 3D grid floor under the numbers band */
+  .floor {
+    background-image:
+      linear-gradient(to right, rgba(124, 201, 162, 0.42) 1.5px, transparent 1.5px),
+      linear-gradient(to bottom, rgba(124, 201, 162, 0.42) 1.5px, transparent 1.5px);
+    background-size: 64px 64px;
+    transform: perspective(500px) rotateX(64deg);
+    transform-origin: 50% 100%;
+    -webkit-mask-image: linear-gradient(to top, #000 20%, transparent 95%);
+    mask-image: linear-gradient(to top, #000 20%, transparent 95%);
+    animation: floor-run 6s linear infinite;
+  }
+  @keyframes floor-run { to { background-position: 0 64px; } }
+  @media (prefers-reduced-motion: reduce) { .floor { animation: none; } }
+
+  /* Exploded stack: five slabs in 3D */
+  .stack3d { perspective: 1100px; }
+  .stack3d-scene { transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-38deg); }
+  .slab {
+    position: absolute; inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s, border-color 0.3s;
   }
 
   /* Dark blueprint band (open source) */

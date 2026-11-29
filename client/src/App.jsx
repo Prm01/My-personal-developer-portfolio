@@ -7,6 +7,7 @@ import HeroBento from './components/v2/HeroBento';
 import Work from './components/v2/Work';
 import StackDiagram from './components/v2/StackDiagram';
 import RecuraStory from './components/v2/RecuraStory';
+import Numbers from './components/v2/Numbers';
 import { Experience, OpenSource, Achievements } from './components/v2/Journey';
 const Contact = lazy(() => import('./components/Contact'));
 import Footer from './components/Footer';
@@ -96,6 +97,7 @@ function App() {
         <main id="main-content" className="flex-1">
           <HeroBento />
           <RecuraStory />
+          <Numbers />
           <StackDiagram />
           <Work />
           <Experience />

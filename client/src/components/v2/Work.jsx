@@ -3,6 +3,7 @@ import { useCountUp } from '../../lib/useCountUp';
 import { Github, ArrowUpRight, ArrowUp, ChevronDown } from 'lucide-react';
 import Tile, { SectionHeading } from './Tile';
 import { CropMarks, Note, TechChip } from './Sheet';
+import Tilt from './Tilt';
 import { PROJECTS, MORE_PROJECTS } from '../../data/premiumSections';
 import RahatDemo from './demos/RahatDemo';
 import BhoomiDemo from './demos/BhoomiDemo';
@@ -127,7 +128,9 @@ function CaseStudy({ project, index }) {
             {NOTES[project.id]}
           </Note>
         )}
-        <CropMarks className={project.id === 'doctor' ? '' : 'flex-1'}>{Demo ? <Demo /> : <RecuraVisual />}</CropMarks>
+        <CropMarks className={project.id === 'doctor' ? '' : 'flex-1'}>
+          <Tilt className="h-full">{Demo ? <Demo /> : <RecuraVisual />}</Tilt>
+        </CropMarks>
       </div>
     </article>
   );
