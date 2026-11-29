@@ -31,7 +31,7 @@ Interactive 3D developer portfolio for **Pramod Yadav**, B.Tech Mathematics & Co
 4. **Experience & Education:** 3D glowing path timeline featuring Software Engineer Intern at Polluxa (May–Jul 2026: Chrome extension, Apollo.io Playwright workflows, regression suite, email deliverability checker, Git) and B.Tech Mathematics & Computing at RGIPT.
 5. **Skills:** Interactive 3D rotating skill sphere paired with grouped technical panels (*Frontend*, *Backend*, *Cloud & DevOps*, *AI-ML*, *Languages*).
 6. **Open Source:** *"Open Source: contributed to two organizations, Learning Unlimited and Neutralinojs"* with links to PRs and live GitHub commit heatmap.
-7. **Coding Profiles & Achievements:** Competitive programming profiles (*CodeChef, Codeforces, GeeksforGeeks*), 500+ DSA problems solved, JEE Main & Advanced (top 2%), RGIPT Merit-cum-Means Scholarship, Design Executive at GDSC RGIPT.
+7. **Coding Profiles & Achievements:** 500+ DSA problems solved, JEE Main & Advanced (top 2%), RGIPT Merit-cum-Means Scholarship, Design Executive at GDSC RGIPT.
 8. **Contact:** Working direct message form (Formspree/EmailJS), primary email `23mc3037@rgipt.ac.in`, GitHub, LinkedIn, and closing statement: *"Let's build something impactful together."*
 
 ---

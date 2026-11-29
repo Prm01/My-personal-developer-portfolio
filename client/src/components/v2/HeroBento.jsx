@@ -111,7 +111,7 @@ export default function HeroBento() {
           <p className="text-sm text-slate-600 dark:text-slate-400">Problems solved</p>
           <div>
             <p className="display text-5xl font-black text-ink dark:text-white">500+</p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">CodeChef, Codeforces, GeeksforGeeks</p>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Data structures, graphs, trees and DP</p>
           </div>
         </Tile>
 

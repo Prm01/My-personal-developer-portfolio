@@ -4,7 +4,7 @@ export const STATS = [
     numericValue: 500,
     suffix: '+',
     label: 'DSA Problems Solved',
-    sub: 'CodeChef · Codeforces · GeeksforGeeks'
+    sub: 'Data structures and algorithms'
   },
   {
     id: 's2',
@@ -310,33 +310,6 @@ export const OPEN_SOURCE_DATA = {
     text: 'In Learning Unlimited I fixed PostgreSQL lock hangs and removed redundant queries; in Neutralinojs I improved the CLI install docs. I also maintain Recura, where I review issues and pull requests from other developers.'
   }
 };
-
-export const CODING_PROFILES = [
-  {
-    id: 'codechef',
-    platform: 'CodeChef',
-    handle: 'pramod_yadav',
-    url: 'https://www.codechef.com/users/pramod_yadav',
-    description: 'Active competitive programmer solving algorithmic challenges in division contests.',
-    accent: '#64748b'
-  },
-  {
-    id: 'codeforces',
-    platform: 'Codeforces',
-    handle: 'Prm01',
-    url: 'https://codeforces.com/profile/Prm01',
-    description: 'Regular participant in rated rounds focusing on graph theory, trees, and dynamic programming.',
-    accent: '#047857'
-  },
-  {
-    id: 'geeksforgeeks',
-    platform: 'GeeksforGeeks',
-    handle: 'pramodyadav2948',
-    url: 'https://www.geeksforgeeks.org/user/pramodyadav2948/',
-    description: 'Extensive problem solving in data structures, algorithms, and core computing fundamentals.',
-    accent: '#16a34a'
-  }
-];
 
 export const ACHIEVEMENTS_DATA = [
   {

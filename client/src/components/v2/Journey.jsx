@@ -1,8 +1,7 @@
 import { ArrowUpRight, GitPullRequest, GitMerge, Award, GraduationCap, Palette, Wrench } from 'lucide-react';
-import { siCodechef, siCodeforces, siGeeksforgeeks } from 'simple-icons';
 import Tile, { SectionHeading } from './Tile';
 import { TechChip } from './Sheet';
-import { TIMELINE_DATA, OPEN_SOURCE_DATA, CODING_PROFILES, ACHIEVEMENTS_DATA } from '../../data/premiumSections';
+import { TIMELINE_DATA, OPEN_SOURCE_DATA, ACHIEVEMENTS_DATA } from '../../data/premiumSections';
 
 export function Experience() {
   return (
@@ -113,7 +112,6 @@ export function OpenSource() {
   );
 }
 
-const PLATFORM_ICONS = { codechef: siCodechef, codeforces: siCodeforces, geeksforgeeks: siGeeksforgeeks };
 const AWARD_ICONS = [Award, GraduationCap, Palette];
 
 export function Achievements() {
@@ -122,34 +120,12 @@ export function Achievements() {
       <div className="max-w-6xl mx-auto">
         <SectionHeading id="achievements-title" title="Problem solving and recognition" note="500+ problems and counting" />
 
-        <div className="grid gap-4 lg:grid-cols-[1fr_2fr]">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Tile className="hatch flex flex-col justify-between p-6">
             <p className="text-sm text-slate-600 dark:text-slate-400">Problems solved</p>
-            <p className="display mt-6 text-7xl font-black leading-none text-ink dark:text-white">500<span className="text-marker">+</span></p>
+            <p className="display mt-6 text-6xl font-black leading-none text-ink dark:text-white">500<span className="text-marker">+</span></p>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Data structures, graphs, trees and dynamic programming</p>
           </Tile>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {CODING_PROFILES.map((p) => {
-              const icon = PLATFORM_ICONS[p.id];
-              return (
-                <Tile key={p.id} as="a" href={p.url} target="_blank" rel="noopener noreferrer" className="group flex flex-col p-6">
-                  <div className="flex items-center justify-between">
-                    {icon && (
-                      <svg viewBox="0 0 24 24" className="h-8 w-8 text-ink dark:text-emerald-300" fill="currentColor" aria-hidden="true">
-                        <path d={icon.path} />
-                      </svg>
-                    )}
-                    <ArrowUpRight size={16} className="text-slate-400 group-hover:text-ink dark:group-hover:text-marker" aria-hidden="true" />
-                  </div>
-                  <p className="display mt-6 text-lg font-extrabold text-ink dark:text-white">{p.platform}</p>
-                  <p className="font-mono text-sm text-slate-500 dark:text-slate-400">@{p.handle}</p>
-                </Tile>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
           {ACHIEVEMENTS_DATA.map((a, i) => {
             const Icon = AWARD_ICONS[i % AWARD_ICONS.length];
             return (

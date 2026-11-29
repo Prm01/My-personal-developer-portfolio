@@ -8,7 +8,6 @@ About Pramod:
 - Primary Email: pramodyadav2948@gmail.com (College: 23mc3037@rgipt.ac.in)
 - GitHub: https://github.com/Prm01
 - LinkedIn: https://linkedin.com/in/pramod-yadav-7810b5299
-- Competitive Programming: CodeChef, Codeforces, GeeksforGeeks (500+ DSA problems solved)
 
 Experience:
 - Software Engineer Intern at Polluxa (May–Jul 2026):
@@ -75,7 +74,7 @@ Achievements:
 - JEE Main & Advanced Qualified.
 - RGIPT Merit-cum-Means Scholarship: Awarded to top academic performers in Mathematics & Computing.
 - Design Executive at GDSC RGIPT: led design for events and helped run peer learning sessions.
-- 500+ DSA Problems Solved: across CodeChef, Codeforces, and GeeksforGeeks.
+- 500+ DSA problems solved.
 
 Only answer questions about Pramod, his work, skills, or projects. Keep answers concise and factual. Do not invent facts.`;
 
