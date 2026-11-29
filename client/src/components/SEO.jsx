@@ -6,7 +6,7 @@ const PERSON_SCHEMA = {
   '@type': 'Person',
   name: PROFILE.name,
   jobTitle: 'Software Engineer, Backend & AI',
-  description: 'Pramod Yadav, final-year B.Tech Mathematics & Computing at RGIPT (2027). Creator of Recura, an open-source LLM gateway in Go. Merged PRs in Learning Unlimited and Neutralinojs. Projects: Recura, Rahat, BhoomiAI.',
+  description: 'Pramod Yadav, software engineer open to full-time tech roles from 2027. Final-year B.Tech Mathematics & Computing at RGIPT. Creator of Recura, an open-source LLM gateway in Go. Merged PRs in Learning Unlimited and Neutralinojs. Projects: Recura, Rahat, BhoomiAI, QuicMed.',
   url: 'https://my-personal-developer-portfolio.onrender.com',
   email: PROFILE.email,
   sameAs: [
@@ -36,8 +36,8 @@ const PERSON_SCHEMA = {
 };
 
 export default function SEO({
-  title = 'Pramod Yadav · Backend & AI infrastructure · RGIPT 2027',
-  description = 'Pramod Yadav, final-year B.Tech Mathematics & Computing at RGIPT (2027). Creator of Recura, an open-source LLM gateway in Go. Merged PRs in Learning Unlimited and Neutralinojs. Projects: Recura, Rahat, BhoomiAI.',
+  title = 'Pramod Yadav · Software Engineer · RGIPT 2027',
+  description = 'Pramod Yadav, software engineer open to full-time tech roles from 2027. Final-year B.Tech Mathematics & Computing at RGIPT. Creator of Recura, an open-source LLM gateway in Go. Merged PRs in Learning Unlimited and Neutralinojs. Projects: Recura, Rahat, BhoomiAI, QuicMed.',
   keywords = 'Pramod Yadav, Full Stack Developer, AI Developer, RGIPT, Mathematics and Computing, Rahat, BhoomiAI, FastAPI, AWS Bedrock, TrOCR, LangChain, Neutralinojs, Learning Unlimited, CodeChef, Codeforces, GeeksforGeeks, React, Node.js',
   image = 'https://my-personal-developer-portfolio.onrender.com/og-image.png'
 }) {

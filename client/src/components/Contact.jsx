@@ -94,7 +94,7 @@ export default function Contact() {
           </h2>
           <Ruler className="mt-4" />
           <p className="mt-4 text-slate-600 dark:text-slate-400">
-            Open to full-time software and AI engineering roles starting 2027, and to open-source collaborations.
+            Open to any full-time tech role from 2027: software engineering, full stack, backend, AI or data. Also happy to work on open source together.
           </p>
           </div>
           <Note arrow="down-left" className="max-w-xs">Email is the fastest way to reach me</Note>

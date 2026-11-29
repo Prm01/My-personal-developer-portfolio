@@ -44,7 +44,7 @@ export default function HeroBento() {
                   className="w-11 h-11 rounded-md object-cover border-2 border-ink bg-slate-100 dark:border-emerald-400/60 dark:bg-neutral-900"
                 />
               )}
-              <p className="text-sm text-slate-600 dark:text-slate-400">Backend and AI infrastructure engineer</p>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Software engineer: full stack, backend and AI</p>
             </div>
             <h1 className="display mt-5 text-[clamp(3.2rem,10vw,7.5rem)] font-black leading-[0.86] text-ink dark:text-white">
               Pramod
@@ -52,8 +52,8 @@ export default function HeroBento() {
               Yadav<span className="text-marker">.</span>
             </h1>
             <p className="mt-6 text-lg sm:text-xl leading-relaxed text-slate-700 dark:text-slate-300 max-w-2xl">
-              I build the layer that makes LLM apps <span className="mark">answer faster and cost less</span>. Below is{' '}
-              <span className="font-semibold text-ink dark:text-white">Recura</span>, my open-source gateway, running live.
+              I build complete products, <span className="mark">from the screen to the API to the model</span>. Below is{' '}
+              <span className="font-semibold text-ink dark:text-white">Recura</span>, my open-source LLM gateway, running live.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a href="#projects" className="btn-accent">See my work</a>
@@ -71,7 +71,7 @@ export default function HeroBento() {
             className="lg:mb-2"
             rows={[
               ['Name', 'Pramod Yadav'],
-              ['Builds', 'Gateways, APIs, LLM pipelines'],
+              ['Builds', 'Web apps, APIs, AI features'],
               ['Studying', 'B.Tech Maths & Computing, RGIPT'],
               [
                 'Status',
@@ -80,7 +80,7 @@ export default function HeroBento() {
                     <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-70 motion-safe:animate-ping" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
                   </span>
-                  Open to full-time roles from 2027
+                  Open to full-time tech roles from 2027
                 </span>,
               ],
               ['Based in', 'Uttar Pradesh, India'],
@@ -106,7 +106,7 @@ export default function HeroBento() {
         </div>
 
         <div className="sm:col-span-2 lg:col-span-4 my-4">
-          <CautionTape items={['Open to full-time backend and AI infrastructure roles from 2027', PROFILE.email, 'Go, Python, Node.js, PostgreSQL, Redis']} />
+          <CautionTape items={['Open to full-time tech roles from 2027', 'Software, full stack, backend, AI', PROFILE.email]} />
         </div>
 
         {/* Stats */}
