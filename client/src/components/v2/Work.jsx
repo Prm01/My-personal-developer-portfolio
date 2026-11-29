@@ -1,11 +1,20 @@
 import { Github, ArrowUpRight, ArrowUp } from 'lucide-react';
 import Tile, { SectionHeading } from './Tile';
+import { CropMarks, Note, TechChip } from './Sheet';
 import { PROJECTS, MORE_PROJECTS } from '../../data/premiumSections';
 import RahatDemo from './demos/RahatDemo';
 import BhoomiDemo from './demos/BhoomiDemo';
 import QuicMedShowcase from './demos/QuicMedShowcase';
 
 const DEMOS = { rahat: RahatDemo, bhoomi: BhoomiDemo, doctor: QuicMedShowcase };
+
+// One handwritten margin note per project: the result worth remembering
+const NOTES = {
+  recura: '200 identical requests, half the model calls',
+  rahat: "All 290 of Delhi's wards, every 15 minutes",
+  bhoomi: 'About 15 minutes per record, now under 1',
+  doctor: '50 bookings at once, exactly 1 wins',
+};
 
 function RecuraVisual() {
   return (
@@ -25,16 +34,20 @@ function CaseStudy({ project, index }) {
   const flip = index % 2 === 1;
 
   return (
-    <article className="grid gap-6 lg:grid-cols-2 lg:gap-10 items-stretch py-10 first:pt-0 border-b border-slate-200 dark:border-neutral-800 last:border-0">
+    <article className="grid gap-8 lg:grid-cols-2 lg:gap-14 items-stretch py-14 first:pt-0 border-b border-dashed border-ink/25 dark:border-emerald-400/20 last:border-0">
       <div className={`flex flex-col ${flip ? 'lg:order-2' : ''}`}>
-        <p className="font-mono text-xs text-emerald-700 dark:text-emerald-400">{project.categories.join(' · ')}</p>
-        <h3 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">{project.title}</h3>
+        <ul className="flex flex-wrap gap-1.5" aria-label="Project type">
+          {project.categories.map((c) => (
+            <li key={c} className="rounded-sm bg-ink px-2 py-0.5 text-xs font-semibold text-white dark:bg-emerald-400/15 dark:text-emerald-300">{c}</li>
+          ))}
+        </ul>
+        <h3 className="display mt-3 text-2xl sm:text-[2rem] font-extrabold leading-tight text-ink dark:text-white">{project.title}</h3>
         <p className="mt-3 text-slate-600 dark:text-slate-400">{project.problem}</p>
 
         <ul className="mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
           {project.outcomes.map((o) => (
             <li key={o} className="flex gap-2.5">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" aria-hidden="true" />
+              <span className="mt-[0.45rem] h-2 w-2 shrink-0 rotate-45 border border-ink bg-marker dark:border-marker" aria-hidden="true" />
               <span>{o}</span>
             </li>
           ))}
@@ -42,7 +55,7 @@ function CaseStudy({ project, index }) {
 
         <ul className="mt-5 flex flex-wrap gap-1.5">
           {project.techStack.slice(0, 8).map((t) => (
-            <li key={t} className="chip chip-sm">{t}</li>
+            <TechChip key={t} name={t} small />
           ))}
         </ul>
 
@@ -60,7 +73,14 @@ function CaseStudy({ project, index }) {
         </div>
       </div>
 
-      <div className={flip ? 'lg:order-1' : ''}>{Demo ? <Demo /> : <RecuraVisual />}</div>
+      <div className={`flex flex-col ${flip ? 'lg:order-1' : ''}`}>
+        {NOTES[project.id] && (
+          <Note arrow={flip ? 'down-left' : 'down-right'} arrowFirst={flip} className={`mb-2 ${flip ? 'self-end' : 'self-start'}`}>
+            {NOTES[project.id]}
+          </Note>
+        )}
+        <CropMarks className={project.id === 'doctor' ? '' : 'flex-1'}>{Demo ? <Demo /> : <RecuraVisual />}</CropMarks>
+      </div>
     </article>
   );
 }
@@ -73,6 +93,7 @@ export default function Work() {
           id="projects-title"
           title="Projects"
           intro="Each project has a small working demo next to it. Try them: they run right here in the page."
+          note="The demos run right here, no sign-up"
         />
 
         <div>
@@ -81,7 +102,7 @@ export default function Work() {
           ))}
         </div>
 
-        <h3 className="mt-16 text-xl font-semibold tracking-tight text-slate-900 dark:text-white">More things I have built</h3>
+        <h3 className="display mt-16 text-2xl font-extrabold text-ink dark:text-white">More things I have built</h3>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {MORE_PROJECTS.map((p) => (
             <Tile key={p.name} as="a" href={p.url} target="_blank" rel="noopener noreferrer" className="p-6 flex flex-col group">
@@ -92,7 +113,7 @@ export default function Work() {
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 flex-1">{p.blurb}</p>
               <ul className="mt-4 flex flex-wrap gap-1.5">
                 {p.tech.map((t) => (
-                  <li key={t} className="chip chip-sm">{t}</li>
+                  <TechChip key={t} name={t} small />
                 ))}
               </ul>
             </Tile>

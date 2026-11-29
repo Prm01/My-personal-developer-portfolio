@@ -1,30 +1,35 @@
 /** @type {import('tailwindcss').Config} */
+// Drawing-sheet theme: deep green ink on graph paper, one marker-yellow accent.
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   darkMode: 'class',
   theme: {
     extend: {
       fontFamily: {
-        display: ['Geist Variable', 'Geist', 'system-ui', 'sans-serif'],
+        display: ['Archivo Variable', 'Archivo', 'system-ui', 'sans-serif'],
         sans: ['Geist Variable', 'Geist', 'system-ui', 'sans-serif'],
         mono: ['Geist Mono Variable', 'Geist Mono', 'ui-monospace', 'monospace'],
+        hand: ['Kalam', 'Comic Sans MS', 'cursive'],
         serif: ['Newsreader', 'Georgia', 'serif']
       },
       colors: {
-        neon: {
-          emerald: '#10b981',
-          mint: '#34d399',
-          purple: '#a855f7',
-          violet: '#8b5cf6',
-          fuchsia: '#d946ef',
-          amber: '#f59e0b'
-        }
-      },
-      boxShadow: {
-        'neon-emerald': '0 0 25px -4px rgba(16, 185, 129, 0.45)',
-        'neon-purple': '0 0 30px -4px rgba(168, 85, 247, 0.45)',
-        'neon-glow': '0 0 30px -4px rgba(168, 85, 247, 0.35), 0 0 40px -6px rgba(16, 185, 129, 0.3)',
-        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)'
+        // The site's green, retuned darker so it reads as drawing ink
+        emerald: {
+          50: '#eef4f0',
+          100: '#d8e7de',
+          200: '#b2cfbd',
+          300: '#8cc7a8',
+          400: '#7cc9a2',
+          500: '#3e8a66',
+          600: '#2a6e50',
+          700: '#17533b',
+          800: '#0e3b2e',
+          900: '#0a2c22',
+          950: '#061a14'
+        },
+        ink: '#0e3b2e',
+        marker: { DEFAULT: '#f2c230', soft: '#fbe7a6' },
+        paper: { DEFAULT: '#f1f3ee', dark: '#0a1310' }
       }
     }
   },

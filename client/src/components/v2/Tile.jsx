@@ -1,3 +1,4 @@
+import { Note, Ruler } from './Sheet';
 import { useRef } from 'react';
 
 /**
@@ -27,13 +28,17 @@ export default function Tile({ as: Tag = 'div', tone = 'light', className = '', 
   );
 }
 
-export function SectionHeading({ id, title, intro }) {
+export function SectionHeading({ id, title, intro, note }) {
   return (
-    <header className="mb-8 max-w-2xl">
-      <h2 id={id} className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
-        {title}
-      </h2>
-      {intro && <p className="mt-2 text-slate-600 dark:text-slate-400">{intro}</p>}
+    <header className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+      <div className="max-w-2xl">
+        <h2 id={id} className="display text-3xl sm:text-5xl font-black leading-none text-ink dark:text-white">
+          {title}
+        </h2>
+        <Ruler className="mt-4" />
+        {intro && <p className="mt-4 text-slate-600 dark:text-slate-400">{intro}</p>}
+      </div>
+      {note && <Note arrow="down-left" arrowFirst={false} className="max-w-xs">{note}</Note>}
     </header>
   );
 }

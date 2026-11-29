@@ -38,7 +38,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/85 dark:bg-black/80 backdrop-blur-xl border-b border-slate-200 dark:border-neutral-800'
+          ? 'bg-paper/90 dark:bg-paper-dark/90 backdrop-blur-xl border-b-2 border-ink dark:border-emerald-400/40'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
@@ -49,10 +49,10 @@ export default function Navbar({ darkMode, setDarkMode }) {
             href="#hero"
             className="flex items-center gap-2.5 font-display font-bold text-lg text-slate-900 dark:text-white group focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg p-1"
           >
-            <span className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold shadow-sm group-hover:scale-105 transition-transform bg-emerald-700">
+            <span className="display w-8 h-8 rounded-md flex items-center justify-center text-marker text-sm font-black group-hover:rotate-[-4deg] transition-transform bg-ink">
               PY
             </span>
-            <span className="tracking-tight">
+            <span className="display font-extrabold">
               Pramod Yadav
             </span>
           </a>
@@ -73,7 +73,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
                 >
                   {link.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-emerald-700 dark:bg-emerald-400" />
+                    <span className="absolute bottom-0 left-2 right-2 h-1 bg-marker" />
                   )}
                 </a>
               );

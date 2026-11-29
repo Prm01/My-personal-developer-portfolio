@@ -9,10 +9,32 @@
     color-scheme: light dark;
   }
   body {
-    @apply antialiased font-sans text-slate-900 dark:text-slate-100 bg-[#fafafa] dark:bg-[#0a0a0a] transition-colors duration-300 selection:bg-emerald-200 selection:text-emerald-950 dark:selection:bg-emerald-800 dark:selection:text-white overflow-x-hidden;
+    @apply antialiased font-sans text-[#14201b] dark:text-slate-100 bg-paper dark:bg-paper-dark transition-colors duration-300 selection:bg-marker selection:text-ink overflow-x-hidden;
+    /* Graph paper: fine lines every 16px, heavier every 80px */
+    background-image:
+      linear-gradient(to right, rgba(14, 59, 46, 0.11) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(14, 59, 46, 0.11) 1px, transparent 1px),
+      linear-gradient(to right, rgba(14, 59, 46, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(14, 59, 46, 0.045) 1px, transparent 1px);
+    background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+    background-position: -1px -1px;
+  }
+  .dark body {
+    background-image:
+      linear-gradient(to right, rgba(124, 201, 162, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(124, 201, 162, 0.1) 1px, transparent 1px),
+      linear-gradient(to right, rgba(124, 201, 162, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(124, 201, 162, 0.04) 1px, transparent 1px);
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
+  }
+  /* Wide, heavy drawing lettering for the big headings */
+  .display {
+    font-family: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+    font-variation-settings: 'wdth' 125;
+    font-stretch: 125%;
+    letter-spacing: -0.02em;
   }
 
   :focus-visible {
@@ -44,9 +66,10 @@
 
   /* ---------- Bento tile ---------- */
   .tile {
-    @apply relative isolate rounded-3xl border border-slate-200/90 bg-white transition-[border-color,transform,box-shadow] duration-300 dark:border-neutral-800 dark:bg-neutral-950;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+    @apply relative isolate rounded-lg border border-ink/20 bg-white/90 transition-[border-color,transform,box-shadow] duration-200 dark:border-emerald-400/20 dark:bg-[#0d1a15]/90;
+    box-shadow: 4px 4px 0 rgba(14, 59, 46, 0.08);
   }
+  .dark .tile { box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35); }
   /* Spotlight that follows the pointer */
   .tile::before {
     content: '';
@@ -63,7 +86,7 @@
   .tile:hover {
     @apply border-emerald-700/25 dark:border-emerald-400/25;
   }
-  a.tile:hover { transform: translateY(-2px); }
+  a.tile:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 rgba(14, 59, 46, 0.14); }
 
   .tile-dark {
     @apply border-neutral-800 bg-[#0c1210] text-white;
@@ -82,7 +105,7 @@
   }
 
   .chip {
-    @apply inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm text-slate-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-slate-300;
+    @apply inline-flex items-center gap-1.5 rounded-md border border-ink/15 bg-white px-2.5 py-1 text-sm text-slate-700 dark:border-emerald-400/15 dark:bg-white/5 dark:text-slate-300;
   }
   .chip-sm { @apply px-2.5 py-0.5 text-xs; }
 
@@ -104,20 +127,20 @@
 
   /* Legacy card class still used by the contact form and chat */
   .card-glass {
-    @apply rounded-3xl border border-slate-200/90 bg-white dark:border-neutral-800 dark:bg-neutral-950;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+    @apply rounded-lg border border-ink/20 bg-white/90 dark:border-emerald-400/20 dark:bg-[#0d1a15]/90;
+    box-shadow: 4px 4px 0 rgba(14, 59, 46, 0.08);
   }
   .card-glass-hover { @apply hover:border-emerald-700/25; }
 
   /* ---------- Live cache playground ---------- */
   .playground {
-    @apply relative overflow-hidden rounded-3xl border border-neutral-800 bg-[#0c1210] text-white;
+    @apply relative overflow-hidden rounded-lg border border-ink bg-[#0b1713] text-white;
     background-image:
       radial-gradient(700px circle at 85% -10%, rgba(16, 185, 129, 0.22), transparent 55%),
       linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
     background-size: auto, 32px 32px, 32px 32px;
-    box-shadow: 0 30px 80px -40px rgba(4, 120, 87, 0.55), 0 2px 6px rgba(15, 23, 42, 0.08);
+    box-shadow: 6px 6px 0 rgba(14, 59, 46, 0.18);
   }
 
   .demo-range {
@@ -126,19 +149,43 @@
 
   /* ---------- Buttons ---------- */
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-emerald-800 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400;
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-ink bg-ink px-5 py-2.5 text-sm font-semibold text-white transition-[transform,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5 dark:border-marker dark:bg-marker dark:text-ink;
+    box-shadow: 3px 3px 0 #f2c230;
   }
+  .btn-accent:hover { box-shadow: 5px 5px 0 #f2c230; }
+  .dark .btn-accent { box-shadow: 3px 3px 0 rgba(242, 194, 48, 0.35); }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50 dark:border-neutral-700 dark:bg-transparent dark:text-slate-200 dark:hover:bg-neutral-900;
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-ink/40 bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-ink hover:bg-marker-soft/50 dark:border-emerald-400/40 dark:bg-transparent dark:text-slate-200 dark:hover:bg-white/5;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-emerald-700 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/40;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-emerald-700 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/40;
   }
   .btn-sm { @apply px-4 py-2 text-sm; }
 
   .icon-btn {
-    @apply inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-neutral-900 dark:hover:text-white;
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-neutral-900 dark:hover:text-white;
   }
+
+  /* ---------- Drawing furniture ---------- */
+  /* Yellow highlighter behind a few words */
+  .mark {
+    background: linear-gradient(transparent 55%, rgba(242, 194, 48, 0.55) 55%, rgba(242, 194, 48, 0.55) 92%, transparent 92%);
+    padding: 0 0.1em;
+  }
+  .dark .mark { background: linear-gradient(transparent 60%, rgba(242, 194, 48, 0.3) 60%, rgba(242, 194, 48, 0.3) 92%, transparent 92%); }
+
+  /* Caution tape */
+  .tape {
+    background: repeating-linear-gradient(-45deg, #0e3b2e 0 14px, #f2c230 14px 28px);
+  }
+  .tape-track { animation: tape 38s linear infinite; }
+  @keyframes tape { to { transform: translateX(-50%); } }
+
+  /* Hatched fill, like a section cut on a drawing */
+  .hatch {
+    background-image: repeating-linear-gradient(-45deg, rgba(14, 59, 46, 0.16) 0 1px, transparent 1px 7px);
+  }
+  .dark .hatch { background-image: repeating-linear-gradient(-45deg, rgba(124, 201, 162, 0.18) 0 1px, transparent 1px 7px); }
 
   /* ---------- Background ---------- */
   .paper-grid {

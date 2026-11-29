@@ -1,12 +1,13 @@
 import { ArrowUpRight, GitPullRequest, GitMerge } from 'lucide-react';
 import Tile, { SectionHeading } from './Tile';
+import { TechChip } from './Sheet';
 import { TIMELINE_DATA, OPEN_SOURCE_DATA, CODING_PROFILES, ACHIEVEMENTS_DATA } from '../../data/premiumSections';
 
 export function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-title" className="py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
-        <SectionHeading id="experience-title" title="Experience and education" />
+        <SectionHeading id="experience-title" title="Experience and education" note="Summer 2026 at Polluxa" />
         <ol className="space-y-4">
           {TIMELINE_DATA.map((item) => (
             <li key={item.id}>
@@ -22,14 +23,14 @@ export function Experience() {
                   <ul className="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300">
                     {item.bullets.map((b) => (
                       <li key={b} className="flex gap-2.5">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" aria-hidden="true" />
+                        <span className="mt-[0.45rem] h-2 w-2 shrink-0 rotate-45 border border-ink bg-marker dark:border-marker" aria-hidden="true" />
                         <span>{b}</span>
                       </li>
                     ))}
                   </ul>
                   <ul className="mt-4 flex flex-wrap gap-1.5">
                     {item.tags.map((t) => (
-                      <li key={t} className="chip chip-sm">{t}</li>
+                      <TechChip key={t} name={t} small />
                     ))}
                   </ul>
                 </div>

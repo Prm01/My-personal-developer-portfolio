@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Note, Ruler } from './v2/Sheet';
 import { useInView } from 'react-intersection-observer';
 import { Mail, Send, CheckCircle2, Copy, Check, Github, Linkedin } from 'lucide-react';
 import { PROFILE } from '../lib/profile';
@@ -85,14 +86,18 @@ export default function Contact() {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="mb-8 max-w-2xl"
+          className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-4"
         >
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
+          <div className="max-w-2xl">
+          <h2 className="display text-3xl sm:text-5xl font-black leading-none text-ink dark:text-white">
             Get in touch
           </h2>
-          <p className="mt-2 text-slate-600 dark:text-slate-400">
+          <Ruler className="mt-4" />
+          <p className="mt-4 text-slate-600 dark:text-slate-400">
             Open to full-time software and AI engineering roles starting 2027, and to open-source collaborations.
           </p>
+          </div>
+          <Note arrow="down-left" className="max-w-xs">Email is the fastest way to reach me</Note>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-8 items-start">
