@@ -88,7 +88,7 @@ async function askOpenRouter(message) {
     headers: {
       'Authorization': `Bearer ${process.env.OPENROUTER_API_KEY}`,
       'Content-Type': 'application/json',
-      'HTTP-Referer': process.env.SITE_URL || 'https://my-personal-developer-portfolio.onrender.com',
+      'HTTP-Referer': process.env.SITE_URL || 'https://my-personal-developer-portfolio.vercel.app',
       'X-Title': 'Pramod Yadav Portfolio'
     },
     body: JSON.stringify({

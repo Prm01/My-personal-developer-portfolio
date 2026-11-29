@@ -12,8 +12,8 @@ The site is static and the AI chat is one serverless function (`api/ai/chat.js`)
    - optional `SITE_URL` = your Vercel URL (sent to OpenRouter as the referrer)
    Do **not** set `VITE_API_URL`: the chat calls `/api/ai/chat` on the same domain.
 4. Deploy. Check `https://<your-app>.vercel.app/api/health` returns `{"status":"ok"}` and try the chat button.
-5. Once you have the final URL, replace `my-personal-developer-portfolio.onrender.com` in `client/index.html`,
-   `client/src/components/SEO.jsx`, `client/public/sitemap.xml` and `client/public/robots.txt`, so link previews and Google point to it.
+5. The live site is https://my-personal-developer-portfolio.vercel.app. If that address ever changes, update it in `client/index.html`,
+   `client/src/components/SEO.jsx`, `client/public/sitemap.xml`, `client/public/robots.txt` and `README.md`.
 
 The Express server in `server/` still works for local development (`npm run dev`) and for Render; both use the same `server/lib/chat.js`.
 

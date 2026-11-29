@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://my-personal-developer-portfolio.onrender.com/sitemap.xml
+Sitemap: https://my-personal-developer-portfolio.vercel.app/sitemap.xml
