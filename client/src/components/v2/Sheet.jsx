@@ -1,5 +1,6 @@
+import { useEffect, useState } from 'react';
 // Drawing-sheet furniture: margin notes, scale bar, caution tape, crop marks, spec block.
-import { siGo, siPython, siJavascript, siReact, siNodedotjs, siFastapi, siPostgresql, siRedis, siDocker, siLangchain, siCplusplus, siMongodb, siPrometheus, siGrafana, siGithubactions, siTailwindcss, siExpress, siTypescript, siStreamlit } from 'simple-icons';
+import { siGo, siPython, siJavascript, siReact, siNodedotjs, siFastapi, siPostgresql, siRedis, siDocker, siLangchain, siCplusplus, siMongodb, siPrometheus, siGrafana, siGithubactions, siTailwindcss, siExpress, siTypescript, siStreamlit, siHuggingface, siAnthropic, siScikitlearn, siGooglegemini } from 'simple-icons';
 
 /* Hand-drawn arrows. Each path is drawn in a 60x40 box. */
 const ARROWS = {
@@ -12,19 +13,40 @@ const ARROWS = {
 };
 
 export function Arrow({ dir = 'down-left', className = '' }) {
+  // Shaft first, then the head, so the arrow can draw itself in order
+  const [shaft, ...head] = ARROWS[dir].split(/(?=M)/);
   return (
     <svg viewBox="0 0 60 40" className={`h-10 w-14 shrink-0 ${className}`} fill="none" aria-hidden="true">
-      <path d={ARROWS[dir]} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path className="draw-path" pathLength="1" d={shaft} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path className="draw-path" pathLength="1" d={head.join('')} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-/** A note in the margin, in handwriting, with an arrow. */
+/** Adds .is-drawn the first time the element scrolls into view */
+function useDrawn() {
+  const [el, setEl] = useState(null);
+  const [drawn, setDrawn] = useState(false);
+  useEffect(() => {
+    if (!el || drawn) return undefined;
+    if (typeof IntersectionObserver === 'undefined') {
+      setDrawn(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setDrawn(true), { threshold: 0.6 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [el, drawn]);
+  return [setEl, drawn];
+}
+
+/** A note in the margin, in handwriting, with an arrow that draws itself in. */
 export function Note({ children, arrow, arrowFirst = false, className = '' }) {
+  const [ref, drawn] = useDrawn();
   return (
-    <p className={`flex items-center gap-1 font-hand text-lg leading-snug text-emerald-800 dark:text-marker ${className}`}>
+    <p ref={ref} className={`flex items-center gap-1 font-hand text-lg leading-snug text-emerald-800 dark:text-marker ${drawn ? 'is-drawn' : ''} ${className}`}>
       {arrow && arrowFirst && <Arrow dir={arrow} />}
-      <span className="-rotate-2">{children}</span>
+      <span className="note-text">{children}</span>
       {arrow && !arrowFirst && <Arrow dir={arrow} />}
     </p>
   );
@@ -98,6 +120,7 @@ const ICONS = {
   Go: siGo, Python: siPython, JavaScript: siJavascript, TypeScript: siTypescript, React: siReact, 'Node.js': siNodedotjs, FastAPI: siFastapi,
   PostgreSQL: siPostgresql, Redis: siRedis, Docker: siDocker, LangChain: siLangchain, 'C++': siCplusplus, MongoDB: siMongodb,
   Prometheus: siPrometheus, Grafana: siGrafana, 'GitHub Actions': siGithubactions, Tailwind: siTailwindcss, Express: siExpress, Streamlit: siStreamlit,
+  'Hugging Face': siHuggingface, Anthropic: siAnthropic, 'scikit-learn': siScikitlearn, Gemini: siGooglegemini,
 };
 
 /** Brand icon for a technology, drawn in the current text colour. Returns null if we don't have one. */
@@ -118,5 +141,31 @@ export function TechChip({ name, small = false }) {
       <TechIcon name={name} className={small ? 'h-3 w-3 text-ink/70 dark:text-emerald-300/80' : 'h-3.5 w-3.5 text-ink/80 dark:text-emerald-300'} />
       {name}
     </li>
+  );
+}
+
+/** Rubber stamp, as on an approved drawing */
+export function Stamp({ className = '' }) {
+  return (
+    <svg viewBox="0 0 160 160" className={`stamp h-40 w-40 text-emerald-700 dark:text-marker ${className}`} role="img" aria-label="Open to work, full-time, from 2027">
+      <defs>
+        <path id="stamp-ring" d="M80 80 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0" />
+        <filter id="stamp-rough">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n" />
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.2" result="m" />
+          <feComposite in="SourceGraphic" in2="m" operator="in" />
+        </filter>
+      </defs>
+      <g filter="url(#stamp-rough)" fill="none" stroke="currentColor">
+        <circle cx="80" cy="80" r="74" strokeWidth="4" />
+        <circle cx="80" cy="80" r="46" strokeWidth="2" />
+        <text fill="currentColor" stroke="none" fontFamily="Archivo Variable, Archivo, sans-serif" fontWeight="800" fontSize="15">
+          <textPath href="#stamp-ring" textLength="352" lengthAdjust="spacing">Open to work &#8226; Full-time from &#8226;</textPath>
+        </text>
+        <text x="80" y="90" textAnchor="middle" fill="currentColor" stroke="none" fontFamily="Archivo Variable, Archivo, sans-serif" fontWeight="900" fontSize="30" style={{ fontVariationSettings: "'wdth' 125" }}>
+          2027
+        </text>
+      </g>
+    </svg>
   );
 }

@@ -3,6 +3,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/Navbar';
 import HeroBento from './components/v2/HeroBento';
 import Work from './components/v2/Work';
+import StackDiagram from './components/v2/StackDiagram';
 import { Experience, OpenSource, Achievements } from './components/v2/Journey';
 const Contact = lazy(() => import('./components/Contact'));
 import Footer from './components/Footer';
@@ -78,6 +79,7 @@ function App() {
 
         <main id="main-content" className="flex-1">
           <HeroBento />
+          <StackDiagram />
           <Work />
           <Experience />
           <OpenSource />

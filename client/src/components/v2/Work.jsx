@@ -34,7 +34,7 @@ function CaseStudy({ project, index }) {
   const flip = index % 2 === 1;
 
   return (
-    <article className="grid gap-8 lg:grid-cols-2 lg:gap-14 items-stretch py-14 first:pt-0 border-b border-dashed border-ink/25 dark:border-emerald-400/20 last:border-0">
+    <article id={`project-${project.id}`} className="scroll-mt-24 grid gap-8 lg:grid-cols-2 lg:gap-14 items-stretch py-14 first:pt-0 border-b border-dashed border-ink/25 dark:border-emerald-400/20 last:border-0">
       <div className={`flex flex-col ${flip ? 'lg:order-2' : ''}`}>
         <ul className="flex flex-wrap gap-1.5" aria-label="Project type">
           {project.categories.map((c) => (

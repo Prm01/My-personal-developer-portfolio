@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Github, Linkedin, Mail, ArrowUpRight, Copy, Check, GraduationCap, Briefcase } from 'lucide-react';
 import Tile from './Tile';
 import CachePlayground from './CachePlayground';
-import { CautionTape, CropMarks, Note, TechChip, TitleBlock } from './Sheet';
+import { CautionTape, CropMarks, Note, Stamp, TechChip, TitleBlock } from './Sheet';
 import { PROFILE } from '../../lib/profile';
 
 const STACK = ['Go', 'Python', 'JavaScript', 'React', 'Node.js', 'FastAPI', 'PostgreSQL', 'Redis', 'Docker', 'AWS', 'LangChain', 'C++'];
@@ -65,6 +65,8 @@ export default function HeroBento() {
             </div>
           </div>
 
+          <div className="relative">
+          <Stamp className="pointer-events-none absolute -top-44 right-6 hidden lg:block" />
           <TitleBlock
             className="lg:mb-2"
             rows={[
@@ -84,6 +86,7 @@ export default function HeroBento() {
               ['Based in', 'Uttar Pradesh, India'],
             ]}
           />
+          </div>
         </div>
 
         <div className="sm:col-span-2 lg:col-span-4">
@@ -135,10 +138,16 @@ export default function HeroBento() {
           </div>
         </Tile>
 
-        {/* Stack */}
-        <Tile className="sm:col-span-2 p-6">
-          <p className="text-sm text-slate-500 dark:text-slate-400">What I work with</p>
-          <ul className="mt-4 flex flex-wrap gap-2">
+        {/* Stack: a teaser for the diagram further down */}
+        <Tile as="a" href="#stack" className="group sm:col-span-2 p-6 flex flex-col justify-between gap-4">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-sm text-slate-500 dark:text-slate-400">What I work with</p>
+              <p className="mt-1 font-semibold text-ink dark:text-white">From the screen to the server to the model, and how it ships</p>
+            </div>
+            <ArrowUpRight size={18} className="shrink-0 rotate-90 text-slate-400 transition-transform group-hover:translate-y-0.5 group-hover:text-ink dark:group-hover:text-white" aria-hidden="true" />
+          </div>
+          <ul className="flex flex-wrap gap-2">
             {STACK.map((s) => (
               <TechChip key={s} name={s} />
             ))}

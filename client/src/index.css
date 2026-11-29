@@ -181,6 +181,30 @@
   .tape-track { animation: tape 38s linear infinite; }
   @keyframes tape { to { transform: translateX(-50%); } }
 
+  /* The stamp lands once on load */
+  .stamp { transform: rotate(-14deg); animation: stamp 0.45s 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+  @keyframes stamp { from { opacity: 0; transform: rotate(-4deg) scale(1.6); } to { opacity: 0.9; transform: rotate(-14deg) scale(1); } }
+
+  /* Packet moving along a connector in the stack diagram */
+  .packet { animation: packet-y 2.4s ease-in-out infinite; left: calc(50% - 3px); top: 0; }
+  @keyframes packet-y { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 6px); opacity: 0; } }
+  @media (min-width: 1024px) {
+    .packet { animation-name: packet-x; top: calc(50% - 3px); left: 0; }
+    @keyframes packet-x { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 6px); opacity: 0; } }
+  }
+
+  /* Hand-drawn arrows draw themselves once they scroll into view */
+  .draw-path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .is-drawn .draw-path { animation: draw 0.7s 0.15s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+  .is-drawn .draw-path + .draw-path { animation-delay: 0.75s; animation-duration: 0.25s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .note-text { opacity: 0; transform: translateY(4px) rotate(-2deg); transition: opacity 0.5s, transform 0.5s; }
+  .is-drawn .note-text { opacity: 1; transform: rotate(-2deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .draw-path { stroke-dashoffset: 0; }
+    .note-text { opacity: 1; transform: rotate(-2deg); }
+  }
+
   /* Hatched fill, like a section cut on a drawing */
   .hatch {
     background-image: repeating-linear-gradient(-45deg, rgba(14, 59, 46, 0.16) 0 1px, transparent 1px 7px);
