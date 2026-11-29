@@ -181,10 +181,6 @@
   .tape-track { animation: tape 38s linear infinite; }
   @keyframes tape { to { transform: translateX(-50%); } }
 
-  /* The stamp lands once on load */
-  .stamp { transform: rotate(-14deg); animation: stamp 0.45s 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
-  @keyframes stamp { from { opacity: 0; transform: rotate(-4deg) scale(1.6); } to { opacity: 0.9; transform: rotate(-14deg) scale(1); } }
-
   /* Packet moving along a connector in the stack diagram */
   .packet { animation: packet-y 2.4s ease-in-out infinite; left: calc(50% - 3px); top: 0; }
   @keyframes packet-y { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 6px); opacity: 0; } }

@@ -144,28 +144,3 @@ export function TechChip({ name, small = false }) {
   );
 }
 
-/** Rubber stamp, as on an approved drawing */
-export function Stamp({ className = '' }) {
-  return (
-    <svg viewBox="0 0 160 160" className={`stamp h-40 w-40 text-emerald-700 dark:text-marker ${className}`} role="img" aria-label="Open to work, full-time, from 2027">
-      <defs>
-        <path id="stamp-ring" d="M80 80 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0" />
-        <filter id="stamp-rough">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n" />
-          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.2" result="m" />
-          <feComposite in="SourceGraphic" in2="m" operator="in" />
-        </filter>
-      </defs>
-      <g filter="url(#stamp-rough)" fill="none" stroke="currentColor">
-        <circle cx="80" cy="80" r="74" strokeWidth="4" />
-        <circle cx="80" cy="80" r="46" strokeWidth="2" />
-        <text fill="currentColor" stroke="none" fontFamily="Archivo Variable, Archivo, sans-serif" fontWeight="800" fontSize="15">
-          <textPath href="#stamp-ring" textLength="352" lengthAdjust="spacing">Open to work &#8226; Full-time from &#8226;</textPath>
-        </text>
-        <text x="80" y="90" textAnchor="middle" fill="currentColor" stroke="none" fontFamily="Archivo Variable, Archivo, sans-serif" fontWeight="900" fontSize="30" style={{ fontVariationSettings: "'wdth' 125" }}>
-          2027
-        </text>
-      </g>
-    </svg>
-  );
-}

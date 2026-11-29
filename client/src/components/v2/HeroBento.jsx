@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Github, Linkedin, Mail, ArrowUpRight, Copy, Check, GraduationCap, Briefcase } from 'lucide-react';
 import Tile from './Tile';
 import CachePlayground from './CachePlayground';
-import { CautionTape, CropMarks, Note, Stamp, TechChip, TitleBlock } from './Sheet';
+import { CautionTape, CropMarks, Note, TechChip, TitleBlock } from './Sheet';
 import { PROFILE } from '../../lib/profile';
 
 const STACK = ['Go', 'Python', 'JavaScript', 'React', 'Node.js', 'FastAPI', 'PostgreSQL', 'Redis', 'Docker', 'AWS', 'LangChain', 'C++'];
@@ -65,8 +65,6 @@ export default function HeroBento() {
             </div>
           </div>
 
-          <div className="relative">
-          <Stamp className="pointer-events-none absolute -top-44 right-6 hidden lg:block" />
           <TitleBlock
             className="lg:mb-2"
             rows={[
@@ -86,7 +84,6 @@ export default function HeroBento() {
               ['Based in', 'Uttar Pradesh, India'],
             ]}
           />
-          </div>
         </div>
 
         <div className="sm:col-span-2 lg:col-span-4">
