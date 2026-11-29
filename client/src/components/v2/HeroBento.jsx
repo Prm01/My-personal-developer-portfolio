@@ -47,12 +47,10 @@ export default function HeroBento() {
               )}
               <p className="text-sm text-slate-600 dark:text-slate-400">Software engineer: full stack, backend and AI</p>
             </div>
-            <h1 className="hero-name extrude origin-left display mt-5 text-[clamp(3.2rem,10vw,7.5rem)] font-black leading-[0.86] text-ink dark:text-white">
-              Pramod
-              <br />
-              Yadav<span className="text-marker">.</span>
+            <h1 className="hero-name extrude-sm origin-left display mt-5 text-[clamp(2.2rem,5vw,3.6rem)] font-black leading-none text-ink dark:text-white">
+              Pramod Yadav<span className="text-marker">.</span>
             </h1>
-            <p className="mt-6 text-lg sm:text-xl leading-relaxed text-slate-700 dark:text-slate-300 max-w-2xl">
+            <p className="mt-5 text-xl sm:text-2xl leading-snug text-slate-700 dark:text-slate-300 max-w-2xl">
               I build complete products, <span className="mark">from the screen to the API to the model</span>. Below is{' '}
               <span className="font-semibold text-ink dark:text-white">Recura</span>, my open-source LLM gateway, running live.
             </p>

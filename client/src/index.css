@@ -231,6 +231,9 @@
       1px 1px 0 #f2c230, 2px 2px 0 #f2c230, 3px 3px 0 #e0b021, 4px 4px 0 #cfa01a,
       5px 5px 0 #0e3b2e, 6px 6px 0 #0e3b2e, 7px 7px 14px rgba(14, 59, 46, 0.25);
   }
+  /* A thinner edge for smaller headings */
+  .extrude-sm { text-shadow: 1px 1px 0 #f2c230, 2px 2px 0 #f2c230, 3px 3px 0 #0e3b2e; }
+  .dark .extrude-sm { text-shadow: 1px 1px 0 #f2c230, 2px 2px 0 #f2c230, 3px 3px 0 #061a14; }
   .dark .extrude {
     text-shadow:
       1px 1px 0 #f2c230, 2px 2px 0 #f2c230, 3px 3px 0 #e0b021, 4px 4px 0 #cfa01a,
