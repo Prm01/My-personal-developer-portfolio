@@ -1,5 +1,27 @@
 # Deployment Guide
 
+## Recommended: Vercel (no cold starts)
+
+The site is static and the AI chat is one serverless function (`api/ai/chat.js`), so nothing sleeps.
+
+1. Go to [vercel.com/new](https://vercel.com/new) and import the GitHub repo `Prm01/my-personal-developer-portfolio`.
+2. Leave **Root Directory** as the repo root. `vercel.json` already sets the install, build and output folder.
+3. Under **Environment Variables** add one of:
+   - `OPENROUTER_API_KEY` (preferred), or
+   - `GEMINI_API_KEY`
+   - optional `SITE_URL` = your Vercel URL (sent to OpenRouter as the referrer)
+   Do **not** set `VITE_API_URL`: the chat calls `/api/ai/chat` on the same domain.
+4. Deploy. Check `https://<your-app>.vercel.app/api/health` returns `{"status":"ok"}` and try the chat button.
+5. Once you have the final URL, replace `my-personal-developer-portfolio.onrender.com` in `client/index.html`,
+   `client/src/components/SEO.jsx`, `client/public/sitemap.xml` and `client/public/robots.txt`, so link previews and Google point to it.
+
+The Express server in `server/` still works for local development (`npm run dev`) and for Render; both use the same `server/lib/chat.js`.
+
+---
+
+## Older setup: Render or Railway
+
+
 Deploy the portfolio to **Vercel** (frontend) + **Render** or **Railway** (backend).
 
 ---

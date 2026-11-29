@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Pramod Yadav - MERN Portfolio with AI",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "concurrently \"npm run server\" \"npm run client\"",
     "fresh": "npx kill-port 5000 && npm run dev",
