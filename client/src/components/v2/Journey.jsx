@@ -18,7 +18,7 @@ export function Experience() {
                 <p className="display text-lg font-extrabold leading-tight text-ink dark:text-white">{item.period.replace(' – ', ' to ')}</p>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{item.location}</p>
               </div>
-              <Tile className="p-6 sm:p-7">
+              <Tile className="flip-in p-6 sm:p-7">
                 <p className="text-sm text-slate-500 dark:text-slate-400">{item.role}</p>
                 <h3 className="display mt-1 text-xl sm:text-2xl font-extrabold leading-tight text-ink dark:text-white">{item.org}</h3>
                 <ul className="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300">
@@ -75,7 +75,7 @@ export function OpenSource() {
         <ol className="relative space-y-3">
           <span className="absolute bottom-6 left-[19px] top-6 w-px bg-emerald-400/25" aria-hidden="true" />
           {rows.map((r) => (
-            <li key={r.number} className="relative">
+            <li key={r.number} className="flip-in relative">
               <a href={r.url} target="_blank" rel="noopener noreferrer" className="group grid grid-cols-[40px_1fr] items-start gap-x-4 sm:grid-cols-[40px_220px_1fr_auto]">
                 <span className={`relative z-10 grid h-10 w-10 place-items-center rounded-full border-2 ${r.status === 'Merged' ? 'border-marker bg-[#0b1713] text-marker' : 'border-emerald-400/50 bg-[#0b1713] text-emerald-300'}`}>
                   {r.status === 'Merged' ? <GitMerge size={17} aria-hidden="true" /> : <GitPullRequest size={17} aria-hidden="true" />}
@@ -121,7 +121,7 @@ export function Achievements() {
         <SectionHeading id="achievements-title" title="Problem solving and recognition" note="500+ problems and counting" />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Tile className="hatch flex flex-col justify-between p-6">
+          <Tile className="flip-in hatch flex flex-col justify-between p-6">
             <p className="text-sm text-slate-600 dark:text-slate-400">Problems solved</p>
             <p className="display mt-6 text-6xl font-black leading-none text-ink dark:text-white">500<span className="text-marker">+</span></p>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Data structures, graphs, trees and dynamic programming</p>
@@ -129,7 +129,7 @@ export function Achievements() {
           {ACHIEVEMENTS_DATA.map((a, i) => {
             const Icon = AWARD_ICONS[i % AWARD_ICONS.length];
             return (
-              <Tile key={a.id} className="p-6">
+              <Tile key={a.id} className="flip-in p-6">
                 <span className="grid h-10 w-10 place-items-center rounded-md border-2 border-ink bg-marker text-ink dark:border-marker">
                   <Icon size={18} aria-hidden="true" />
                 </span>

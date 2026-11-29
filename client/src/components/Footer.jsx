@@ -18,7 +18,7 @@ export default function Footer() {
       {/* Closing call to action */}
       <div className="mx-auto max-w-6xl py-20 sm:py-28">
         <Note arrow="down-right" className="mb-2">Hiring for 2027? Start here</Note>
-        <p className="wipe-in display text-[clamp(2.75rem,9vw,7rem)] font-black leading-[0.9] text-ink dark:text-white">
+        <p className="wipe-in extrude display text-[clamp(2.75rem,9vw,7rem)] font-black leading-[0.9] text-ink dark:text-white">
           Let&rsquo;s build
           <br />
           something<span className="text-marker">.</span>

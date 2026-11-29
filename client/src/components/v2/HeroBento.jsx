@@ -3,6 +3,7 @@ import { Github, Linkedin, Mail, ArrowUpRight, Copy, Check, GraduationCap, Brief
 import Tile from './Tile';
 import CachePlayground from './CachePlayground';
 import { CautionTape, CropMarks, Note, TechChip, TitleBlock } from './Sheet';
+import Cube3D from './Cube3D';
 import { PROFILE } from '../../lib/profile';
 
 const STACK = ['Go', 'Python', 'JavaScript', 'React', 'Node.js', 'FastAPI', 'PostgreSQL', 'Redis', 'Docker', 'AWS', 'LangChain', 'C++'];
@@ -46,7 +47,7 @@ export default function HeroBento() {
               )}
               <p className="text-sm text-slate-600 dark:text-slate-400">Software engineer: full stack, backend and AI</p>
             </div>
-            <h1 className="hero-name origin-left display mt-5 text-[clamp(3.2rem,10vw,7.5rem)] font-black leading-[0.86] text-ink dark:text-white">
+            <h1 className="hero-name extrude origin-left display mt-5 text-[clamp(3.2rem,10vw,7.5rem)] font-black leading-[0.86] text-ink dark:text-white">
               Pramod
               <br />
               Yadav<span className="text-marker">.</span>
@@ -65,8 +66,10 @@ export default function HeroBento() {
             </div>
           </div>
 
+          <div className="flex flex-col items-center gap-14 lg:items-stretch">
+          <Cube3D size={150} className="mt-4 hidden self-center lg:block" />
           <TitleBlock
-            className="lg:mb-2"
+            className="w-full lg:mb-2"
             rows={[
               ['Name', 'Pramod Yadav'],
               ['Builds', 'Web apps, APIs, AI features'],
@@ -84,6 +87,7 @@ export default function HeroBento() {
               ['Based in', 'Uttar Pradesh, India'],
             ]}
           />
+          </div>
         </div>
 
         <div className="sm:col-span-2 lg:col-span-4">

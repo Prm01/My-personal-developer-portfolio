@@ -156,7 +156,7 @@ export default function Work() {
         <h3 className="display mt-16 text-2xl font-extrabold text-ink dark:text-white">More things I have built</h3>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {MORE_PROJECTS.map((p) => (
-            <Tile key={p.name} as="a" href={p.url} target="_blank" rel="noopener noreferrer" className="p-6 flex flex-col group">
+            <Tile key={p.name} as="a" href={p.url} target="_blank" rel="noopener noreferrer" className="flip-in p-6 flex flex-col group">
               <div className="flex items-start justify-between gap-3">
                 <p className="font-semibold text-slate-900 dark:text-white">{p.name}</p>
                 <ArrowUpRight size={16} className="shrink-0 text-slate-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-400" aria-hidden="true" />

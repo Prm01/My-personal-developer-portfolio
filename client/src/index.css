@@ -196,10 +196,45 @@
       .rise-in { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
       @keyframes rise-in { from { transform: perspective(1400px) rotateX(18deg) translateY(40px) scale(0.94); } to { transform: perspective(1400px) rotateX(0deg); } }
 
+      /* Cards swing up from a tilted angle, like sheets laid on a table */
+      .flip-in { animation: flip-in linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; transform-origin: 50% 100%; }
+      @keyframes flip-in { from { transform: perspective(1000px) rotateX(24deg) translateY(30px); opacity: 0.2; } to { transform: perspective(1000px) rotateX(0deg); opacity: 1; } }
+
       /* Section titles wipe in from the left as they enter */
       .wipe-in { animation: wipe-in linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
       @keyframes wipe-in { from { clip-path: inset(-10% 100% -25% -2%); } to { clip-path: inset(-10% -2% -25% -2%); } }
     }
+  }
+
+  /* ---------- Hero cube (CSS 3D) ---------- */
+  .cube-wrap { position: relative; perspective: 900px; --lean-x: 0deg; --lean-y: 0deg; }
+  .cube-lean { transform-style: preserve-3d; transform: rotateX(var(--lean-x)) rotateY(var(--lean-y)); transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .cube-spin { position: relative; transform-style: preserve-3d; animation: cube-spin 26s linear infinite; transform: rotateX(-24deg) rotateY(38deg); }
+  @keyframes cube-spin { from { transform: rotateX(-24deg) rotateY(38deg); } to { transform: rotateX(-24deg) rotateY(398deg); } }
+  .cube-face {
+    position: absolute; inset: 0;
+    border: 2px solid rgba(14, 59, 46, 0.85);
+    background-color: rgba(241, 243, 238, 0.35);
+    background-image:
+      linear-gradient(to right, rgba(14, 59, 46, 0.18) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(14, 59, 46, 0.18) 1px, transparent 1px);
+    background-size: 15px 15px;
+  }
+  .dark .cube-face { border-color: rgba(124, 201, 162, 0.8); background-color: rgba(11, 23, 19, 0.35); background-image: linear-gradient(to right, rgba(124, 201, 162, 0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(124, 201, 162, 0.2) 1px, transparent 1px); }
+  .cube-core { position: absolute; background: #f2c230; border: 2px solid #0e3b2e; box-shadow: 0 0 24px rgba(242, 194, 48, 0.7); }
+  .cube-shadow { position: absolute; bottom: -38px; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, rgba(14, 59, 46, 0.28), transparent); }
+  @media (prefers-reduced-motion: reduce) { .cube-spin { animation: none; } }
+
+  /* Extruded 3D lettering: stacked shadows read as the side of a block */
+  .extrude {
+    text-shadow:
+      1px 1px 0 #f2c230, 2px 2px 0 #f2c230, 3px 3px 0 #e0b021, 4px 4px 0 #cfa01a,
+      5px 5px 0 #0e3b2e, 6px 6px 0 #0e3b2e, 7px 7px 14px rgba(14, 59, 46, 0.25);
+  }
+  .dark .extrude {
+    text-shadow:
+      1px 1px 0 #f2c230, 2px 2px 0 #f2c230, 3px 3px 0 #e0b021, 4px 4px 0 #cfa01a,
+      5px 5px 0 #061a14, 6px 6px 0 #061a14, 7px 7px 14px rgba(0, 0, 0, 0.5);
   }
 
   /* 3D grid floor under the numbers band */
@@ -289,7 +324,7 @@
 
   /* One orchestrated entrance for the hero grid */
   .reveal > * {
-    animation: reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
   .reveal > *:nth-child(2) { animation-delay: 0.06s; }
   .reveal > *:nth-child(3) { animation-delay: 0.12s; }

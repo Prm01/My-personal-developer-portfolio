@@ -14,12 +14,23 @@ export default function Tile({ as: Tag = 'div', tone = 'light', className = '', 
     const r = el.getBoundingClientRect();
     el.style.setProperty('--x', `${e.clientX - r.left}px`);
     el.style.setProperty('--y', `${e.clientY - r.top}px`);
+    if (!el.classList.contains('flip-in') && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      // small boxes tilt more, wide ones less, so the edge never travels far
+      const k = Math.min(4, 900 / r.width);
+      el.style.transform = `perspective(900px) rotateX(${-py * k}deg) rotateY(${px * k}deg)`;
+    }
+  };
+  const onLeave = () => {
+    if (ref.current) ref.current.style.transform = '';
   };
 
   return (
     <Tag
       ref={ref}
       onMouseMove={onMove}
+      onMouseLeave={onLeave}
       className={`tile ${tone === 'dark' ? 'tile-dark' : ''} ${className}`}
       {...rest}
     >
