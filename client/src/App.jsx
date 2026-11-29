@@ -14,9 +14,9 @@ const NotFound = lazy(() => import('./components/NotFound'));
 function App() {
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('portfolio_theme');
-      if (saved) return saved === 'dark';
-      return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+      const saved = localStorage.getItem('pf_theme_v2');
+      // Light by default; dark only if the visitor picked it with the toggle
+      return saved === 'dark';
     }
     return false;
   });
@@ -31,7 +31,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);
-    localStorage.setItem('portfolio_theme', darkMode ? 'dark' : 'light');
+    localStorage.setItem('pf_theme_v2', darkMode ? 'dark' : 'light');
     localStorage.setItem('theme', darkMode ? 'dark' : 'light');
   }, [darkMode]);
 

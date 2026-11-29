@@ -6,7 +6,7 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
-    color-scheme: light dark;
+    color-scheme: light;
   }
   body {
     @apply antialiased font-sans text-[#14201b] dark:text-slate-100 bg-paper dark:bg-paper-dark transition-colors duration-300 selection:bg-marker selection:text-ink overflow-x-hidden;
@@ -19,6 +19,7 @@
     background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
     background-position: -1px -1px;
   }
+  .dark { color-scheme: dark; }
   .dark body {
     background-image:
       linear-gradient(to right, rgba(124, 201, 162, 0.1) 1px, transparent 1px),
