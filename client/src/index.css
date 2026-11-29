@@ -182,6 +182,25 @@
   .tape-track { animation: tape 38s linear infinite; }
   @keyframes tape { to { transform: translateX(-50%); } }
 
+  /* Dark blueprint band (open source) */
+  .blueprint {
+    background-color: #0b1713;
+    background-image:
+      linear-gradient(to right, rgba(124, 201, 162, 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(124, 201, 162, 0.12) 1px, transparent 1px),
+      linear-gradient(to right, rgba(124, 201, 162, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(124, 201, 162, 0.05) 1px, transparent 1px);
+    background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+    border-top: 2px solid #0e3b2e;
+    border-bottom: 2px solid #0e3b2e;
+  }
+
+  /* Tick marks for the reading-progress ruler */
+  .ruler-ticks {
+    background-image: repeating-linear-gradient(to right, rgba(14, 59, 46, 0.35) 0 1px, transparent 1px 10px);
+  }
+  .dark .ruler-ticks { background-image: repeating-linear-gradient(to right, rgba(124, 201, 162, 0.35) 0 1px, transparent 1px 10px); }
+
   /* Packet moving along a connector in the stack diagram */
   .packet { animation: packet-y 2.4s ease-in-out infinite; left: calc(50% - 3px); top: 0; }
   @keyframes packet-y { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 6px); opacity: 0; } }

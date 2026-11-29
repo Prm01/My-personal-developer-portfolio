@@ -24,10 +24,13 @@ export default function Navbar({ darkMode, setDarkMode }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeLink, setActiveLink] = useState('');
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 30);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
       setActiveLink(getActiveSection());
     };
     onScroll();
@@ -43,6 +46,11 @@ export default function Navbar({ darkMode, setDarkMode }) {
           : 'bg-transparent border-b border-transparent'
       }`}
     >
+      {/* Reading progress: a ruler that fills as you scroll */}
+      <div className={`absolute inset-x-0 -bottom-[2px] h-[5px] transition-opacity ${scrolled ? 'opacity-100' : 'opacity-0'}`} aria-hidden="true">
+        <div className="ruler-ticks absolute inset-0" />
+        <div className="absolute inset-y-0 left-0 bg-marker" style={{ width: `${progress * 100}%` }} />
+      </div>
       <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-0" aria-label="Main Navigation">
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo */}

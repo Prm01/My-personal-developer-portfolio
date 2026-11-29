@@ -1,4 +1,5 @@
-import { Github, ArrowUpRight, ArrowUp } from 'lucide-react';
+import { useState } from 'react';
+import { Github, ArrowUpRight, ArrowUp, ChevronDown } from 'lucide-react';
 import Tile, { SectionHeading } from './Tile';
 import { CropMarks, Note, TechChip } from './Sheet';
 import { PROJECTS, MORE_PROJECTS } from '../../data/premiumSections';
@@ -7,6 +8,51 @@ import BhoomiDemo from './demos/BhoomiDemo';
 import QuicMedShowcase from './demos/QuicMedShowcase';
 
 const DEMOS = { rahat: RahatDemo, bhoomi: BhoomiDemo, doctor: QuicMedShowcase };
+
+// Key numbers per project, shown like dimensions on a drawing
+const METRICS = {
+  recura: [['70.5%', 'answered from cache'], ['0', 'wrong answers in 2,000'], ['268→134', 'model calls in a spike']],
+  rahat: [['290', 'Delhi wards covered'], ['15 min', 'refresh interval'], ['35', 'end-to-end tests']],
+  bhoomi: [['92%', 'field accuracy'], ['<1 min', 'per record, was ~15']],
+  doctor: [['50→1', 'simultaneous bookings, one winner'], ['3', 'apps: patient, doctor, admin']],
+};
+
+function Metrics({ items }) {
+  return (
+    <dl className={`mt-5 grid overflow-hidden rounded-md border border-ink/25 bg-white/80 dark:border-emerald-400/20 dark:bg-white/[0.03] ${items.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
+      {items.map(([value, label], i) => (
+        <div key={label} className={`px-3 py-3 sm:px-4 ${i ? 'border-l border-ink/20 dark:border-emerald-400/15' : ''}`}>
+          <dt className="sr-only">{label}</dt>
+          <dd className="display text-xl font-black leading-none text-ink sm:text-2xl dark:text-white">{value}</dd>
+          <dd className="mt-1.5 text-xs leading-snug text-slate-500 dark:text-slate-400">{label}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Details({ items }) {
+  const [open, setOpen] = useState(false);
+  const shown = open ? items : items.slice(0, 3);
+  return (
+    <>
+      <ul className="mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+        {shown.map((o) => (
+          <li key={o} className="flex gap-2.5">
+            <span className="mt-[0.45rem] h-2 w-2 shrink-0 rotate-45 border border-ink bg-marker dark:border-marker" aria-hidden="true" />
+            <span>{o}</span>
+          </li>
+        ))}
+      </ul>
+      {items.length > 3 && (
+        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="mt-3 inline-flex w-fit items-center gap-1 text-sm font-semibold text-ink underline decoration-marker decoration-2 underline-offset-4 dark:text-emerald-300">
+          {open ? 'Show less' : `Show all ${items.length} details`}
+          <ChevronDown size={15} className={`transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+        </button>
+      )}
+    </>
+  );
+}
 
 // One handwritten margin note per project: the result worth remembering
 const NOTES = {
@@ -44,14 +90,8 @@ function CaseStudy({ project, index }) {
         <h3 className="display mt-3 text-2xl sm:text-[2rem] font-extrabold leading-tight text-ink dark:text-white">{project.title}</h3>
         <p className="mt-3 text-slate-600 dark:text-slate-400">{project.problem}</p>
 
-        <ul className="mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
-          {project.outcomes.map((o) => (
-            <li key={o} className="flex gap-2.5">
-              <span className="mt-[0.45rem] h-2 w-2 shrink-0 rotate-45 border border-ink bg-marker dark:border-marker" aria-hidden="true" />
-              <span>{o}</span>
-            </li>
-          ))}
-        </ul>
+        {METRICS[project.id] && <Metrics items={METRICS[project.id]} />}
+        <Details items={project.outcomes} />
 
         <ul className="mt-5 flex flex-wrap gap-1.5">
           {project.techStack.slice(0, 8).map((t) => (
