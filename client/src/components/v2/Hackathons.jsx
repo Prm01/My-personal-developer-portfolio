@@ -109,8 +109,13 @@ function Featured({ h }) {
             <Rounds rounds={h.rounds} reached={h.reached} dark />
           </div>
         </div>
-        <div className="min-w-0">
-          <DemoVideo id={h.video} poster={h.poster} title={`${h.project} demo, ${h.event}`} />
+        <div className="deck-3d min-w-0">
+          {h.slides?.map((src, i) => (
+            <img key={src} src={src} alt="" loading="lazy" decoding="async" className={`deck-slide deck-slide-${i}`} aria-hidden="true" />
+          ))}
+          <div className="deck-front">
+            <DemoVideo id={h.video} poster={h.poster} title={`${h.project} demo, ${h.event}`} />
+          </div>
           <Note arrow="up" arrowFirst className="mt-2 !text-marker">a real case from the finale demo</Note>
         </div>
       </div>

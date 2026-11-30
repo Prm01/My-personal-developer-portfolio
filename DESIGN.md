@@ -58,3 +58,9 @@ Deliberately not used: scroll-hijacking "smooth scroll" libraries. They make scr
 ## Honesty rules for content
 
 Every number on the page is either computed from the page's own data (projects, tools, merged PRs) or quoted from a project's benchmark or README. No skill bars or self-ratings: each tool links to where it was actually used.
+
+## 3D viewport and finale deck (Nov 2026)
+- The hero's right side is a CAD-style viewport with a live three.js model of the stack: five slabs (Interface, Services, Data, AI, Ops) with request packets falling through them. Hover a slab, or a layer name under it, and it slides out like a drawer; drag to turn; scrolling pulls the layers apart.
+- three.js loads in its own chunk after the first paint. It only renders while on screen. With reduced motion it draws still frames. With no GPU (software WebGL) it keeps the still picture `public/stack-poster.webp`, which is also shown while the model loads.
+- The Munim card fans three finale slides in 3D behind the demo video; hovering spreads them out.
+- Section titles use the same marker-and-ink extruded lettering as the hero name. Tiles get a soft shadow under the crisp offset edge for depth.

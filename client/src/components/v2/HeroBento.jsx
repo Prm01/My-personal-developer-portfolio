@@ -3,7 +3,7 @@ import { Github, Linkedin, Mail, ArrowUpRight, Copy, Check, GraduationCap, Brief
 import Tile from './Tile';
 import CachePlayground from './CachePlayground';
 import { CautionTape, CropMarks, Note, TechChip, TitleBlock } from './Sheet';
-import Cube3D from './Cube3D';
+import HeroViewport from './HeroViewport';
 import { PROFILE } from '../../lib/profile';
 
 const STACK = ['Go', 'Python', 'JavaScript', 'React', 'Node.js', 'FastAPI', 'PostgreSQL', 'Redis', 'Docker', 'AWS', 'LangChain', 'C++'];
@@ -30,8 +30,8 @@ export default function HeroBento() {
     <section id="hero" className="pt-28 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[minmax(150px,auto)] reveal">
         {/* Intro: the name as a drawing title, with the title block beside it */}
-        <div className="sm:col-span-2 lg:col-span-4 grid gap-8 lg:grid-cols-[1fr_340px] lg:items-end">
-          <div>
+        <div className="sm:col-span-2 lg:col-span-4 grid gap-10 lg:grid-cols-[1fr_1.08fr] lg:items-center">
+          <div className="min-w-0">
             <div className="flex items-center gap-3">
               {avatarFailed ? (
                 <span className="w-11 h-11 rounded-md bg-ink text-white flex items-center justify-center text-sm font-semibold" aria-hidden="true">PY</span>
@@ -47,7 +47,7 @@ export default function HeroBento() {
               )}
               <p className="text-sm text-slate-600 dark:text-slate-400">Software engineer: full stack, backend and AI</p>
             </div>
-            <h1 className="hero-name extrude-sm origin-left display mt-5 text-[clamp(2.2rem,5vw,3.6rem)] font-black leading-none text-ink dark:text-white">
+            <h1 className="hero-name extrude origin-left display mt-5 text-[clamp(2.2rem,5vw,3.6rem)] font-black leading-none text-ink dark:text-white">
               Pramod Yadav<span className="text-marker">.</span>
             </h1>
             <p className="mt-5 text-xl sm:text-2xl leading-snug text-slate-700 dark:text-slate-300 max-w-2xl">
@@ -62,12 +62,8 @@ export default function HeroBento() {
               <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="icon-btn"><Github size={18} /></a>
               <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="icon-btn"><Linkedin size={18} /></a>
             </div>
-          </div>
-
-          <div className="flex flex-col items-center gap-14 lg:items-stretch">
-          <Cube3D size={150} className="mt-4 hidden self-center lg:block" />
-          <TitleBlock
-            className="w-full lg:mb-2"
+            <TitleBlock
+            className="mt-9 w-full max-w-xl"
             rows={[
               ['Name', 'Pramod Yadav'],
               ['Builds', 'Web apps, APIs, AI features'],
@@ -86,6 +82,7 @@ export default function HeroBento() {
             ]}
           />
           </div>
+          <HeroViewport className="rise-in min-w-0" />
         </div>
 
         <div className="sm:col-span-2 lg:col-span-4">

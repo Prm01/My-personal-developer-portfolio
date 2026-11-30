@@ -362,6 +362,7 @@ export const HACKATHONS_DATA = [
     stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'SQLite'],
     video: 'z53AXIJC10k',
     poster: '/hackathons/munim-case.webp',
+    slides: ['/hackathons/munim-slide-08.webp', '/hackathons/munim-slide-04.webp', '/hackathons/munim-slide-02.webp'],
     links: [
       ['Code', 'https://github.com/abhinandansharma11/munim'],
       ['Finale deck (PDF)', '/hackathons/munim-paytm-finale-deck.pdf'],
