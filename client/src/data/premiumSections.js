@@ -331,3 +331,77 @@ export const ACHIEVEMENTS_DATA = [
     badge: 'Leadership'
   }
 ];
+
+// Hackathons, newest first. `reached` is how far the team got in `rounds`;
+// `live: true` means that round is still running.
+export const HACKATHONS_DATA = [
+  {
+    id: 'paytm',
+    event: 'Paytm Hackathon',
+    result: 'Finalist',
+    where: 'Finale in Bengaluru',
+    track: 'Track 3: Autonomous AI Teammates',
+    team: 'send_me_location',
+    role: 'Team leader',
+    project: 'Munim',
+    summary:
+      'An AI teammate for Paytm merchant support and sales. It hears a shopkeeper in Hindi or English, checks the ledger, KYC and device health, and fixes the problem with real tools. Risky actions wait for a person.',
+    rounds: ['Round 1', 'Round 2', 'Finale'],
+    reached: 3,
+    stats: [
+      ['31 s', 'held payout found and released, start to finish'],
+      ['31 / 31', 'test cases pass on every change'],
+      ['26', 'typed tools: payouts, refunds, KYC, Soundbox'],
+      ['₹2,000', 'above this a person approves'],
+    ],
+    built: [
+      'Agent loop on Sarvam-105B tool calling, with a free fast path for simple asks',
+      'Policy gateway with risk tiers; every step goes into an action ledger with a 30-minute Undo',
+      'Voice sign-up for new shops and fraud alerts shared across shops in one area',
+    ],
+    stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'SQLite'],
+    video: 'z53AXIJC10k',
+    poster: '/hackathons/munim-case.webp',
+    links: [
+      ['Code', 'https://github.com/abhinandansharma11/munim'],
+      ['Finale deck (PDF)', '/hackathons/munim-paytm-finale-deck.pdf'],
+    ],
+  },
+  {
+    id: 'gobrics',
+    event: 'GoBRICS Energy-O-Thon',
+    result: 'Round 2',
+    where: 'Still running',
+    team: 'Team 9015',
+    project: 'AI Dispatcher',
+    summary:
+      'Plans for a sudden power shortfall when renewables drop in a storm. It forecasts the gap 15 minutes ahead, then picks the cheapest mix of diesel and load shedding, counting fuel, carbon and downtime.',
+    rounds: ['Round 1', 'Round 2', 'Finale'],
+    reached: 2,
+    live: true,
+    built: [
+      'Forecasting with LSTM, plus Kalman filtering for noisy sensors',
+      'Linear-programming optimizer with an adjustable carbon weight',
+      'In a 90 MW shortfall case, the plan costs 43% less than diesel alone',
+    ],
+    proposal: true,
+  },
+  {
+    id: 'ey',
+    event: 'EY Hackathon',
+    result: 'Round 2',
+    where: 'Detailed presentation round',
+    team: 'dont_know_either',
+    project: 'AI Loan Approval',
+    summary:
+      'A chat assistant that takes a loan request from start to sanction letter, with separate agents for sales, verification, underwriting and the sanction.',
+    rounds: ['Round 1', 'Round 2', 'Finale'],
+    reached: 2,
+    built: [
+      'FastAPI backend with one agent per step and a credit-score rules check',
+      'Generates the sanction letter as a PDF; React chat front end',
+    ],
+    stack: ['Python', 'FastAPI', 'React'],
+    links: [['Code', 'https://github.com/Prm01/AI_loanApprove']],
+  },
+];

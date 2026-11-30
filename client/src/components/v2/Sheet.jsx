@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 // Drawing-sheet furniture: margin notes, scale bar, caution tape, crop marks, spec block.
-import { siGo, siPython, siJavascript, siReact, siNodedotjs, siFastapi, siPostgresql, siRedis, siDocker, siLangchain, siCplusplus, siMongodb, siPrometheus, siGrafana, siGithubactions, siTailwindcss, siExpress, siTypescript, siStreamlit, siHuggingface, siAnthropic, siScikitlearn, siGooglegemini } from 'simple-icons';
+import { siGo, siPython, siJavascript, siReact, siNodedotjs, siFastapi, siPostgresql, siRedis, siDocker, siLangchain, siCplusplus, siMongodb, siPrometheus, siGrafana, siGithubactions, siTailwindcss, siExpress, siTypescript, siStreamlit, siHuggingface, siAnthropic, siScikitlearn, siGooglegemini, siSqlite } from 'simple-icons';
 
 /* Hand-drawn arrows. Each path is drawn in a 60x40 box. */
 const ARROWS = {
@@ -120,7 +120,7 @@ const ICONS = {
   Go: siGo, Python: siPython, JavaScript: siJavascript, TypeScript: siTypescript, React: siReact, 'Node.js': siNodedotjs, FastAPI: siFastapi,
   PostgreSQL: siPostgresql, Redis: siRedis, Docker: siDocker, LangChain: siLangchain, 'C++': siCplusplus, MongoDB: siMongodb,
   Prometheus: siPrometheus, Grafana: siGrafana, 'GitHub Actions': siGithubactions, Tailwind: siTailwindcss, Express: siExpress, Streamlit: siStreamlit,
-  'Hugging Face': siHuggingface, Anthropic: siAnthropic, 'scikit-learn': siScikitlearn, Gemini: siGooglegemini,
+  'Hugging Face': siHuggingface, Anthropic: siAnthropic, 'scikit-learn': siScikitlearn, Gemini: siGooglegemini, SQLite: siSqlite,
 };
 
 /** Brand icon for a technology, drawn in the current text colour. Returns null if we don't have one. */

@@ -8,6 +8,7 @@ const SECTIONS = [
   ['inside-recura', 'Inside Recura'],
   ['stack', 'How I build'],
   ['projects', 'Projects'],
+  ['hackathons', 'Hackathons'],
   ['experience', 'Experience and education'],
   ['open-source', 'Open source'],
   ['achievements', 'Problem solving and recognition'],
@@ -18,6 +19,7 @@ const LINKS = [
   ['Recura on GitHub', 'https://github.com/Prm01/recura'],
   ['Rahat (live)', 'https://d17rx6mkixl5iz.cloudfront.net/'],
   ['BhoomiAI (live)', 'https://smart-land-digitization.vercel.app/'],
+  ['Munim demo (Paytm finale)', 'https://youtu.be/z53AXIJC10k'],
   ['QuicMed (live)', 'https://full-stack-project-1-vau7.onrender.com/'],
 ];
 

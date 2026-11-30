@@ -9,6 +9,7 @@ import StackDiagram from './components/v2/StackDiagram';
 import RecuraStory from './components/v2/RecuraStory';
 import Numbers from './components/v2/Numbers';
 import { Experience, OpenSource, Achievements } from './components/v2/Journey';
+import Hackathons from './components/v2/Hackathons';
 const Contact = lazy(() => import('./components/Contact'));
 import Footer from './components/Footer';
 import SEO from './components/SEO';
@@ -100,6 +101,7 @@ function App() {
           <Numbers />
           <StackDiagram />
           <Work />
+          <Hackathons />
           <Experience />
           <OpenSource />
           <Achievements />

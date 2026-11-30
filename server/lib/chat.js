@@ -70,6 +70,11 @@ Open Source Contributions:
 - Neutralinojs CLI [JavaScript]:
   - PR #376: Improved the installation instructions in the README (Merged).
 
+Hackathons:
+- Paytm Hackathon, Finalist (finale in Bengaluru), Track 3: Autonomous AI Teammates. Team leader of send_me_location. Built Munim, an AI teammate for Paytm merchant support and sales: hears shopkeepers in Hindi or English, checks ledger, KYC and device health, and fixes issues with 26 typed tools; a policy gateway with risk tiers means a person approves money above Rs 2,000; every step is logged with a 30-minute Undo; 31 of 31 test cases pass. Stack: Python, FastAPI, WebSockets, Sarvam-105B, React + TypeScript, SQLite. Demo: https://youtu.be/z53AXIJC10k Code: https://github.com/abhinandansharma11/munim
+- GoBRICS Energy-O-Thon: Round 2, still running (Team 9015). Proposal for an AI Dispatcher that forecasts a power shortfall 15 minutes ahead and uses linear programming to pick the cheapest mix of diesel and load shedding, counting fuel, carbon and downtime.
+- EY Hackathon: reached Round 2 (detailed presentation), team dont_know_either. Built an AI loan approval chat with agents for sales, verification, underwriting and sanction; FastAPI and React; generates a sanction letter PDF. Code: https://github.com/Prm01/AI_loanApprove
+
 Achievements:
 - JEE Main & Advanced Qualified.
 - RGIPT Merit-cum-Means Scholarship: Awarded to top academic performers in Mathematics & Computing.
