@@ -89,12 +89,12 @@ export default function Contact() {
           className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-4"
         >
           <div className="max-w-2xl">
-          <h2 className="display text-3xl sm:text-5xl font-black leading-none text-ink dark:text-white">
+          <h2 className="extrude-sm display text-3xl sm:text-5xl font-black leading-none text-ink dark:text-white">
             Get in touch
           </h2>
           <Ruler className="mt-4" />
           <p className="mt-4 text-slate-600 dark:text-slate-400">
-            Open to any full-time tech role from 2027: software engineering, full stack, backend, AI or data. Also happy to work on open source together.
+            Based in Bengaluru. Open to any full-time tech role from 2027: software engineering, full stack, backend, AI or data. Also happy to work on open source together.
           </p>
           </div>
           <Note arrow="down-left" className="max-w-xs">Email is the fastest way to reach me</Note>

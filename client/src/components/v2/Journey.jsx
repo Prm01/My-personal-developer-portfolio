@@ -1,4 +1,4 @@
-import { ArrowUpRight, GitPullRequest, GitMerge, Award, GraduationCap, Palette, Wrench } from 'lucide-react';
+import { ArrowUpRight, GitPullRequest, GitMerge, Award, GraduationCap, Palette, Trophy, Wrench } from 'lucide-react';
 import Tile, { SectionHeading } from './Tile';
 import { TechChip } from './Sheet';
 import { TIMELINE_DATA, OPEN_SOURCE_DATA, ACHIEVEMENTS_DATA } from '../../data/premiumSections';
@@ -112,7 +112,7 @@ export function OpenSource() {
   );
 }
 
-const AWARD_ICONS = [Award, GraduationCap, Palette];
+const AWARD_ICONS = { paytm: Trophy, jee: Award, scholarship: GraduationCap, gdsc: Palette };
 
 export function Achievements() {
   return (
@@ -120,21 +120,22 @@ export function Achievements() {
       <div className="max-w-6xl mx-auto">
         <SectionHeading id="achievements-title" title="Problem solving and recognition" note="500+ problems and counting" />
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Tile className="flip-in hatch flex flex-col justify-between p-6">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Tile className="flip-in hatch flex flex-col justify-between p-6 sm:col-span-2 lg:col-span-1 lg:row-span-2">
             <p className="text-sm text-slate-600 dark:text-slate-400">Problems solved</p>
-            <p className="display mt-6 text-6xl font-black leading-none text-ink dark:text-white">500<span className="text-marker">+</span></p>
+            <p className="display extrude mt-6 text-7xl font-black leading-none text-ink dark:text-white lg:text-8xl">500<span className="text-marker">+</span></p>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Data structures, graphs, trees and dynamic programming</p>
           </Tile>
-          {ACHIEVEMENTS_DATA.map((a, i) => {
-            const Icon = AWARD_ICONS[i % AWARD_ICONS.length];
+          {ACHIEVEMENTS_DATA.map((a) => {
+            const Icon = AWARD_ICONS[a.id] ?? Award;
+            const link = a.href ? { as: 'a', href: a.href } : {};
             return (
-              <Tile key={a.id} className="flip-in p-6">
+              <Tile key={a.id} {...link} className={`flip-in p-6 ${a.featured ? 'tile-dark' : ''}`}>
                 <span className="grid h-10 w-10 place-items-center rounded-md border-2 border-ink bg-marker text-ink dark:border-marker">
                   <Icon size={18} aria-hidden="true" />
                 </span>
-                <p className="display mt-5 text-lg font-extrabold leading-tight text-ink dark:text-white">{a.title}</p>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{a.description}</p>
+                <p className={`display mt-5 text-lg font-extrabold leading-tight ${a.featured ? 'text-white' : 'text-ink dark:text-white'}`}>{a.title}</p>
+                <p className={`mt-2 text-sm ${a.featured ? 'text-white/75' : 'text-slate-600 dark:text-slate-400'}`}>{a.description}</p>
               </Tile>
             );
           })}

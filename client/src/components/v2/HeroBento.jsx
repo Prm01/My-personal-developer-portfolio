@@ -78,7 +78,7 @@ export default function HeroBento() {
                   Open to full-time tech roles from 2027
                 </span>,
               ],
-              ['Based in', 'Uttar Pradesh, India'],
+              ['Based in', 'Bengaluru, India'],
             ]}
           />
           </div>

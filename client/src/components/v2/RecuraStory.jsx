@@ -139,10 +139,18 @@ export default function RecuraStory() {
                 key={s.title}
                 ref={(el) => (refs.current[i] = el)}
                 data-i={i}
-                className="flex flex-col justify-center py-8 first:pt-0 lg:min-h-[62vh] lg:py-6"
+                className="flex flex-col justify-center py-8 first:pt-0 lg:min-h-[46vh] lg:py-6"
               >
-                <div className={`border-l-4 pl-6 transition-colors duration-300 ${i === index ? 'border-marker' : 'border-ink/15 dark:border-emerald-400/15'}`}>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">{NODES.find((n) => n.id === s.node).label}</p>
+                <div className={`relative border-l-4 pl-6 transition-colors duration-300 ${i === index ? 'border-marker' : 'border-ink/15 dark:border-emerald-400/15'}`}>
+                  <span
+                    className={`display block text-5xl font-black leading-none transition-colors duration-300 ${i === index ? 'extrude-sm text-ink dark:text-white' : 'text-slate-500 dark:text-slate-400'}`}
+                    aria-hidden="true"
+                  >
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
+                    {NODES.find((n) => n.id === s.node).label}
+                  </p>
                   <h3 className={`display mt-1 text-2xl font-extrabold leading-tight transition-colors duration-300 sm:text-3xl ${i === index ? 'text-ink dark:text-white' : 'text-ink/70 dark:text-white/60'}`}>
                     {s.title}
                   </h3>
@@ -158,8 +166,10 @@ export default function RecuraStory() {
           </ol>
 
           <div className="hidden lg:block">
-            <div className="sticky top-[18vh] h-[64vh] min-h-[480px]">
-              <Pipeline active={step.node} step={step} />
+            <div className="sticky top-[16vh] h-[64vh] min-h-[480px] [perspective:1400px]">
+              <div className="story-panel h-full">
+                <Pipeline active={step.node} step={step} />
+              </div>
             </div>
           </div>
         </div>

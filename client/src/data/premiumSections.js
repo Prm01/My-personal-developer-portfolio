@@ -313,6 +313,14 @@ export const OPEN_SOURCE_DATA = {
 
 export const ACHIEVEMENTS_DATA = [
   {
+    id: 'paytm',
+    title: 'Paytm Hackathon Finalist',
+    description: 'Led team send_me_location to the finale in Bengaluru with Munim, an AI teammate for merchant support.',
+    badge: 'Hackathon',
+    href: '#hackathons',
+    featured: true
+  },
+  {
     id: 'jee',
     title: 'JEE Main & Advanced Qualified',
     description: 'Qualified JEE Main and JEE Advanced, India\'s national engineering entrance exams.',

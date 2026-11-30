@@ -3,6 +3,7 @@ const PORTFOLIO_CONTEXT = `You are an AI assistant embedded in Pramod Yadav's de
 About Pramod:
 - B.Tech Mathematics & Computing at Rajiv Gandhi Institute of Petroleum Technology (RGIPT, 2027)
 - Role: Full Stack & AI Developer
+- Based in: Bengaluru, India
 - Open Source: Merged PRs in Learning Unlimited and Neutralinojs; creator and maintainer of Recura (open-source LLM gateway)
 - Looking for: any full-time tech role starting 2027 (software engineering, full stack, backend, AI/ML or data)
 - Primary Email: pramodyadav2948@gmail.com (College: 23mc3037@rgipt.ac.in)
